@@ -134,6 +134,7 @@ Two: ChatGPT and Claude, each with web search on, for up to 20 local buyer quest
 - [AI visibility score: what a dealership’s score out of 100 means](https://autolander.ai/aeo-geo/ai-visibility-score-explained/)
 - [AI search for independent used car dealers: where a small lot should start](https://autolander.ai/aeo-geo/ai-search-for-independent-dealers/)
 - [How to choose an AEO agency for your dealership: 15 questions to ask](https://autolander.ai/aeo-geo/how-to-choose-an-aeo-agency/)
+- [Bing Places for car dealers: what Microsoft Copilot reads](https://autolander.ai/aeo-geo/bing-places-for-car-dealers/)
 - [The questions car shoppers ask AI before they choose a dealer](https://autolander.ai/aeo-geo/questions-car-buyers-ask-ai/)
 
 ---

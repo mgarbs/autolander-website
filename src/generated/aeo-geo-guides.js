@@ -66,6 +66,10 @@ export const AEO_GEO_GUIDES = [
       {
         "href": "/aeo-geo/perplexity-for-car-dealerships/",
         "text": "Perplexity for car dealerships: how it picks the sources it cites"
+      },
+      {
+        "href": "/aeo-geo/bing-places-for-car-dealers/",
+        "text": "Bing Places for car dealers: what Microsoft Copilot reads"
       }
     ]
   },
@@ -253,4 +257,4 @@ export const AEO_GEO_GUIDES = [
 ];
 // Newest publish or edit date among them (null while none is published): src/ai/page-updated.js
 // moves the money page's Updated date / dateModified forward with it.
-export const AEO_GEO_GUIDES_UPDATED = "2026-11-24";
+export const AEO_GEO_GUIDES_UPDATED = "2026-11-28";

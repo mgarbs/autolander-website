@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/blog/  
 Author: The AutoLander team  
-Updated: November 24, 2026
+Updated: November 28, 2026
 
 Practical guidance for dealership teams that publish, merchandise, and market vehicle inventory. Start with the latest posts, or browse every published guide by topic.
 
@@ -114,6 +114,7 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [Car Dealer Review Sites and AI Answers: Where to Show Up](https://autolander.ai/aeo-geo/car-dealer-review-sites-ai-answers/)
 - [Model Comparison Pages for Car Dealers: How to Write Them](https://autolander.ai/aeo-geo/model-comparison-pages-for-dealers/)
 - [Vehicle Inventory Feeds and AI Shopping: What Dealers Need](https://autolander.ai/aeo-geo/inventory-feeds-ai-shopping/)
+- [Bing Places for Car Dealers: What Microsoft Copilot Reads](https://autolander.ai/aeo-geo/bing-places-for-car-dealers/)
 
 ## Evergreen hubs
 

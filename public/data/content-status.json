@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-11-28",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2137,8 +2137,8 @@
       ],
       "description": "Why Bing Places and Bing’s index matter to Microsoft Copilot, what Bing’s guidelines say about AI citations, and how dealers track Copilot visibility.",
       "suggestedOrder": 83,
-      "status": "draft",
-      "publishedAt": null,
+      "status": "published",
+      "publishedAt": "2026-11-28",
       "siloOrder": 0,
       "cluster": "engines",
       "clusterLabel": "How each AI assistant picks a dealer",
