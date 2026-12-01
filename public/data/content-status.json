@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28",
+  "generatedAt": "2026-12-01",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2163,8 +2163,8 @@
       ],
       "description": "Local news, best-of awards and labeled sponsored articles for car dealerships: which mentions matter to AI tools and the disclosure rules to follow.",
       "suggestedOrder": 84,
-      "status": "draft",
-      "publishedAt": null,
+      "status": "published",
+      "publishedAt": "2026-12-01",
       "siloOrder": 0,
       "cluster": "reputation",
       "clusterLabel": "Business Profile, reviews and reputation",
