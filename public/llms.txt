@@ -166,6 +166,7 @@ The free scan is requested by the dealer on the page itself: https://autolander.
 - [Inventory feeds and AI shopping: getting your cars into the places AI reads](https://autolander.ai/aeo-geo/inventory-feeds-ai-shopping.md): How vehicle inventory feeds reach AI shopping answers and Google vehicle ads, why complete and matching data matters, and how to keep sold cars out.
 - [Microsoft Copilot and Bing Places: the dealership listing Copilot reads](https://autolander.ai/aeo-geo/bing-places-for-car-dealers.md): Why Bing Places and Bing’s index matter to Microsoft Copilot, what Bing’s guidelines say about AI citations, and how dealers track Copilot visibility.
 - [Local news, best-of lists and sponsored articles: the mentions that build a dealer’s reputation](https://autolander.ai/aeo-geo/local-pr-for-car-dealerships.md): Local news, best-of awards and labeled sponsored articles for car dealerships: which mentions matter to AI tools and the disclosure rules to follow.
+- [YouTube and video answers for car dealerships](https://autolander.ai/aeo-geo/youtube-for-car-dealerships-ai.md): How car dealerships can use YouTube video answers that people and AI tools can find: which questions to film, transcripts, chapters and disclosure.
 
 ## Why we work the way we do
 
