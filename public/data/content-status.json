@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-07",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2215,8 +2215,8 @@
       ],
       "description": "What to ask your dealer website provider about AI search: robots.txt, bot blocking, JavaScript, vehicle page text, schema and who fixes what.",
       "suggestedOrder": 86,
-      "status": "draft",
-      "publishedAt": null,
+      "status": "published",
+      "publishedAt": "2026-12-07",
       "siloOrder": 0,
       "cluster": "website",
       "clusterLabel": "Your website: crawlers, schema and vehicle pages",

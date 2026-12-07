@@ -115,6 +115,7 @@ In Copilot Chat, yes, for a short time. [Microsoft says](https://learn.microsoft
 - [Google AI Mode for car dealers: query fan-out and your pages](https://autolander.ai/aeo-geo/google-ai-mode-for-car-dealers/)
 - [When AI gets your dealership wrong: fixing wrong hours, addresses and closed labels](https://autolander.ai/aeo-geo/when-ai-gets-your-dealership-wrong/)
 - [Vehicle inventory feeds and AI shopping: what dealers need](https://autolander.ai/aeo-geo/inventory-feeds-ai-shopping/)
+- [What to ask your dealer website provider about AI search](https://autolander.ai/aeo-geo/dealer-website-provider-ai-search/)
 - [Car dealer review sites and AI answers: where your store should show up](https://autolander.ai/aeo-geo/car-dealer-review-sites-ai-answers/)
 
 ---
