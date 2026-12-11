@@ -185,8 +185,9 @@ export function FloorCheck({ onBook, onWarm }) {
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2">
         <div>
           <Eyebrow>The 60-second floor check</Eyebrow>
-          <SectionHeading className="mt-5"><Grad>Count</Grad> what’s actually up.</SectionHeading>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">Put in your best guess. If you’ve already searched your store on Marketplace, use the real count.</p>
+          <SectionHeading className="mt-5">The biggest car lot in your town isn’t a dealership. <Grad>It’s Facebook.</Grad></SectionHeading>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">How much of your lot is on it? Put in your best guess. If you’ve already searched your store on Marketplace, use the real count.</p>
+          <p className="mt-4 max-w-xl text-base font-bold leading-snug text-white sm:text-lg">The store down the street posted eighty cars this week. How many did you post?</p>
         </div>
         <div className="rounded-[2rem] border border-white/10 bg-[#0b0d12] p-6 sm:p-8">
           <div className="grid grid-cols-2 items-end gap-3">
@@ -226,11 +227,14 @@ export function FloorCheck({ onBook, onWarm }) {
   );
 }
 
+// One card per hook family in the team-plan ad set, so whichever ad brought the visitor, their pain is on the page.
 const PROBLEMS = [
-  { tag: '01 · Consistency', title: 'Month one, everyone posts.', body: 'Month three, it’s quiet. Your people still care, but a daily job always loses to the customer standing in front of them.' },
-  { tag: '02 · Visibility', title: 'You stopped asking.', body: 'Who posted this week? Which units are live? The question slowly comes off the meeting agenda, and the lot goes half-listed.' },
-  { tag: '03 · Accuracy', title: 'Ghost inventory.', body: 'Sold units still up, pulling messages. The price cut you approved on Tuesday never made it to Marketplace.' },
-  { tag: '04 · Turnover', title: 'A rep leaves. So do their listings.', body: 'Free Marketplace vehicle listings live on personal profiles. When a salesperson goes, their listings go with them, and your next hire starts from zero.' },
+  { tag: '01 · Effort', title: 'Your salespeople won’t post.', body: 'Month one, everyone posts. Month three, it’s six cars a week. A daily chore always loses to the customer standing in front of them, and nobody got into car sales to type listings.' },
+  { tag: '02 · Visibility', title: 'You can’t manage what you can’t see.', body: 'Who actually posted today? Your rep says forty cars. Can he prove it? And when that Silverado sells off Marketplace, whose listing sold it? If you don’t know, you’re guessing.' },
+  { tag: '03 · Accuracy', title: 'Sold Saturday. Still on Facebook Wednesday.', body: '“Is this still available?” “No.” Twenty times a day. Meanwhile the price you dropped three times never reached the listing, so nobody saw the drop.' },
+  { tag: '04 · Turnover', title: 'Your best rep just quit. His listings left with him.', body: 'Free Marketplace vehicle listings live on personal profiles. When a salesperson goes, their listings go with them, and your next hire starts from zero. You’ve rebuilt this sales floor before. You shouldn’t have to rebuild Marketplace every time.' },
+  { tag: '05 · Aged units', title: 'Seventy-four days on your lot. Nobody’s seen it.', body: 'Every night that truck sits, it costs you money. Then it goes to auction, and the auction doesn’t care what you’ve got in it. You’re about to wholesale a car no Marketplace shopper ever saw.' },
+  { tag: '06 · Control', title: 'Do you know what your reps are posting?', body: 'Your cars are on Facebook right now, posted from memory: last week’s price, the wrong trim, a blurry photo in the rain. It’s your car and your store’s reputation on that listing either way.' },
 ];
 
 export function ProblemSection() {
@@ -238,9 +242,9 @@ export function ProblemSection() {
     <section className="relative py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <Eyebrow>The real problem</Eyebrow>
-        <SectionHeading className="mt-5 max-w-4xl">Posting is a <Grad>daily job</Grad> nobody has time for.</SectionHeading>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">It’s 9 PM. The showroom’s dark, and your buyers are on the couch scrolling Marketplace. Whether they find your cars tonight comes down to who had a spare minute today. Meanwhile your aged units keep aging on floorplan, and the buyer looking for exactly that truck is messaging the store down the road. Keeping a whole lot posted, priced right and cleaned up is a job that rebuilds itself every night.</p>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading className="mt-5 max-w-4xl">Right now your Marketplace plan is <Grad>whoever felt like posting.</Grad></SectionHeading>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">It’s 9 PM. The showroom’s dark, and your buyers are on the couch scrolling Marketplace. Whether they find your cars tonight comes down to which rep had a spare minute today, and the buyer looking for exactly that truck is messaging the store down the road. Keeping a whole lot posted, priced right and cleaned up is a job that rebuilds itself every night. Right now it’s nobody’s job.</p>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PROBLEMS.map((p) => (
             <div key={p.tag} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300">{p.tag}</p>
@@ -264,21 +268,26 @@ export function HowItWorks({ autopilotOn = false, onPlayAutopilot }) {
     <section className="py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <Eyebrow>How it works</Eyebrow>
-        <SectionHeading className="mt-5 max-w-4xl">AutoPilot does the posting. <Grad>Your people do the selling.</Grad></SectionHeading>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">A system that runs on its own beats a reminder in the sales meeting. With AutoPilot, month three looks like month one.</p>
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <SectionHeading className="mt-5 max-w-4xl">Your reps have one job now: <Grad>don’t turn the computer off.</Grad></SectionHeading>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">Training a rep on Marketplace takes weeks. This takes a login and one switch. A system that runs on its own beats a reminder in the sales meeting: with AutoPilot, month three looks like month one.</p>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div className="rounded-3xl border border-white/10 bg-[#0b0d12] p-7">
             <p className="font-display text-5xl font-extrabold italic text-blue-500/80">01</p>
             <h3 className="mt-4 font-display text-2xl font-extrabold uppercase italic text-white">Connect your inventory once</h3>
-            <p className="mt-3 leading-relaxed text-slate-400">Your cars load from your feed or listing site: VIN, price, trim, specs and photos, mapped from the source.</p>
+            <p className="mt-3 leading-relaxed text-slate-400">Your cars load from your feed or listing site: VIN, price, trim, specs and photos, mapped from the source. Nobody types a listing, so nobody types one wrong.</p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-[#0b0d12] p-7">
             <p className="font-display text-5xl font-extrabold italic text-blue-500/80">02</p>
             <h3 className="mt-4 font-display text-2xl font-extrabold uppercase italic text-white">Flip on AutoPilot</h3>
-            <p className="mt-3 leading-relaxed text-slate-400">One switch per salesperson. AutoPilot posts new cars from your feed through their own Facebook profile, updates prices and pulls sold units down, spread across the hours you choose. It keeps the computer awake and keeps working day and night, even when they’re off the lot. Nothing to type, nothing to remember.</p>
+            <p className="mt-3 leading-relaxed text-slate-400">One switch per salesperson. AutoPilot posts from your feed through their own Facebook profile, spread across the hours you choose. It keeps the computer awake and keeps working day and night, even when they’re off the lot. Nothing to type, nothing to remember. We made it so easy your laziest rep can’t mess it up.</p>
+          </div>
+          <div className="rounded-3xl border border-white/10 bg-[#0b0d12] p-7">
+            <p className="font-display text-5xl font-extrabold italic text-blue-500/80">03</p>
+            <h3 className="mt-4 font-display text-2xl font-extrabold uppercase italic text-white">It keeps itself current</h3>
+            <p className="mt-3 leading-relaxed text-slate-400">Fresh trade hits your feed, and it’s already in the posting queue. Drop a price and the listing follows. Sell the car and the listing comes down, so nobody answers “is this still available?” on a unit that left Saturday.</p>
           </div>
           <div className="rounded-3xl border border-emerald-400/20 bg-[#0b0d12] p-7">
-            <p className="font-display text-5xl font-extrabold italic text-emerald-400/80">03</p>
+            <p className="font-display text-5xl font-extrabold italic text-emerald-400/80">04</p>
             <h3 className="mt-4 font-display text-2xl font-extrabold uppercase italic text-white">You see all of it</h3>
             <p className="mt-3 leading-relaxed text-slate-400">Posts, live listings, sold units and who’s online, rep by rep, in the Manager Dashboard. Sold units show up as alerts, so nothing slips.</p>
           </div>
@@ -316,9 +325,9 @@ export function HowItWorks({ autopilotOn = false, onPlayAutopilot }) {
 }
 
 const DASH_POINTS = [
-  ['Posts', 'Today, this week, this month, and the average per rep.'],
+  ['Posts', 'Your rep says he posted forty cars? Here’s the count: today, this week, this month, and the average per rep.'],
   ['Active listings', 'What’s live across your whole team right now.'],
-  ['Sold on AutoLander', 'Cars sold from AutoLander posts, rep by rep, from post attribution.'],
+  ['Sold on AutoLander', 'Whose post sold that Silverado: cars sold from AutoLander posts, rep by rep, from post attribution.'],
   ['Team presence & live feed', 'Who’s online, plus a live feed of posts and sold units.'],
 ];
 
@@ -331,8 +340,8 @@ export function DashboardSection({ videoOn, onPlay }) {
     <section id="dashboard" className="border-y border-white/5 bg-[#080808] py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <Eyebrow tone="green">The Manager Dashboard</Eyebrow>
-        <SectionHeading className="mt-5 max-w-4xl">Know how your floor is tracking. <Grad tone="green">Without asking.</Grad></SectionHeading>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">Accountability without the nagging. Open one screen and you see today, this week or this month: every rep’s posts, what’s live across the team, what sold on AutoLander, and who’s online right now.</p>
+        <SectionHeading className="mt-5 max-w-4xl">Stop asking. <Grad tone="green">Start seeing.</Grad></SectionHeading>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">You can’t manage what you can’t see. Open one screen and you see today, this week or this month: every rep’s posts, what’s live across the team, what sold on AutoLander, and who’s online right now. Accountability without the nagging.</p>
 
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d12] shadow-2xl shadow-black/60">
@@ -379,8 +388,9 @@ export function DashboardSection({ videoOn, onPlay }) {
           </div>
           <div className="self-start">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300">Team access</p>
-            <h3 className="mt-3 font-display text-3xl font-extrabold uppercase italic leading-tight text-white">Pay per posting seat. <Grad tone="green">Add your managers free.</Grad></h3>
-            <p className="mt-3 leading-relaxed text-slate-400">Posting seats and Manager Dashboard access are set separately. Your GM, sales manager or desk can watch the dashboard without taking a seat. When a salesperson leaves, remove them: their seat and your inventory feed stay with the store, so your next hire flips on AutoPilot and posts from the same feed.</p>
+            <h3 className="mt-3 font-display text-3xl font-extrabold uppercase italic leading-tight text-white">Salespeople turn over. <Grad tone="green">Your process stays.</Grad></h3>
+            <p className="mt-3 leading-relaxed text-slate-400">When a salesperson leaves, the listings on their personal profile leave with them. That’s how free Marketplace listings work. What stays with your store is everything that puts cars back up: the inventory feed, the posting seat and AutoPilot. Remove them, and the seat opens the same day for your next hire, who flips on AutoPilot and posts from the same feed.</p>
+            <p className="mt-3 leading-relaxed text-slate-400">Posting seats and Manager Dashboard access are set separately, so your GM, sales manager or desk can watch the dashboard without taking a seat.</p>
           </div>
         </div>
       </div>
@@ -401,8 +411,8 @@ export function DemoSection({ onBook, onWarm }) {
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2">
         <div>
           <Eyebrow>Your free team demo</Eyebrow>
-          <SectionHeading className="mt-5">30 minutes. <Grad>Your cars.</Grad> Live while you watch.</SectionHeading>
-          <p className="mt-6 text-lg leading-relaxed text-slate-300">No slides. We look at your inventory link before the call, so the demo runs on your own cars. Bring whoever else signs off: your GM, a partner or your sales manager.</p>
+          <SectionHeading className="mt-5">Five free posts. <Grad>If one of them sells,</Grad> you’re already ahead.</SectionHeading>
+          <p className="mt-6 text-lg leading-relaxed text-slate-300">30 minutes, no slides. We look at your inventory link before the call, so the demo runs on your own cars, live on Marketplace while you watch. Bring whoever else signs off: your GM, a partner or your sales manager.</p>
           <div className="mt-8 hidden lg:block">
             <DemoButton onBook={onBook} onWarm={onWarm} className={PRIMARY_CTA}>Book your free team demo</DemoButton>
           </div>
@@ -490,10 +500,14 @@ function SeatCalculator() {
           <p className="mt-1 font-display text-2xl font-extrabold italic text-white sm:text-3xl">{money(month)}</p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">Whole team / day</p>
+          <p className="mt-1 font-display text-2xl font-extrabold italic text-white sm:text-3xl">${(month / 30).toFixed(2)}</p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">Per rep / day</p>
           <p className="mt-1 font-display text-2xl font-extrabold italic text-white sm:text-3xl">${(tier.price / 30).toFixed(2)}</p>
         </div>
-        <div className="col-span-2 rounded-2xl border border-white/10 bg-black/30 p-4">
+        <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">Team posts / day, max</p>
           <p className="mt-1 font-display text-2xl font-extrabold italic text-white sm:text-3xl">{seats * tier.posts}</p>
         </div>
@@ -502,7 +516,8 @@ function SeatCalculator() {
           <p className="mt-1 font-display text-2xl font-extrabold italic text-white sm:text-3xl">{grossValue > 0 ? `${(grossValue / month).toFixed(1)} months` : 'enter gross'}</p>
         </div>
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-slate-400">Your own numbers, not a promise of results. Prices plus any applicable tax. Managers don’t take a seat.</p>
+      <p className="mt-4 text-sm font-bold leading-snug text-slate-200">What does one car cost you to sit on your lot for a day?</p>
+      <p className="mt-2 text-xs leading-relaxed text-slate-400">Your own numbers, not a promise of results. Prices plus any applicable tax. Managers don’t take a seat.</p>
     </div>
   );
 }
@@ -554,8 +569,8 @@ export function ProofSection() {
     <section className="py-20 lg:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <Eyebrow>What dealers say</Eyebrow>
-        <SectionHeading className="mt-5 max-w-4xl">Hear it <Grad>from the floor.</Grad></SectionHeading>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">More than 200 dealerships are on AutoLander today. Here’s what salespeople and dealers told us.</p>
+        <SectionHeading className="mt-5 max-w-4xl">Ask your floor who’s selling off Marketplace. <Grad>Then ask them how.</Grad></SectionHeading>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">Salespeople buy AutoLander for themselves, out of their own pocket. More than 200 dealerships are on it today. Here’s what salespeople and dealers told us.</p>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {QUOTES.map((quote) => (
             <figure key={quote.who} className="m-0 rounded-3xl border border-white/10 bg-white/[0.03] p-7">
