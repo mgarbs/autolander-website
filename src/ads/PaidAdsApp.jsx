@@ -21,7 +21,7 @@ import {
 import SiteFooter from '../components/SiteFooter.jsx';
 import SiteNav from '../components/SiteNav.jsx';
 import StaticIsland from '../components/StaticIsland.jsx';
-import { HYDRATE_OPTIONS, islandHtml } from '../lib/boot.js';
+import { HYDRATE_OPTIONS, islandHtml, variantBootMode } from '../lib/boot.js';
 import { carryValues, useLive } from '../lib/use-live.js';
 import {
   AdsFaq,
@@ -374,7 +374,8 @@ function ApplyForm({ initialValues = null, variant = 'a' }) {
 /**
  * `prerendered` is the build-time/hydration mode (scripts/prerender.mjs, main.jsx): the nav and hero are React's,
  * everything below the hero is the static mirror (`restHtml`) until the page goes live after hydration. `variant`
- * pins the headline (the build renders 'a'); with no props (dev, Root's lazy route) it reads ?v= as before.
+ * pins the headline (the build renders 'a', and the shell's inline script swaps the hero to the ad variant of a ?v=
+ * link before the first paint); with no props (dev, Root's lazy route) it reads ?v= as before.
  */
 export default function PaidAdsApp({ prerendered = false, restHtml = '', variant: pinnedVariant } = {}) {
   const [variant] = useState(() => pinnedVariant ?? headlineVariant());
@@ -441,12 +442,14 @@ export const paidAdsElement = (props) => (
   </StrictMode>
 );
 
-// main.jsx: variant a (the default and the one the build prerenders) adopts the prerendered nav + hero and the
-// static island. The ad variant b renders on the client, so its headline is its own.
+// main.jsx: adopts the prerendered nav + hero and the static island whenever the hero already shows the variant
+// the URL asks for: the default as built, or the ad variant b that the shell's inline script swapped in before the
+// first paint (scripts/paid-ads-variant-swap.mjs). Only a page where that swap did not happen renders on the client.
 // eslint-disable-next-line react-refresh/only-export-components
 export function bootPaidAds(container) {
   const variant = paidAdsVariantFromSearch(window.location.search);
-  if (variant === 'a') {
+  const painted = container.firstElementChild?.getAttribute('data-headline-variant');
+  if (variantBootMode(painted, variant) === 'hydrate') {
     return hydrateRoot(container, paidAdsElement({ prerendered: true, variant, restHtml: islandHtml(container, 'ads-rest') }), HYDRATE_OPTIONS);
   }
   const root = createRoot(container);

@@ -20,6 +20,7 @@ import { teamHead } from './seo/data-team.mjs';
 import { paidAdsHead } from './seo/data-paid-ads.mjs';
 import { dealerWebsitesHead } from './seo/data-dealer-websites.mjs';
 import { cleanSsr, loadPrerender } from './prerender.mjs';
+import { paidAdsVariantSwapData, paidAdsVariantSwapHtml } from './paid-ads-variant-swap.mjs';
 import { teamVariantSwapData, teamVariantSwapHtml } from './team-variant-swap.mjs';
 import {
   appendBeaconLoader,
@@ -196,7 +197,8 @@ prerenderedRoute('src/team/TeamApp.jsx', {
 prerenderedRoute('src/ads/PaidAdsApp.jsx', {
   dir: PAID_ADS_DIR,
   title: PAID_ADS_META.title,
-  headHtml: paidAdsHead({ preview }),
+  // The free ad review ad set links to ?v=b: same first-paint swap, and the same build-time check, as /team/ above.
+  headHtml: `${paidAdsHead({ preview })}\n    ${paidAdsVariantSwapHtml(paidAdsVariantSwapData((variant) => prerender.renderPaidAds({ restHtml: '', variant })))}`,
   hydrate: 'paid-ads',
   island: 'ads-rest',
   h1Text: PAID_ADS_HEADLINES.a,

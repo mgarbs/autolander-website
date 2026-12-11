@@ -12,10 +12,6 @@ export function teamVariantFromSearch(search = '') {
   return TEAM_VARIANTS.includes(v) ? v : 'a';
 }
 
-// How the boot adopts the page (TeamApp.jsx bootTeam). `painted` is the variant the prerendered hero shows when the
-// app starts: 'a' as built, or the ad variant the shell's inline script swapped in before the first paint
-// (scripts/team-variant-swap.mjs). The same variant hydrates, so the first paint is never replaced. Anything else
-// (the swap did not run, a page with no prerendered hero) is rendered by the client, as every ad variant used to be.
-export function teamBootMode(painted, variant) {
-  return painted === variant ? 'hydrate' : 'render';
-}
+// How the boot adopts the page (TeamApp.jsx bootTeam): it hydrates the hero the page already shows, which is the ad
+// variant when the shell's inline script swapped it in before the first paint (scripts/team-variant-swap.mjs).
+export { variantBootMode as teamBootMode } from '../lib/boot.js';

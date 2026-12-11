@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import vm from 'node:vm';
 import { HEADLINES, MANAGER_VIEW_VARIANTS, SUBS } from '../shared/team-content.js';
 import { AI_VISIBILITY_DIR } from '../shared/ai-visibility-route.js';
 import { PAID_ADS_DIR } from '../shared/paid-ads-route.js';
@@ -12,6 +11,7 @@ import {
   applyTeamVariant, teamVariantSlots, teamVariantSwapData, teamVariantSwapHtml,
 } from '../scripts/team-variant-swap.mjs';
 import { HTMLParser } from './helpers/html-text.js';
+import { runVariantSwap } from './helpers/variant-swap-dom.js';
 
 // /team/ ships one prerendered hero (variant a). An ad link with ?v=<variant> must show its own headline on the
 // first paint, not after the app loads: the shell's inline script swaps the hero's three slots to React's own markup
@@ -49,37 +49,7 @@ test('a variant that differs from the default outside the hero slots fails the b
   assert.throws(() => teamVariantSwapData(drifted), /variant 51 differs from the default outside the hero slots/);
 });
 
-// Runs the inline script exactly as the shell ships it, against a minimal fake DOM.
-function runSwap({ search = '', island = false, slots = true, observer = true } = {}) {
-  const html = teamVariantSwapHtml(DATA);
-  const source = html.match(/<script data-al-team-variants>([\s\S]*?)<\/script>/)[1];
-  const state = { island, slots };
-  const htmlAttrs = {};
-  const els = { headline: { innerHTML: 'A-HEADLINE' }, sub: { innerHTML: 'A-SUB' }, watch: { innerHTML: 'A-WATCH' } };
-  const wrapper = { attrs: { 'data-headline-variant': 'a' }, setAttribute(key, value) { this.attrs[key] = value; } };
-  const root = {
-    firstElementChild: wrapper,
-    querySelector: (selector) => (state.slots ? els[selector.match(/data-team-slot="(\w+)"/)?.[1]] || null : null),
-  };
-  const listeners = {};
-  const timers = [];
-  const observers = [];
-  const document = {
-    documentElement: { setAttribute(key, value) { htmlAttrs[key] = value; }, removeAttribute(key) { delete htmlAttrs[key]; } },
-    getElementById: (id) => (id === 'root' ? root : null),
-    querySelector: (selector) => (selector === '[data-al-island]' && state.island ? {} : null),
-    addEventListener: (type, fn) => { listeners[type] = fn; },
-  };
-  class MutationObserver {
-    constructor(callback) { this.callback = callback; this.observing = false; observers.push(this); }
-    observe(target, options) { this.observing = true; this.options = JSON.stringify(options); }
-    disconnect() { this.observing = false; }
-  }
-  const context = { document, location: { search }, URLSearchParams, setTimeout: (fn, ms) => timers.push({ fn, ms }) };
-  if (observer) context.MutationObserver = MutationObserver;
-  vm.runInNewContext(source, context);
-  return { state, htmlAttrs, els, wrapper, listeners, timers, observers, parsed: () => observers[0].callback() };
-}
+const runSwap = (options) => runVariantSwap({ html: teamVariantSwapHtml(DATA), page: 'team', alt: 'watch' }, options);
 
 test('the inline script leaves the default page alone: no variant, the default, an unknown one, an object key', () => {
   for (const search of ['', '?v=a', '?v=999', '?utm_source=fb', '?v=constructor', '?v=__proto__', '?v=toString']) {

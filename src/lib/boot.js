@@ -27,6 +27,15 @@ export const HYDRATE_OPTIONS = {
   },
 };
 
+// How a page with ?v= headline variants adopts its prerendered hero (bootTeam, bootPaidAds). `painted` is the variant
+// the hero shows when the app starts: 'a' as built, or the ad variant the shell's inline script swapped in before the
+// first paint (scripts/variant-swap.mjs). The same variant hydrates, so the first paint is never replaced. Anything
+// else (the swap did not run, a page with no prerendered hero) is rendered by the client, as every ad variant used
+// to be.
+export function variantBootMode(painted, variant) {
+  return painted === variant ? 'hydrate' : 'render';
+}
+
 // The static island's current markup, read from the live DOM so the client passes exactly what the server sent.
 export function islandHtml(container, name) {
   return container?.querySelector(`[data-al-island="${name}"]`)?.innerHTML ?? '';

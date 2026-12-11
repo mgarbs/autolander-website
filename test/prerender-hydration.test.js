@@ -161,7 +161,7 @@ test('ads hero: the first screen is React\'s hero with its no-JS anchor and one 
   const root = cleanSsr(renders.ads(), { ...shape.ads, headHtml: LOGO_HEAD });
   const hero = root.slice(0, root.indexOf('data-al-island'));
   assert.ok(hero.includes('<nav aria-label="Main navigation"'), 'nav is prerendered');
-  assert.match(hero, /<p class="al-ads-summary[^"]*">/, 'the speakable summary selector is on the hero paragraph');
+  assert.match(hero, /<p\b[^>]*\bclass="al-ads-summary[^"]*"[^>]*>/, 'the speakable summary selector is on the hero paragraph');
   assert.match(hero, /<a href="#apply-form" data-apply-cta=""/, 'the hero CTA is a real in-page link without JS');
   assert.match(hero, /data-headline-variant="a"/);
   assert.equal((hero.match(/fetchPriority="high"|fetchpriority="high"/gi) || []).length, 1, 'exactly one high-priority image');
