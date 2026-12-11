@@ -9,7 +9,7 @@ import {
   PricingSection, ProblemSection, ProofSection, TeamHero, TeamMobileCtaBar,
 } from './TeamSections.jsx';
 import { scrollBehavior } from './scroll.js';
-import { teamVariantFromSearch } from './variant.js';
+import { teamBootMode, teamVariantFromSearch } from './variant.js';
 import StaticIsland from '../components/StaticIsland.jsx';
 import { HYDRATE_OPTIONS, islandHtml } from '../lib/boot.js';
 import { useLive } from '../lib/use-live.js';
@@ -58,7 +58,8 @@ const DemoApplicationFallback = ({ onClose }) => (
 /**
  * `prerendered` is the build-time/hydration mode (scripts/prerender.mjs, main.jsx): the nav and hero are React's,
  * everything below the hero is the static mirror (`restHtml`) until the page goes live after hydration. `variant`
- * pins the headline (the build renders 'a'); with no props (dev, Root's lazy route) it reads ?v= as before.
+ * pins the headline (the build renders 'a'; the boot passes the one on screen); with no props (dev, Root's lazy
+ * route) it reads ?v= as before.
  */
 export default function TeamApp({ prerendered = false, restHtml = '', variant: pinnedVariant } = {}) {
   const [variant] = useState(() => pinnedVariant ?? headlineVariant());
@@ -224,12 +225,15 @@ export const teamElement = (props) => (
   </StrictMode>
 );
 
-// main.jsx: variant a (the default and the one the build prerenders) adopts the prerendered nav + hero and the
-// static island. Every other ad variant (b / c / d and the hook numbers) renders on the client, so its headline is its own.
+// main.jsx: adopt the nav + hero the page already shows, and the static island. That hero is variant a as the build
+// prerendered it, or the ad variant (b / c / d and the hook numbers) the shell's inline script swapped in before the
+// first paint (scripts/team-variant-swap.mjs): React's own markup for that variant, so it hydrates like the default.
+// If the swap did not run, the variant renders on the client, so its headline is still its own.
 // eslint-disable-next-line react-refresh/only-export-components
 export function bootTeam(container) {
   const variant = teamVariantFromSearch(window.location.search);
-  if (variant === 'a') {
+  const painted = container.firstElementChild?.getAttribute('data-headline-variant');
+  if (teamBootMode(painted, variant) === 'hydrate') {
     return hydrateRoot(container, teamElement({ prerendered: true, variant, restHtml: islandHtml(container, 'team-rest') }), HYDRATE_OPTIONS);
   }
   const root = createRoot(container);
