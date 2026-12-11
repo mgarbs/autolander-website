@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { HERO, FORM } from '../shared/ai-visibility-content.js';
-import { CHIPS, DEMO_LINE, HEADLINES, SUBS } from '../shared/team-content.js';
+import { CHIPS, DEMO_LINE, HEADLINES, HEADLINE_SEGMENTS, MANAGER_VIEW_VARIANTS, SUBS } from '../shared/team-content.js';
 import { renderAiVisibilityMirrorRest } from '../src/ai/static-mirror.js';
 import { renderTeamMirrorRest } from '../src/team/static-mirror.js';
 import { renderPaidAdsMirrorRest } from '../src/ads/static-mirror.js';
 import { HEADLINES as ADS_HEADLINES, FORM as ADS_FORM } from '../shared/paid-ads-content.js';
 import { HERO as WEBSITE_HERO, ILLUSTRATIONS as WEBSITE_ILLUSTRATIONS } from '../shared/dealer-websites-content.js';
 import { renderDealerWebsitesMirrorRest } from '../src/websites/static-mirror.js';
-import { teamVariantFromSearch } from '../src/team/variant.js';
+import { TEAM_VARIANTS, teamVariantFromSearch } from '../src/team/variant.js';
 import { cleanSsr, loadPrerender } from '../scripts/prerender.mjs';
 import { HTMLParser } from './helpers/html-text.js';
 
@@ -135,16 +135,25 @@ test('team hero: variant a headline, sub, demo line, chips and the demo trigger 
   assert.doesNotMatch(hero, /\sinert(=|\s|>)/, 'the page is not inert on load');
 });
 
-test('team variants: the boot picks the same variant the component would, and b/c/d render their own headline', () => {
+test('team variants: the boot picks the same variant the component would, and every ad variant renders its own headline', () => {
   assert.equal(teamVariantFromSearch(''), 'a');
   assert.equal(teamVariantFromSearch('?v=B'), 'b');
   assert.equal(teamVariantFromSearch('?v=c&utm_source=x'), 'c');
   assert.equal(teamVariantFromSearch('?v=d'), 'd');
   assert.equal(teamVariantFromSearch('?v=e'), 'a');
-  for (const variant of ['b', 'c', 'd']) {
+  assert.equal(teamVariantFromSearch('?v=51&utm_source=x'), '51');
+  assert.equal(teamVariantFromSearch('?v=999'), 'a');
+  // The boot's own list and the copy stay in step: every headline has a sub and a key the boot accepts.
+  assert.deepEqual([...TEAM_VARIANTS].sort(), Object.keys(HEADLINE_SEGMENTS).sort());
+  assert.deepEqual(Object.keys(SUBS).sort(), Object.keys(HEADLINE_SEGMENTS).sort());
+  for (const key of MANAGER_VIEW_VARIANTS) assert.ok(TEAM_VARIANTS.includes(key), key);
+  for (const variant of TEAM_VARIANTS.filter((key) => key !== 'a')) {
     const html = P.renderTeam({ restHtml: '', variant });
-    assert.ok(text(html).includes(HEADLINES[variant]), variant);
+    const heroText = text(html);
+    assert.ok(heroText.includes(HEADLINES[variant]), variant);
+    assert.ok(heroText.includes(SUBS[variant]), `${variant}: sub`);
     assert.match(html, new RegExp(`data-headline-variant="${variant}"`));
+    assert.ok(heroText.includes(MANAGER_VIEW_VARIANTS.includes(variant) ? 'Watch the manager view' : 'Watch AutoPilot run'), `${variant}: watch button`);
   }
 });
 

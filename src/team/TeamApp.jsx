@@ -1,6 +1,6 @@
 import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { HEADLINE_SEGMENTS, SUBS, TEAM_META } from '../../shared/team-content.js';
+import { HEADLINE_SEGMENTS, MANAGER_VIEW_VARIANTS, SUBS, TEAM_META } from '../../shared/team-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
 import SiteNav from '../components/SiteNav.jsx';
 import { trackCustom } from '../lib/tags.js';
@@ -22,9 +22,11 @@ import './team.css';
  * mount), and not in the sitemap. Same demo form, same tracking contract as the homepage:
  * PageView from Root, ApplicationOpened when the form opens, the form's own events after that.
  *
- * Headline variants, one per ad angle (message match): ?v=a default (whole floor + see it all),
+ * Headline variants, one per ad angle (message match): ?v=a default (hook No. 23, 'won't post / don't have to'),
  * ?v=b V3-10 'you stopped asking who posted', ?v=c V4 / Busy Floor / V3-12 'AutoPilot does the posting',
- * ?v=d V3-02 / V3-11 / Inventory Gap 'how many can a buyer find'.
+ * ?v=d V3-02 / V3-11 / Inventory Gap 'how many can a buyer find', and ?v=<hook number> for the team-plan hook
+ * list (?v=51 'your best rep just quit', ?v=22 'your laziest rep can't mess it up', ...). The full list, with
+ * each hook's sub, is HEADLINE_SEGMENTS / SUBS in shared/team-content.js.
  */
 
 // Same lazy module as App.jsx, so the demo form is one shared chunk.
@@ -159,7 +161,7 @@ export default function TeamApp({ prerendered = false, restHtml = '', variant: p
     window.setTimeout(() => setVideoOn(true), 500);
   }, [ensureLive]);
 
-  // ?v=b sells 'who posted', so its hero button keeps the manager view; a / c / d show AutoPilot running.
+  // The 'who posted' hooks (MANAGER_VIEW_VARIANTS) keep the manager view on the hero button; the rest show AutoPilot running.
   const watchAutopilot = useCallback(() => {
     ensureLive();
     document.getElementById('autopilot')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
@@ -182,8 +184,8 @@ export default function TeamApp({ prerendered = false, restHtml = '', variant: p
             sub={SUBS[variant]}
             onBook={openDemoBooking}
             onWarm={warmDemoApplication}
-            onWatch={variant === 'b' ? watchManagerView : watchAutopilot}
-            watch={variant === 'b' ? 'manager' : 'autopilot'}
+            onWatch={MANAGER_VIEW_VARIANTS.includes(variant) ? watchManagerView : watchAutopilot}
+            watch={MANAGER_VIEW_VARIANTS.includes(variant) ? 'manager' : 'autopilot'}
           />
           {live ? (
             <>
@@ -223,7 +225,7 @@ export const teamElement = (props) => (
 );
 
 // main.jsx: variant a (the default and the one the build prerenders) adopts the prerendered nav + hero and the
-// static island. The ad variants b / c / d render on the client, as before, so their headline is theirs.
+// static island. Every other ad variant (b / c / d and the hook numbers) renders on the client, so its headline is its own.
 // eslint-disable-next-line react-refresh/only-export-components
 export function bootTeam(container) {
   const variant = teamVariantFromSearch(window.location.search);
