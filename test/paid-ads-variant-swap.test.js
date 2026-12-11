@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { HEADLINES, HEADLINE_SEGMENTS, HERO, SUBS } from '../shared/paid-ads-content.js';
+import { FORM, HEADLINES, HEADLINE_SEGMENTS, HERO, SUBS } from '../shared/paid-ads-content.js';
 import { AI_VISIBILITY_DIR } from '../shared/ai-visibility-route.js';
 import { PAID_ADS_DIR } from '../shared/paid-ads-route.js';
 import { WEBSITE_DIR } from '../shared/dealer-websites-route.js';
@@ -9,8 +9,9 @@ import { paidAdsVariantFromSearch } from '../src/ads/variant.js';
 import { variantBootMode } from '../src/lib/boot.js';
 import { loadPrerender } from '../scripts/prerender.mjs';
 import {
-  applyPaidAdsVariant, paidAdsVariantSlots, paidAdsVariantSwapData, paidAdsVariantSwapHtml,
+  PAID_ADS_FORM_TITLE_ID, applyPaidAdsVariant, paidAdsVariantSlots, paidAdsVariantSwapData, paidAdsVariantSwapHtml,
 } from '../scripts/paid-ads-variant-swap.mjs';
+import { createVariantSwap } from '../scripts/variant-swap.mjs';
 import { HTMLParser } from './helpers/html-text.js';
 import { runVariantSwap } from './helpers/variant-swap-dom.js';
 
@@ -103,6 +104,36 @@ test('the inline script never leaves the ads hero hidden: no observer, a stalled
   assert.equal(noSlots.wrapper.attrs['data-headline-variant'], 'a', 'no partial swap: the app falls back to rendering the variant itself');
 });
 
+test('the apply form below the hero gets the ad review title once the document is parsed, before the app adopts it', () => {
+  const formTitle = ({ inIsland = true } = {}) => ({
+    [PAID_ADS_FORM_TITLE_ID]: { textContent: FORM.title, closest: (selector) => (inIsland && selector === '[data-al-island]' ? {} : null) },
+  });
+  const ids = formTitle();
+  const run = runSwap({ search: '?v=b', island: true, ids });
+  assert.equal(ids[PAID_ADS_FORM_TITLE_ID].textContent, FORM.title, 'the form is not parsed yet when the script runs');
+  run.listeners.DOMContentLoaded();
+  assert.equal(ids[PAID_ADS_FORM_TITLE_ID].textContent, FORM.titleB);
+  assert.equal(run.wrapper.attrs['data-headline-variant'], 'b');
+
+  const defaults = formTitle();
+  runSwap({ search: '', island: true, ids: defaults }).listeners.DOMContentLoaded?.();
+  assert.equal(defaults[PAID_ADS_FORM_TITLE_ID].textContent, FORM.title, 'the default page keeps its title');
+
+  const missing = runSwap({ search: '?v=b', island: true });
+  assert.doesNotThrow(() => missing.listeners.DOMContentLoaded(), 'a page without the form');
+
+  // The page went live before the document finished: the title is the app's own element now, never rewritten.
+  const live = formTitle({ inIsland: false });
+  runSwap({ search: '?v=b', island: true, ids: live }).listeners.DOMContentLoaded();
+  assert.equal(live[PAID_ADS_FORM_TITLE_ID].textContent, FORM.title);
+
+  // A variant with no title of its own leaves the form's title as built.
+  const untitled = createVariantSwap({ page: 'ads', alt: { name: 'cta', tag: 'a' }, variants: ['a', 'b'], late: { id: PAID_ADS_FORM_TITLE_ID, text: {} } });
+  const kept = formTitle();
+  runVariantSwap({ html: untitled.html(DATA), page: 'ads', alt: 'cta' }, { search: '?v=b', island: true, ids: kept }).listeners.DOMContentLoaded();
+  assert.equal(kept[PAID_ADS_FORM_TITLE_ID].textContent, FORM.title);
+});
+
 test('the ads swap script is safe to inline: no tag can close it early and it carries no long dashes', () => {
   assert.match(SWAP_HTML, /^<style data-al-ads-variants>[^<]+<\/style><script data-al-ads-variants>[\s\S]+<\/script>$/);
   const source = SWAP_HTML.match(/<script data-al-ads-variants>([\s\S]*?)<\/script>/)[1];
@@ -131,6 +162,10 @@ test('the built ads page carries the swap script in its head, and only that page
   const slots = paidAdsVariantSlots(root);
   assert.equal(text(slots.headline), HEADLINES.a, 'the prerendered default is unchanged');
   assert.equal(text(slots.cta), HERO.cta);
+  const titles = [...root.matchAll(new RegExp(`<h2 id="${PAID_ADS_FORM_TITLE_ID}"[^>]*>([\\s\\S]*?)</h2>`, 'g'))];
+  assert.equal(titles.length, 1, 'the static form has the title the script rewords, once');
+  assert.equal(text(titles[0][1]), FORM.title);
+  assert.ok(root.indexOf(titles[0][0]) > root.indexOf('data-al-island'), 'and it is inside the island');
   for (const dir of ['team', AI_VISIBILITY_DIR, WEBSITE_DIR]) {
     assert.doesNotMatch(readFileSync(`dist/${dir}/index.html`, 'utf8'), /data-al-ads-variants|data-al-ads-v/, dir);
   }

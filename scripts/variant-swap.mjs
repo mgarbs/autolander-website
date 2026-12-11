@@ -24,8 +24,13 @@ const inlineJson = (value) => JSON.stringify(value)
  * data-al-<page>-variants on the inline tags. `alt` is the third slot, { name, tag }. Unlike the headline and sub,
  * which every variant writes, it has two states only: the default's and one alternate, shared by every variant
  * that changes it. `variants` lists every variant key, the prerendered default 'a' included.
+ *
+ * `late`, optional, is one element below the hero, inside the static island, that a variant rewords too:
+ * { id, text: { [variant]: its text } }. It is below the first screen, so it is not hidden; its text is set once
+ * the document is parsed. The app hydrates the island as it finds it and never rewrites it (StaticIsland.jsx), so
+ * the reworded text stays until the page goes live and the app renders that element itself.
  */
-export function createVariantSwap({ page, alt, variants }) {
+export function createVariantSwap({ page, alt, variants, late = null }) {
   const label = `${page}-variant-swap`;
   const slotAttr = `data-${page}-slot`;
   const guardAttr = `data-al-${page}-v`;
@@ -89,6 +94,13 @@ export function createVariantSwap({ page, alt, variants }) {
   const style = `html[${guardAttr}] [${slotAttr}="headline"],html[${guardAttr}] [${slotAttr}="sub"],`
     + `html[${guardAttr}="hsw"] [${slotAttr}="${alt.name}"]{visibility:hidden}`;
 
+  // By now `v` is a known variant. A variant with no text of its own leaves the element as built, and an element
+  // that is no longer the island's (the page went live before the document finished) is the app's: never touched.
+  const lateScript = late
+    ? `d.addEventListener('DOMContentLoaded',function(){var L=${inlineJson(late.text)},t=d.getElementById(${inlineJson(late.id)});`
+      + `if(t&&t.closest('[data-al-island]')&&Object.prototype.hasOwnProperty.call(L,v))t.textContent=L[v]});`
+    : '';
+
   // Reads ?v= the way the page's own variant.js does (first `v`, lower-cased, own keys only). The hero is complete
   // once the island after it exists; a MutationObserver sees that at the end of the parser task that inserted it,
   // which is before the browser can paint it. DOMContentLoaded is the fallback trigger. The swap is all or nothing,
@@ -104,7 +116,7 @@ export function createVariantSwap({ page, alt, variants }) {
     + `function check(){if(d.querySelector('[data-al-island]'))swap()}`
     + `e.setAttribute('${guardAttr}',x[2]?'hsw':'hs');`
     + `try{o=new MutationObserver(check);o.observe(e,{childList:true,subtree:true})}catch(_){}`
-    + `d.addEventListener('DOMContentLoaded',swap);setTimeout(show,3000)})();`;
+    + `d.addEventListener('DOMContentLoaded',swap);${lateScript}setTimeout(show,3000)})();`;
 
   /** The <style> and <script> for the page's <head>. */
   const html = (swapData) => `<style ${marker}>${style}</style><script ${marker}>${script(swapData)}</script>`;
