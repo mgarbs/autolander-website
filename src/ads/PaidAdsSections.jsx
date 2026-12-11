@@ -74,8 +74,8 @@ export const SectionHeading = ({ children, className = '' }) => (
   </h2>
 );
 
-export const ApplyLink = ({ onGo, className, children }) => (
-  <a href={FORM_ANCHOR} data-apply-cta="" onClick={onGo} className={className}>
+export const ApplyLink = ({ onGo, className, slot, children }) => (
+  <a href={FORM_ANCHOR} data-apply-cta="" data-ads-slot={slot} onClick={onGo} className={className}>
     {children}
   </a>
 );
@@ -107,6 +107,9 @@ function PhoneFrame({ live, onWatch }) {
   );
 }
 
+// data-ads-slot marks what a headline variant changes (the headline, the sub and the apply button). The shell's
+// inline script swaps exactly these for a ?v= ad link before the first paint (scripts/paid-ads-variant-swap.mjs),
+// and the build fails if a variant changes anything else.
 export function AdsHero({ headline, sub, cta, onGo, onWatch, live }) {
   return (
     <section className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
@@ -114,12 +117,12 @@ export function AdsHero({ headline, sub, cta, onGo, onWatch, live }) {
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         <div className="min-w-0 max-w-2xl">
           <Eyebrow>{EYEBROW}</Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(2rem,8.6vw,2.6rem)] font-extrabold uppercase italic leading-[0.92] tracking-[-0.01em] text-white sm:text-6xl lg:text-[3.5rem]">
+          <h1 data-ads-slot="headline" className="mt-5 font-display text-[clamp(2rem,8.6vw,2.6rem)] font-extrabold uppercase italic leading-[0.92] tracking-[-0.01em] text-white sm:text-6xl lg:text-[3.5rem]">
             {headline}
           </h1>
-          <p className="al-ads-summary mt-5 max-w-xl text-lg font-medium leading-relaxed text-slate-300 lg:text-xl">{sub}</p>
+          <p data-ads-slot="sub" className="al-ads-summary mt-5 max-w-xl text-lg font-medium leading-relaxed text-slate-300 lg:text-xl">{sub}</p>
           <div className="mt-7 flex flex-col items-stretch gap-3 sm:items-start">
-            <ApplyLink onGo={onGo} className={PRIMARY_CTA}>
+            <ApplyLink onGo={onGo} className={PRIMARY_CTA} slot="cta">
               {cta}
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </ApplyLink>
