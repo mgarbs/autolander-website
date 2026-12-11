@@ -20,6 +20,7 @@ import { teamHead } from './seo/data-team.mjs';
 import { paidAdsHead } from './seo/data-paid-ads.mjs';
 import { dealerWebsitesHead } from './seo/data-dealer-websites.mjs';
 import { cleanSsr, loadPrerender } from './prerender.mjs';
+import { teamVariantSwapData, teamVariantSwapHtml } from './team-variant-swap.mjs';
 import {
   appendBeaconLoader,
   buildPageShell,
@@ -183,7 +184,9 @@ function prerenderedRoute(moduleId, { dir, title, headHtml, hydrate, island, h1T
 prerenderedRoute('src/team/TeamApp.jsx', {
   dir: 'team',
   title: TEAM_META.title,
-  headHtml: teamHead({ preview }),
+  // Ad links land on /team/?v=<variant>: the inline script swaps the prerendered hero to that variant before the first
+  // paint. Building its data also checks that every variant differs from the default only inside the hero's slots.
+  headHtml: `${teamHead({ preview })}\n    ${teamVariantSwapHtml(teamVariantSwapData((variant) => prerender.renderTeam({ restHtml: '', variant })))}`,
   hydrate: 'team',
   island: 'team-rest',
   h1Text: HEADLINES.a,

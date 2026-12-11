@@ -111,10 +111,12 @@ export function TeamHero({ headline, sub, onBook, onWarm, onWatch, watch = 'auto
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div className="min-w-0 max-w-2xl">
           <Eyebrow>{EYEBROW}</Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(2rem,8.6vw,2.6rem)] font-extrabold uppercase italic leading-[0.92] tracking-[-0.01em] text-white sm:text-6xl lg:text-[3.5rem]">
+          {/* data-team-slot: the three places a headline variant changes. The shell's inline script swaps them to the
+              ?v= variant before the first paint (scripts/team-variant-swap.mjs); the build fails if a variant changes anything else. */}
+          <h1 data-team-slot="headline" className="mt-5 font-display text-[clamp(2rem,8.6vw,2.6rem)] font-extrabold uppercase italic leading-[0.92] tracking-[-0.01em] text-white sm:text-6xl lg:text-[3.5rem]">
             {headline}
           </h1>
-          <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-slate-300 lg:text-xl">{sub}</p>
+          <p data-team-slot="sub" className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-slate-300 lg:text-xl">{sub}</p>
           <p className="mt-4 max-w-xl text-base font-bold leading-snug text-white sm:text-lg">{DEMO_LINE}</p>
           <div className="mt-6 flex flex-col items-stretch gap-3 sm:items-start">
             <DemoButton onBook={onBook} onWarm={onWarm} className={PRIMARY_CTA}>
@@ -123,6 +125,7 @@ export function TeamHero({ headline, sub, onBook, onWarm, onWatch, watch = 'auto
             </DemoButton>
             <button
               type="button"
+              data-team-slot="watch"
               onClick={onWatch}
               className="flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-white/10 px-5 py-3.5 text-sm font-bold text-slate-200 transition hover:border-blue-400/40 hover:bg-white/5 sm:justify-start sm:border-transparent sm:px-1 sm:py-1"
             >
