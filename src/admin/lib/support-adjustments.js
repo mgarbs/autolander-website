@@ -23,6 +23,119 @@ export async function issueSupportDiscount(input) {
   return apiPost('/admin/support-adjustments/discount', input);
 }
 
+// #229 Remove credits. Every call is a dry-run unless `apply: true` is passed on
+// purpose (the page only does that on the second, explicit click).
+export async function listRemovableCreditGrants(orgId) {
+  const payload = await apiPost('/admin/support-adjustments/credits-rollback', { orgId });
+  return {
+    balance: numberOrNull(payload?.balance),
+    grants: (Array.isArray(payload?.grants) ? payload.grants : []).map(normalizeRemovableGrant).filter((grant) => grant.id),
+  };
+}
+
+export async function previewCreditRollback({ orgId, transactionId }) {
+  return apiPost('/admin/support-adjustments/credits-rollback', { orgId, transactionId });
+}
+
+export async function applyCreditRollback({ orgId, transactionId, by, note }) {
+  return apiPost('/admin/support-adjustments/credits-rollback', {
+    orgId, transactionId, by, ...(note ? { note } : {}), apply: true,
+  });
+}
+
+export function normalizeRemovableGrant(row) {
+  return {
+    id: text(row?.id),
+    refType: text(row?.refType),
+    refId: text(row?.refId),
+    amount: numberOrNull(row?.amount),
+    note: text(row?.note),
+    createdAt: text(row?.createdAt),
+    alreadyReversed: numberOrNull(row?.alreadyReversed) ?? 0,
+    reversalExists: row?.reversalExists === true,
+    removableNow: numberOrNull(row?.removableNow) ?? 0,
+  };
+}
+
+const GRANT_TYPE_LABELS = {
+  ai_studio_invoice: 'AI Studio invoice',
+  support_manual_grant: 'Support grant',
+};
+
+export function removableGrantLabel(grant) {
+  const kind = GRANT_TYPE_LABELS[grant?.refType] || 'Grant';
+  const when = grant?.createdAt ? new Date(grant.createdAt) : null;
+  const date = when && !Number.isNaN(when.getTime()) ? when.toLocaleDateString() : '';
+  const status = grant?.reversalExists ? ' (already removed)' : '';
+  return `${kind}${date ? ` ${date}` : ''}: ${formatCredits(grant?.amount)} cr${status}`;
+}
+
+// Plain sentences for the preview box. The balance is shared with the plan's own
+// credits, so "cannot remove" means the balance is too low, not "spent".
+export function creditRollbackPreviewLines(response) {
+  const preview = response?.preview;
+  if (!preview) return [];
+  if (preview.reversalExists) {
+    return ['These credits were already removed once. Removing again changes nothing.'];
+  }
+  const lines = [
+    `Grant: ${formatCredits(preview.grantAmount)} credits${preview.alreadyReversed ? ` (${formatCredits(preview.alreadyReversed)} already removed)` : ''}.`,
+    `Will remove now: ${formatCredits(preview.removeNow)} credits. Balance ${formatCredits(preview.balanceBefore)} -> ${formatCredits(preview.balanceAfter)}.`,
+  ];
+  if (preview.cannotRemove > 0) {
+    lines.push(`Cannot remove: ${formatCredits(preview.cannotRemove)} credits (balance too low). The balance is never taken below zero.`);
+  }
+  return lines;
+}
+
+// #222 Extra posts today.
+export async function previewExtraPosts({ orgId, userId, extra }) {
+  return apiPost('/admin/support-adjustments/extra-posts', { orgId, userId, extra });
+}
+
+export async function applyExtraPosts({ orgId, userId, extra, by, note }) {
+  return apiPost('/admin/support-adjustments/extra-posts', {
+    orgId, userId, extra, by, ...(note ? { note } : {}), apply: true,
+  });
+}
+
+// Reps who can actually post today: Marketplace posting on and not removed.
+export function extraPostsCandidates(users) {
+  return (Array.isArray(users) ? users : [])
+    .filter((user) => user && user.id && user.canPostMarketplace === true && !user.deactivatedAt)
+    .map((user) => ({
+      id: text(user.id),
+      label: text(user.displayName) || text(user.username) || text(user.email) || text(user.id),
+      role: text(user.role),
+      postsToday: numberOrNull(user.postsToday),
+    }));
+}
+
+export function extraPostsSummaryLines(response) {
+  if (!response || typeof response !== 'object') return [];
+  const ends = response.endsAt ? new Date(response.endsAt) : null;
+  const endsText = ends && !Number.isNaN(ends.getTime())
+    ? ends.toLocaleString(undefined, { timeZone: response.timezone || undefined, dateStyle: 'medium', timeStyle: 'short' })
+    : 'the store\'s midnight';
+  const lines = [
+    `Daily limit today: ${formatCredits(response.limitBefore)} -> ${formatCredits(response.limitAfter)} (plan ${formatCredits(response.baseLimit)} + ${formatCredits(response.extraAfter)} extra).`,
+    `Posted so far today: ${formatCredits(response.postsToday)}. Ends at ${endsText}${response.timezone ? ` (${response.timezone})` : ''}.`,
+  ];
+  if (response.mode === 'apply' && response.changed === false) lines.push('No change: this rep already has exactly this for today.');
+  if (response.mode !== 'apply' && response.wouldChange === false) lines.push('Applying would change nothing: this rep already has exactly this for today.');
+  return lines;
+}
+
+// The cloud writes these refusals for staff, so show its own sentence.
+export function supportLeverError(err) {
+  const reason = String(err?.reason || '').toUpperCase();
+  if (['OPS_NOT_CONFIGURED', 'OPS_TOKEN_REJECTED', 'CLOUD_UNREACHABLE'].includes(reason)) return friendlyAdjustmentError(err);
+  if (reason === 'ORIGIN_NOT_ALLOWED') return 'Open the admin page at autolander.ai to make this change.';
+  const diagnostic = typeof err?.serverMessage === 'string' ? err.serverMessage.trim() : '';
+  if (diagnostic && diagnostic.toUpperCase() !== reason) return diagnostic;
+  return friendlyAdjustmentError(err);
+}
+
 export function createBillingDateOperationId() {
   if (typeof globalThis.crypto?.randomUUID === 'function') {
     return globalThis.crypto.randomUUID();

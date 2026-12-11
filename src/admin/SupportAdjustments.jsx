@@ -1,24 +1,54 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, CheckCircle, Gift, Loader2, Percent, RefreshCw, Search, Sparkles } from 'lucide-react';
+import { CalendarDays, CheckCircle, Eye, Gift, Loader2, Minus, Percent, Plus, RefreshCw, Search, Sparkles, Users } from 'lucide-react';
 import {
   SUPPORT_ADJUSTMENTS_SETUP_NOTE,
+  applyCreditRollback,
+  applyExtraPosts,
   canDiscount,
   canScheduleBillingDate,
   candidateLabel,
   candidatePeople,
+  creditRollbackPreviewLines,
+  extraPostsCandidates,
+  extraPostsSummaryLines,
   formatCents,
   formatCredits,
   friendlyAdjustmentError,
   grantSupportCredits,
   isSupportAdjustmentsNotConfigured,
   issueSupportDiscount,
+  listRemovableCreditGrants,
+  previewCreditRollback,
+  previewExtraPosts,
+  removableGrantLabel,
   scheduleNextBillingDate,
   searchSupportCandidates,
   subscriptionSummary,
+  supportLeverError,
 } from './lib/support-adjustments.js';
+import { fetchAccount } from './lib/analytics.js';
+import { operatorNameError } from './lib/login-email.js';
 
 const DEFAULT_CREDIT_NOTE = 'Support credit adjustment';
 const DEFAULT_DISCOUNT_NOTE = 'Support discount adjustment';
+const DEFAULT_ROLLBACK_NOTE = 'Credits removed by support';
+const OPERATOR_KEY = 'al_admin_operator';
+
+function rememberedOperator() {
+  try {
+    return localStorage.getItem(OPERATOR_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function rememberOperator(name) {
+  try {
+    localStorage.setItem(OPERATOR_KEY, name);
+  } catch {
+    /* private mode: nothing to remember */
+  }
+}
 
 export default function SupportAdjustments({ embedded = false }) {
   const [query, setQuery] = useState('');
@@ -42,6 +72,22 @@ export default function SupportAdjustments({ embedded = false }) {
   const [nextBillingDate, setNextBillingDate] = useState('');
   const [billingDatePending, setBillingDatePending] = useState(false);
   const [billingDateMessage, setBillingDateMessage] = useState(null);
+
+  // Who is making a Remove credits / Extra posts change (written to the audit row).
+  const [operator, setOperator] = useState(rememberedOperator);
+
+  const [rollbackGrants, setRollbackGrants] = useState(null);
+  const [rollbackGrantId, setRollbackGrantId] = useState('');
+  const [rollbackPreview, setRollbackPreview] = useState(null);
+  const [rollbackPending, setRollbackPending] = useState(false);
+  const [rollbackMessage, setRollbackMessage] = useState(null);
+
+  const [extraReps, setExtraReps] = useState(null);
+  const [extraUserId, setExtraUserId] = useState('');
+  const [extraCount, setExtraCount] = useState('4');
+  const [extraPreview, setExtraPreview] = useState(null);
+  const [extraPending, setExtraPending] = useState(false);
+  const [extraMessage, setExtraMessage] = useState(null);
 
   useEffect(() => {
     const q = query.trim();
@@ -80,6 +126,168 @@ export default function SupportAdjustments({ embedded = false }) {
     setDiscountMessage(null);
     setBillingDateMessage(null);
     setNextBillingDate(firstSafeBillingDate(candidate));
+    setRollbackGrants(null);
+    setRollbackGrantId('');
+    setRollbackPreview(null);
+    setRollbackMessage(null);
+    setExtraReps(null);
+    setExtraUserId('');
+    setExtraPreview(null);
+    setExtraMessage(null);
+  }
+
+  function operatorReady(setMessage) {
+    const error = operatorNameError(operator);
+    if (error) {
+      setMessage({ type: 'error', text: `${error} It goes in the audit log.` });
+      return false;
+    }
+    rememberOperator(operator.trim());
+    return true;
+  }
+
+  function updateBalance(balance) {
+    if (!Number.isFinite(Number(balance))) return;
+    const updated = { ...selected, creditBalance: Number(balance) };
+    setSelected(updated);
+    setCandidates((rows) => rows.map((row) => (row.orgId === updated.orgId ? { ...row, creditBalance: Number(balance) } : row)));
+  }
+
+  async function loadRemovableGrants() {
+    if (!selected?.orgId || rollbackPending) return;
+    setRollbackPending(true);
+    setRollbackMessage(null);
+    setRollbackPreview(null);
+    try {
+      const { grants, balance } = await listRemovableCreditGrants(selected.orgId);
+      setRollbackGrants(grants);
+      setRollbackGrantId(grants.find((grant) => !grant.reversalExists)?.id || '');
+      updateBalance(balance);
+      if (!grants.length) setRollbackMessage({ type: 'error', text: 'No AI Studio invoice or support grants on this account.' });
+    } catch (err) {
+      if (isSupportAdjustmentsNotConfigured(err)) setUnavailable(true);
+      setRollbackMessage({ type: 'error', text: supportLeverError(err) });
+    } finally {
+      setRollbackPending(false);
+    }
+  }
+
+  async function previewRollback() {
+    if (!selected?.orgId || !rollbackGrantId || rollbackPending) return;
+    setRollbackPending(true);
+    setRollbackMessage(null);
+    setRollbackPreview(null);
+    try {
+      const response = await previewCreditRollback({ orgId: selected.orgId, transactionId: rollbackGrantId });
+      setRollbackPreview({ ...response, transactionId: rollbackGrantId });
+    } catch (err) {
+      setRollbackMessage({ type: 'error', text: supportLeverError(err) });
+    } finally {
+      setRollbackPending(false);
+    }
+  }
+
+  async function submitRollback(event) {
+    event.preventDefault();
+    if (!selected?.orgId || rollbackPending || !rollbackPreview) return;
+    if (rollbackPreview.transactionId !== rollbackGrantId) return;
+    if (!operatorReady(setRollbackMessage)) return;
+    setRollbackPending(true);
+    setRollbackMessage(null);
+    try {
+      const response = await applyCreditRollback({
+        orgId: selected.orgId,
+        transactionId: rollbackGrantId,
+        by: operator.trim(),
+        note: DEFAULT_ROLLBACK_NOTE,
+      });
+      const result = response?.result || {};
+      updateBalance(result.balanceAfter);
+      setRollbackPreview(null);
+      setRollbackGrants(null);
+      setRollbackMessage({
+        type: 'success',
+        text: response?.changed
+          ? `${formatCredits(result.removed)} credits removed. Balance is now ${formatCredits(result.balanceAfter)}.`
+          : `Nothing changed: these credits were already removed. Balance is ${formatCredits(result.balanceAfter)}.`,
+      });
+    } catch (err) {
+      setRollbackMessage({ type: 'error', text: supportLeverError(err) });
+    } finally {
+      setRollbackPending(false);
+    }
+  }
+
+  async function loadExtraReps() {
+    if (!selected?.orgId || extraPending) return;
+    setExtraPending(true);
+    setExtraMessage(null);
+    setExtraPreview(null);
+    try {
+      const account = await fetchAccount(selected.orgId);
+      const reps = extraPostsCandidates(account?.users);
+      setExtraReps(reps);
+      setExtraUserId(reps[0]?.id || '');
+      if (!reps.length) setExtraMessage({ type: 'error', text: 'No rep on this account has Marketplace posting turned on.' });
+    } catch (err) {
+      setExtraMessage({ type: 'error', text: supportLeverError(err) });
+    } finally {
+      setExtraPending(false);
+    }
+  }
+
+  function extraInput() {
+    const extra = Number(extraCount);
+    if (!Number.isInteger(extra) || extra < 0) {
+      setExtraMessage({ type: 'error', text: 'Enter a whole number of extra posts (0 removes today\'s extra).' });
+      return null;
+    }
+    return { orgId: selected.orgId, userId: extraUserId, extra };
+  }
+
+  async function previewExtra() {
+    if (!selected?.orgId || !extraUserId || extraPending) return;
+    const input = extraInput();
+    if (!input) return;
+    setExtraPending(true);
+    setExtraMessage(null);
+    setExtraPreview(null);
+    try {
+      const response = await previewExtraPosts(input);
+      setExtraPreview({ ...response, input });
+    } catch (err) {
+      setExtraMessage({ type: 'error', text: supportLeverError(err) });
+    } finally {
+      setExtraPending(false);
+    }
+  }
+
+  async function submitExtra(event) {
+    event.preventDefault();
+    if (!selected?.orgId || extraPending || !extraPreview) return;
+    const input = extraInput();
+    if (!input) return;
+    if (input.userId !== extraPreview.input?.userId || input.extra !== extraPreview.input?.extra) {
+      setExtraMessage({ type: 'error', text: 'The rep or number changed. Preview again first.' });
+      return;
+    }
+    if (!operatorReady(setExtraMessage)) return;
+    setExtraPending(true);
+    setExtraMessage(null);
+    try {
+      const response = await applyExtraPosts({ ...input, by: operator.trim() });
+      setExtraPreview(null);
+      setExtraMessage({
+        type: 'success',
+        text: response?.changed
+          ? `Done. ${extraPostsSummaryLines(response)[0] || ''}`.trim()
+          : 'No change: this rep already has exactly this for today.',
+      });
+    } catch (err) {
+      setExtraMessage({ type: 'error', text: supportLeverError(err) });
+    } finally {
+      setExtraPending(false);
+    }
   }
 
   async function submitCredits(event) {
@@ -399,6 +607,87 @@ export default function SupportAdjustments({ embedded = false }) {
                   <Message message={creditMessage} />
                 </form>
 
+                <label className="block space-y-1.5 border-t border-white/10 pt-4">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-slate-600">Your name (for the audit log)</span>
+                  <input
+                    type="text"
+                    autoComplete="name"
+                    maxLength={60}
+                    value={operator}
+                    onChange={(event) => setOperator(event.target.value)}
+                    className="h-10 w-full rounded-xl border border-white/10 bg-black/40 px-3 text-sm text-white outline-none focus:border-emerald-500/60"
+                  />
+                </label>
+
+                <form onSubmit={submitRollback} className="space-y-3">
+                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                    <Minus size={14} />
+                    Remove AI Credits
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-400">
+                    Takes back what is left of one AI Studio invoice or support grant, for example after a refund. The
+                    balance is shared with the plan&apos;s own monthly credits, so at most the current balance can be
+                    removed and it never goes below zero. Each grant can be removed once.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={loadRemovableGrants}
+                    disabled={rollbackPending}
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 px-4 text-[10px] font-black uppercase italic tracking-tight text-slate-200 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {rollbackPending && !rollbackGrants ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
+                    Find Grants
+                  </button>
+                  {rollbackGrants?.length > 0 && (
+                    <div className="space-y-2">
+                      {rollbackGrants.map((grant) => (
+                        <label key={grant.id} className="flex items-start gap-2 text-xs text-slate-300">
+                          <input
+                            type="radio"
+                            name="rollback-grant"
+                            value={grant.id}
+                            checked={rollbackGrantId === grant.id}
+                            disabled={grant.reversalExists}
+                            onChange={() => { setRollbackGrantId(grant.id); setRollbackPreview(null); }}
+                            className="mt-0.5"
+                          />
+                          <span>
+                            {removableGrantLabel(grant)}
+                            {grant.refId && <span className="block text-[10px] text-slate-500">{grant.refId}</span>}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                  {rollbackGrants?.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={previewRollback}
+                        disabled={rollbackPending || !rollbackGrantId}
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 px-4 text-[10px] font-black uppercase italic tracking-tight text-slate-200 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Eye size={14} />
+                        Preview
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={rollbackPending || !rollbackPreview || rollbackPreview.transactionId !== rollbackGrantId || !(rollbackPreview.preview?.removeNow > 0)}
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-red-600 px-5 text-[10px] font-black uppercase italic tracking-tight text-white transition hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {rollbackPending && rollbackPreview ? <Loader2 size={14} className="animate-spin" /> : <Minus size={14} />}
+                        Remove Credits
+                      </button>
+                    </div>
+                  )}
+                  {rollbackPreview && (
+                    <div className="space-y-1 rounded-lg border border-amber-400/20 bg-amber-400/[0.06] px-3 py-2 text-xs font-bold text-amber-100">
+                      {creditRollbackPreviewLines(rollbackPreview).map((line) => <p key={line}>{line}</p>)}
+                    </div>
+                  )}
+                  <Message message={rollbackMessage} />
+                </form>
+
                 <form onSubmit={submitDiscount} className="space-y-3 border-t border-white/10 pt-4">
                   <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
                     <Percent size={14} />
@@ -439,6 +728,83 @@ export default function SupportAdjustments({ embedded = false }) {
                     )}
                   </div>
                   <Message message={discountMessage} />
+                </form>
+
+                <form onSubmit={submitExtra} className="space-y-3 border-t border-white/10 pt-4">
+                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                    <Plus size={14} />
+                    Extra Posts Today
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-400">
+                    Raises one rep&apos;s posting limit for the store&apos;s current day only (up to their plan&apos;s daily
+                    amount again). It ends at the store&apos;s midnight. Applying again sets the number; it never stacks.
+                    Give it early in the day so Auto-Pilot can spread the posts out.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={loadExtraReps}
+                    disabled={extraPending}
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 px-4 text-[10px] font-black uppercase italic tracking-tight text-slate-200 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {extraPending && !extraReps ? <Loader2 size={14} className="animate-spin" /> : <Users size={14} />}
+                    Load Reps
+                  </button>
+                  {extraReps?.length > 0 && (
+                    <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_120px]">
+                      <label className="space-y-1.5">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-600">Rep</span>
+                        <select
+                          value={extraUserId}
+                          onChange={(event) => { setExtraUserId(event.target.value); setExtraPreview(null); }}
+                          className="h-10 w-full rounded-xl border border-white/10 bg-black/40 px-3 text-sm text-white outline-none focus:border-emerald-500/60"
+                        >
+                          {extraReps.map((rep) => (
+                            <option key={rep.id} value={rep.id}>
+                              {rep.label}{rep.role ? ` (${rep.role})` : ''}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="space-y-1.5">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-600">Extra posts</span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={extraCount}
+                          onChange={(event) => { setExtraCount(event.target.value); setExtraPreview(null); }}
+                          className="h-10 w-full rounded-xl border border-white/10 bg-black/40 px-3 text-sm font-bold text-white outline-none focus:border-emerald-500/60"
+                        />
+                      </label>
+                    </div>
+                  )}
+                  {extraReps?.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={previewExtra}
+                        disabled={extraPending || !extraUserId}
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 px-4 text-[10px] font-black uppercase italic tracking-tight text-slate-200 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <Eye size={14} />
+                        Preview
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={extraPending || !extraPreview}
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-[10px] font-black uppercase italic tracking-tight text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {extraPending && extraPreview ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
+                        Apply
+                      </button>
+                    </div>
+                  )}
+                  {extraPreview && (
+                    <div className="space-y-1 rounded-lg border border-blue-400/20 bg-blue-400/[0.06] px-3 py-2 text-xs font-bold text-blue-100">
+                      {extraPostsSummaryLines(extraPreview).map((line) => <p key={line}>{line}</p>)}
+                    </div>
+                  )}
+                  <Message message={extraMessage} />
                 </form>
               </>
             ) : (
