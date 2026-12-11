@@ -8,6 +8,12 @@
 # and only for the URLs this publish actually changed.
 #
 # run-name carries the slug so the admin UI can label in-flight runs.
+#
+# #240 (2026-12-11): the 11-24 and 12-07 publishes failed at the Pages deploy with "No artifacts
+# named github-pages were found": the deploy read this run's artifact list half a second after
+# the upload finalized, before the list showed it. A wait step now holds the deploy until the
+# artifact is listed, and a failed run posts one line to Slack (repo secret SLACK_OPS_WEBHOOK_URL;
+# without it the run only writes a warning).
 
 name: Publish article
 
@@ -25,6 +31,8 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  # Read-only: lets the wait step list this run's artifacts.
+  actions: read
 
 # Same group as deploy.yml so a publish never deploys Pages concurrently with a normal
 # main-push deploy. cancel-in-progress stays false here: a queued publish waits its turn.
@@ -59,6 +67,27 @@ jobs:
         with:
           path: dist
 
+      # The deploy step below looks the artifact up in this run's artifact list right after the
+      # upload, and that list can lag the upload by a moment. Wait (up to 90 s) until it is
+      # listed. If it never shows, deploy anyway so the failure stays visible.
+      - name: Wait until the Pages artifact is listed for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          for attempt in $(seq 1 18); do
+            count=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?name=github-pages" --jq '.total_count' 2>/dev/null || echo 0)
+            case "$count" in ''|*[!0-9]*) count=0 ;; esac
+            if [ "$count" -ge 1 ]; then
+              echo "The github-pages artifact is listed (check $attempt)."
+              sleep 3
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::The github-pages artifact was still not listed after 90 seconds. Deploying anyway."
+
       - id: deployment
         uses: actions/deploy-pages@v4
 
@@ -67,3 +96,27 @@ jobs:
 
       - name: WebSub ping + live verification (blog posts)
         run: node scripts/blog/post-publish.mjs
+
+      # One Slack line when any step above failed. Never changes the job result.
+      - name: Post to Slack when the publish failed
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_OPS_WEBHOOK_URL }}
+          DEPLOY_OUTCOME: ${{ steps.deployment.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "::warning::SLACK_OPS_WEBHOOK_URL is not set as a repo secret, so this failure was not posted to Slack."
+            exit 0
+          fi
+          slug=$(printf '%s' "$ARTICLE_SLUG" | tr -cd 'a-z0-9-' | cut -c1-120)
+          if [ "$DEPLOY_OUTCOME" = "success" ]; then
+            text="Website publish for ${slug:-unknown} went live, but a step after the deploy failed (IndexNow or the live check). Run: $RUN_URL"
+          else
+            text="Website publish failed for ${slug:-unknown}: the article is not live on autolander.ai. Dispatch Publish article again with this slug. Run: $RUN_URL"
+          fi
+          payload=$(jq -n --arg text "$text" '{text: $text}')
+          if ! curl -sS --fail -m 10 -H 'Content-Type: application/json' -d "$payload" "$SLACK_WEBHOOK_URL" > /dev/null; then
+            echo "::warning::The Slack post failed."
+          fi
+          exit 0
