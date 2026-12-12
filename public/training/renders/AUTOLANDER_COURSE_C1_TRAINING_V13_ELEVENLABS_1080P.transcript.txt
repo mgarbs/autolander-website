@@ -2,7 +2,7 @@ Manual selection or Auto-Pilot
 
 Use manual selection when you have particular vehicles in mind. Choose them in Post to Market and start that batch. Use Auto-Pilot for the ongoing routine.
 
-Let's find its settings. Click Post to Market in the left sidebar. Find Auto-Pilot, then choose Configure.
+Let's find its settings. Click Post to Market in the left sidebar. Find Auto-Pilot, then choose Customize. My Order sits right next to it.
 
 Set the start and stop times for your posting window. Choose which inventory to use, then your photo options. Read the message about the window and your account's daily allowance.
 

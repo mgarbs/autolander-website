@@ -1,0 +1,15 @@
+Set your posting order with My Order
+
+My Order gives you control over which cars Auto-Pilot posts first. Instead of leaving the order to Auto-Pilot, you can put specific cars at the top, your newest arrivals, your best sellers, or the units your store wants moved. Let's walk through it.
+
+In Post to Market, find the Auto-Pilot card. My Order sits right next to Customize. Click My Order, and a window opens with your cars in line. At the top, you can filter by New, Used, or New and Used, and by Auto-Pilot's feeds or All feeds. Auto-Pilot only posts cars that match your Customize settings, so set these filters to match. Other cars in this list post only when you queue them yourself.
+
+Each car shows its spot in line. Number one is the top of the list, and Auto-Pilot posts from number one down, skipping any car it can't post yet. To move a car, click it and pick its new spot, or hold the six-dot grip on the left and drag it. For example, drag the car in spot one down to spot six. Repeat until the line looks the way you want.
+
+Under each car, you'll see a heat score from one to one hundred, with a label: Cold, Cool, Warm, Hot, or On Fire. AutoLander scores each car on what tends to sell fast on Marketplace: its price, how it's priced against similar cars across AutoLander, its age and mileage, how quickly that make sells, how long it's been on your lot, recent price drops, buyer interest and its photos. On Fire cars are the ones we suggest posting first, then Hot and Warm. A score doesn't guarantee a sale, but it helps you decide which cars deserve exposure first. Your own order always comes first.
+
+Want a car to go next? You don't have to drag it through the whole list. Click Post Next on the right side of that car, and it jumps to number one. Prioritizing several cars today? Click Post Next on each, then use the grips to put them in the order you want. On a big inventory, that saves a lot of scrolling.
+
+When the order looks right, click Done at the bottom right. Your order saves as you go. Now turn Auto-Pilot on. You can minimize AutoLander and keep working. Keep the computer on, connected to the internet, with AutoLander running. Auto-Pilot follows your order, your daily allowance and each car's eligibility. You don't post each car by hand.
+
+Here's the routine we recommend each morning. Open Post to Market. Open My Order and look at the heat scores. Click Post Next on your On Fire cars and anything else you want out today, then arrange them. Click Done, turn Auto-Pilot on, and get back to selling. Your inventory. Your order. Your Auto-Pilot.

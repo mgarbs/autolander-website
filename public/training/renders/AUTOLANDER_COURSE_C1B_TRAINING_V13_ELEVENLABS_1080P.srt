@@ -1,0 +1,443 @@
+1
+00:00:00,150 --> 00:00:01,170
+My Order gives you
+
+2
+00:00:01,170 --> 00:00:02,450
+control over which cars
+
+3
+00:00:02,450 --> 00:00:04,280
+Auto-Pilot posts first.
+
+4
+00:00:04,450 --> 00:00:05,470
+Instead of leaving the
+
+5
+00:00:05,470 --> 00:00:06,770
+order to Auto-Pilot,
+
+6
+00:00:06,770 --> 00:00:07,790
+you can put specific
+
+7
+00:00:07,790 --> 00:00:09,120
+cars at the top,
+
+8
+00:00:09,270 --> 00:00:10,700
+your newest arrivals,
+
+9
+00:00:10,770 --> 00:00:11,790
+your best sellers,
+
+10
+00:00:11,990 --> 00:00:13,010
+or the units your
+
+11
+00:00:13,010 --> 00:00:14,440
+store wants moved.
+
+12
+00:00:14,730 --> 00:00:16,100
+Let's walk through it.
+
+13
+00:00:16,580 --> 00:00:17,880
+In Post to Market,
+
+14
+00:00:17,880 --> 00:00:19,650
+find the Auto-Pilot card.
+
+15
+00:00:20,120 --> 00:00:21,320
+My Order sits right
+
+16
+00:00:21,320 --> 00:00:22,930
+next to Customize.
+
+17
+00:00:23,120 --> 00:00:24,140
+Click My Order,
+
+18
+00:00:24,140 --> 00:00:25,620
+and a window opens with
+
+19
+00:00:25,620 --> 00:00:26,910
+your cars in line.
+
+20
+00:00:27,380 --> 00:00:28,400
+At the top,
+
+21
+00:00:28,400 --> 00:00:29,710
+you can filter by New,
+
+22
+00:00:29,760 --> 00:00:31,930
+Used, or New and Used,
+
+23
+00:00:31,960 --> 00:00:33,480
+and by Auto-Pilot's feeds
+
+24
+00:00:33,480 --> 00:00:35,150
+or All feeds.
+
+25
+00:00:35,760 --> 00:00:37,780
+Auto-Pilot only posts cars that
+
+26
+00:00:37,780 --> 00:00:39,550
+match your Customize settings,
+
+27
+00:00:39,640 --> 00:00:41,730
+so set these filters to match.
+
+28
+00:00:41,980 --> 00:00:43,320
+Other cars in this
+
+29
+00:00:43,320 --> 00:00:44,900
+list post only when
+
+30
+00:00:44,900 --> 00:00:46,310
+you queue them yourself.
+
+31
+00:00:47,010 --> 00:00:49,260
+Each car shows its spot in line.
+
+32
+00:00:49,550 --> 00:00:50,530
+Number one is the
+
+33
+00:00:50,530 --> 00:00:51,550
+top of the list,
+
+34
+00:00:51,550 --> 00:00:53,130
+and Auto-Pilot posts from
+
+35
+00:00:53,130 --> 00:00:54,340
+number one down,
+
+36
+00:00:54,410 --> 00:00:55,630
+skipping any car it
+
+37
+00:00:55,630 --> 00:00:56,820
+can't post yet.
+
+38
+00:00:57,070 --> 00:00:58,090
+To move a car,
+
+39
+00:00:58,090 --> 00:00:59,820
+click it and pick its new spot,
+
+40
+00:01:00,030 --> 00:01:01,670
+or hold the six-dot grip on
+
+41
+00:01:01,670 --> 00:01:03,100
+the left and drag it.
+
+42
+00:01:03,350 --> 00:01:05,230
+For example, drag the car in
+
+43
+00:01:05,230 --> 00:01:07,360
+spot one down to spot six.
+
+44
+00:01:07,470 --> 00:01:08,850
+Repeat until the line looks
+
+45
+00:01:08,850 --> 00:01:09,960
+the way you want.
+
+46
+00:01:10,560 --> 00:01:11,580
+Under each car,
+
+47
+00:01:11,580 --> 00:01:12,700
+you'll see a heat score
+
+48
+00:01:12,700 --> 00:01:14,000
+from one to one hundred,
+
+49
+00:01:14,000 --> 00:01:15,350
+with a label:
+
+50
+00:01:15,460 --> 00:01:18,070
+Cold, Cool, Warm,
+
+51
+00:01:18,240 --> 00:01:20,090
+Hot, or On Fire.
+
+52
+00:01:20,620 --> 00:01:22,300
+AutoLander scores each car
+
+53
+00:01:22,300 --> 00:01:23,320
+on what tends to
+
+54
+00:01:23,320 --> 00:01:25,010
+sell fast on Marketplace:
+
+55
+00:01:25,040 --> 00:01:26,520
+its price, how it's
+
+56
+00:01:26,520 --> 00:01:27,540
+priced against similar
+
+57
+00:01:27,540 --> 00:01:29,250
+cars across AutoLander,
+
+58
+00:01:29,360 --> 00:01:30,950
+its age and mileage,
+
+59
+00:01:31,220 --> 00:01:32,970
+how quickly that make sells,
+
+60
+00:01:33,140 --> 00:01:34,850
+how long it's been on your lot,
+
+61
+00:01:34,980 --> 00:01:36,100
+recent price drops,
+
+62
+00:01:36,100 --> 00:01:39,070
+buyer interest and its photos.
+
+63
+00:01:39,600 --> 00:01:40,800
+On Fire cars are the
+
+64
+00:01:40,800 --> 00:01:42,810
+ones we suggest posting first,
+
+65
+00:01:42,900 --> 00:01:44,350
+then Hot and Warm.
+
+66
+00:01:44,780 --> 00:01:45,800
+A score doesn't
+
+67
+00:01:45,800 --> 00:01:46,860
+guarantee a sale,
+
+68
+00:01:46,860 --> 00:01:47,460
+but it helps you
+
+69
+00:01:47,460 --> 00:01:48,480
+decide which cars
+
+70
+00:01:48,480 --> 00:01:50,110
+deserve exposure first.
+
+71
+00:01:50,620 --> 00:01:51,600
+Your own order
+
+72
+00:01:51,600 --> 00:01:52,770
+always comes first.
+
+73
+00:01:53,470 --> 00:01:54,920
+Want a car to go next?
+
+74
+00:01:55,010 --> 00:01:56,030
+You don't have to drag
+
+75
+00:01:56,030 --> 00:01:57,410
+it through the whole list.
+
+76
+00:01:57,410 --> 00:01:58,990
+Click Post Next on the
+
+77
+00:01:58,990 --> 00:02:00,090
+right side of that car,
+
+78
+00:02:00,090 --> 00:02:02,120
+and it jumps to number one.
+
+79
+00:02:02,730 --> 00:02:04,560
+Prioritizing several cars today?
+
+80
+00:02:04,790 --> 00:02:06,750
+Click Post Next on each,
+
+81
+00:02:06,750 --> 00:02:08,010
+then use the grips to put
+
+82
+00:02:08,010 --> 00:02:09,500
+them in the order you want.
+
+83
+00:02:09,770 --> 00:02:11,000
+On a big inventory,
+
+84
+00:02:11,170 --> 00:02:12,760
+that saves a lot of scrolling.
+
+85
+00:02:13,500 --> 00:02:14,980
+When the order looks right,
+
+86
+00:02:14,980 --> 00:02:16,930
+click Done at the bottom right.
+
+87
+00:02:17,140 --> 00:02:18,830
+Your order saves as you go.
+
+88
+00:02:19,500 --> 00:02:21,370
+Now turn Auto-Pilot on.
+
+89
+00:02:21,780 --> 00:02:23,220
+You can minimize AutoLander
+
+90
+00:02:23,220 --> 00:02:24,430
+and keep working.
+
+91
+00:02:25,180 --> 00:02:26,630
+Keep the computer on,
+
+92
+00:02:26,660 --> 00:02:27,680
+connected to the internet,
+
+93
+00:02:27,680 --> 00:02:29,450
+with AutoLander running.
+
+94
+00:02:30,060 --> 00:02:32,010
+Auto-Pilot follows your order,
+
+95
+00:02:32,060 --> 00:02:33,340
+your daily allowance and
+
+96
+00:02:33,340 --> 00:02:34,830
+each car's eligibility.
+
+97
+00:02:35,440 --> 00:02:37,770
+You don't post each car by hand.
+
+98
+00:02:38,490 --> 00:02:39,610
+Here's the routine we
+
+99
+00:02:39,610 --> 00:02:41,240
+recommend each morning.
+
+100
+00:02:41,530 --> 00:02:43,140
+Open Post to Market.
+
+101
+00:02:43,310 --> 00:02:44,870
+Open My Order and look
+
+102
+00:02:44,870 --> 00:02:46,000
+at the heat scores.
+
+103
+00:02:46,450 --> 00:02:48,330
+Click Post Next on your
+
+104
+00:02:48,330 --> 00:02:50,130
+On Fire cars and anything
+
+105
+00:02:50,130 --> 00:02:51,620
+else you want out today,
+
+106
+00:02:51,770 --> 00:02:53,000
+then arrange them.
+
+107
+00:02:53,090 --> 00:02:55,330
+Click Done, turn Auto-Pilot on,
+
+108
+00:02:55,330 --> 00:02:56,980
+and get back to selling.
+
+109
+00:02:57,410 --> 00:02:58,500
+Your inventory.
+
+110
+00:02:58,870 --> 00:02:59,890
+Your order.
+
+111
+00:03:00,050 --> 00:03:01,500
+Your Auto-Pilot.
