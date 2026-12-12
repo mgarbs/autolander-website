@@ -48,59 +48,59 @@ You'll see two routes:
 00:00:23.210 --> 00:00:25.390
 Website Scrape and Data Feed.
 
-00:00:25.750 --> 00:00:27.010
+00:00:25.834 --> 00:00:27.242
 Let's start with a website.
 
-00:00:27.010 --> 00:00:28.840
-For Cars dot com
+00:00:27.618 --> 00:00:29.324
+Use your dealership's own website
 
-00:00:28.840 --> 00:00:30.650
-or CarGurus, copy
+00:00:29.324 --> 00:00:30.007
+first.
 
-00:00:30.650 --> 00:00:32.120
-the address of your dealership's
+00:00:30.422 --> 00:00:31.638
+Copy the address of its
 
-00:00:32.120 --> 00:00:33.140
+00:00:31.638 --> 00:00:32.968
 inventory page.
 
-00:00:33.430 --> 00:00:35.750
-Back in AutoLander, choose Enter
+00:00:33.265 --> 00:00:35.559
+Cars dot com or CarGurus are
 
-00:00:35.750 --> 00:00:37.990
-a URL under Website Scrape.
+00:00:35.559 --> 00:00:36.912
+a backup if your website
 
-00:00:38.140 --> 00:00:39.160
-Paste that address
+00:00:36.912 --> 00:00:37.988
+doesn't sync.
 
-00:00:39.160 --> 00:00:40.480
-into Website URL.
+00:00:38.481 --> 00:00:40.066
+Back in AutoLander,
 
-00:00:40.620 --> 00:00:41.640
-You can add
+00:00:40.167 --> 00:00:41.932
+choose Enter a URL under
 
-00:00:41.640 --> 00:00:42.750
-the dealer name as well.
+00:00:41.932 --> 00:00:43.360
+Website Scrape.
 
-00:00:42.960 --> 00:00:43.980
-Click Verify
+00:00:43.461 --> 00:00:45.520
+Paste that address into Website
 
-00:00:43.980 --> 00:00:45.270
-and read the result.
+00:00:45.520 --> 00:00:46.184
+URL.
 
-00:00:45.590 --> 00:00:46.950
-When the source is ready,
+00:00:46.912 --> 00:00:48.226
+You can name your dealership
 
-00:00:46.950 --> 00:00:48.810
-choose Connect Website.
+00:00:48.226 --> 00:00:49.086
+if you like.
 
-00:00:48.810 --> 00:00:50.920
-For a custom dealership website,
+00:00:49.187 --> 00:00:51.242
+Then click Connect Website.
 
-00:00:51.220 --> 00:00:52.780
-first ask AutoLander
+00:00:51.500 --> 00:00:53.069
+Your vehicle count appears on
 
-00:00:52.780 --> 00:00:54.220
-to confirm that it's supported.
+00:00:53.069 --> 00:00:53.996
+the feed card.
 
 00:00:54.380 --> 00:00:55.680
 Now look at Data Feed.
