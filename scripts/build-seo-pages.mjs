@@ -579,7 +579,7 @@ function sitemapXml() {
     { loc: SITE.origin + NAV.autoposter.path, pri: '0.8', freq: 'monthly' },
     { loc: SITE.origin + NAV.mktgHub.path, pri: '0.9', freq: 'weekly' },
     { loc: SITE.origin + NAV.mktgIdeas.path, pri: '0.8', freq: 'weekly' },
-    { loc: SITE.origin + NAV.salesLeads.path, pri: '0.8', freq: 'weekly' },
+    { loc: SITE.origin + NAV.salesLeads.path, pri: '0.8', freq: 'weekly', lastmod: '2026-12-14' },
     { loc: SITE.origin + NAV.socialMedia.path, pri: '0.7', freq: 'monthly' },
     { loc: SITE.origin + NAV.sellMore.path, pri: '0.8', freq: 'monthly' },
     { loc: SITE.origin + NAV.aiDealers.path, pri: '0.8', freq: 'weekly' },

@@ -149,6 +149,14 @@ const withPublished = (base, slugs, date = '2026-10-01') => {
 const aeoDraftBaseline = () => {
   const state = structuredClone(loadPublishState());
   for (const a of AEO) state[a.slug] = { status: 'draft', publishedAt: null };
+  // A later batch can sit in the live state as drafts (the 2027-01 batch does until Michael publishes
+  // it). Those are published here so the simulations keep isolating the AEO series: a live page's
+  // link to one of them is held by design, and is not a forward link inside the AEO order.
+  for (const a of DRIP_ARTICLES) {
+    if (a.silo !== 'aeoGeo' && state[a.slug]?.status !== 'published') {
+      state[a.slug] = { status: 'published', publishedAt: '2026-10-01' };
+    }
+  }
   return state;
 };
 

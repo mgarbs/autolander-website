@@ -11,11 +11,18 @@ import { ARTICLES as GROWTH } from './data-articles-growth.mjs';
 import { ARTICLES as META_TOOLS } from './data-articles-meta-tools.mjs';
 import { ARTICLES as COMPARE } from './data-articles-compare.mjs';
 import { ARTICLES as AEO_GEO } from './data-articles-aeo-geo.mjs';
+// 2027-01 batch (the first set chosen from Search Console demand): leads spokes, Marketplace
+// rules and account problems for dealers and salespeople, the tax-season playbook, the brand page.
+import { ARTICLES as LEADS_2027_01 } from './data-articles-2027-01-leads.mjs';
+import { ARTICLES as MARKETPLACE_2027_01 } from './data-articles-2027-01-marketplace.mjs';
+import { ARTICLES as OTHER_2027_01 } from './data-articles-2027-01-other.mjs';
 
 export {
   MARKETPLACE_A, MARKETPLACE_B, PHOTOS, GROWTH, META_TOOLS, COMPARE, AEO_GEO,
+  LEADS_2027_01, MARKETPLACE_2027_01, OTHER_2027_01,
 };
 
 export const DRIP_ARTICLES = [
   ...MARKETPLACE_A, ...MARKETPLACE_B, ...PHOTOS, ...GROWTH, ...META_TOOLS, ...COMPARE, ...AEO_GEO,
+  ...LEADS_2027_01, ...MARKETPLACE_2027_01, ...OTHER_2027_01,
 ];

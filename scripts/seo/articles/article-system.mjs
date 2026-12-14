@@ -283,6 +283,16 @@ export const SUGGESTED_ORDER = [
   'local-pr-for-car-dealerships', // AEO #48
   'youtube-for-car-dealerships-ai', // AEO #49
   'dealer-website-provider-ai-search', // AEO #50
+  // 2027-01: the first batch picked from measured demand (Search Console, 2026-12-14), appended
+  // after the AEO series so the 86 earlier positions and every AEO publish number stay put.
+  'facebook-marketplace-rules-for-car-dealers',
+  'free-car-sales-leads',
+  'tax-refund-season-used-car-dealers',
+  'facebook-marketplace-account-restricted-dealers',
+  'car-leads-for-salespeople',
+  'facebook-marketplace-for-car-salespeople',
+  'should-dealers-buy-car-leads',
+  'autolander-reviews-pricing-alternatives',
 ];
 
 export function loadPublishState() {
