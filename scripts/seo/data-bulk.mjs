@@ -26,11 +26,12 @@ export const PAGES = [
     eyebrow: 'For car dealers & full lots',
     h1: 'Bulk post cars to Facebook Marketplace',
     bylineUpdated: true,
+    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
     tldr:
       'To bulk post cars to Facebook Marketplace, load your whole inventory from a feed and let AutoLander '
       + 'build a configurable queue of eligible vehicles. AutoLander runs on your own computer, keeps feed data '
-      + 'current and removes sold units. Meta’s Help Center currently says sellers may create up to 5 new Vehicles '
-      + 'listings per calendar month and 20 new listings total per calendar month; the limits shown in your '
+      + 'current and removes sold units. Meta sets listing limits per account and publishes no number for US '
+      + 'sellers as of December 2026; the limits shown in your '
       + 'account control, and AutoLander cannot override them. Plans start at $39/mo.',
     softwareDesc: SOFTWARE_DESC,
     breadcrumbs: [
@@ -55,8 +56,8 @@ export const PAGES = [
           + 'then use posting software to prepare and manage eligible vehicles instead of entering each one by hand. '
           + 'AutoLander reads your inventory — year, make, model, price, mileage, photos and a description — and '
           + 'builds a configurable posting queue, then keeps the source data current as your lot changes.',
-          'Bulk feed loading is not permission to publish every VIN. Meta currently documents monthly limits of '
-          + '5 new Vehicles listings and 20 new listings total, and eligibility or features can vary by account '
+          'Bulk feed loading is not permission to publish every VIN. Meta limits how many listings an account can '
+          + 'create and publishes no number for US sellers as of December 2026, and eligibility or features can vary by account '
           + 'and market. AutoLander cannot bypass those limits or guarantee approval. See the '
           + '[Facebook Marketplace auto poster](/facebook-marketplace-auto-poster/) page for the workflow and the '
           + '[dealer posting guide](/guide/how-to-sell-cars-on-facebook-marketplace/) for current-limit checks.',
@@ -103,8 +104,8 @@ export const PAGES = [
         title: 'Bulk feed loading is not unlimited Marketplace publishing',
         body:
           '“Bulk” means AutoLander can import and organize a full dealership feed; it does not mean Facebook '
-          + 'will allow every vehicle to be published. Meta’s Help Center currently states a limit of 5 new '
-          + 'Vehicles listings per calendar month and 20 new listings total per calendar month. Limits, features '
+          + 'will allow every vehicle to be published. Meta’s Help Center has an article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714), '
+          + 'but opened from the United States in December 2026 it says it does not apply to this region and shows no numbers. Limits, features '
           + 'and eligibility can change, so always follow what your account displays. AutoLander cannot bypass '
           + 'those controls. Review the '
           + '[current dealer guide](/guide/how-to-sell-cars-on-facebook-marketplace/) before building your queue.',
@@ -114,9 +115,9 @@ export const PAGES = [
         q: 'Can I post my entire dealership inventory to Facebook Marketplace?',
         a: [
           'You can load an entire dealership feed into AutoLander, but the number of vehicles you may publish to '
-          + 'Marketplace is controlled by Meta and your account. Meta’s Help Center currently lists 5 new Vehicles '
-          + 'listings per calendar month and 20 new listings total per calendar month. AutoLander cannot increase '
-          + 'those limits or restore eligibility.',
+          + 'Marketplace is controlled by Meta and your account. Meta publishes no number for US sellers: the figures often '
+          + 'quoted online (5 new vehicle listings and 20 new listings a month) come from a Help Center article that says it does not apply to this region when opened from the United States, as of December 2026. AutoLander cannot increase '
+          + 'the limits your account shows or restore eligibility.',
           'Within the limits available to your account, AutoLander can keep the source feed organized, queue '
           + 'eligible vehicles, detect new VINs and remove sold units. The feed-to-queue behavior is explained on '
           + 'the [inventory sync](/facebook-marketplace-inventory-sync/) page.',
@@ -160,7 +161,7 @@ export const PAGES = [
     ],
     faq: [
       ['How many cars can I bulk post to Facebook Marketplace?',
-        'AutoLander can load a full inventory feed, but Meta controls how many listings may be published. Meta’s Help Center currently says sellers may create up to 5 new Vehicles listings per calendar month and 20 new listings total per calendar month. The limits shown in your account control and can change; AutoLander cannot override them.'],
+        'AutoLander can load a full inventory feed, but Meta controls how many listings may be published. Meta publishes no number for US sellers: its Help Center article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714) says it does not apply to this region when opened from the United States, as of December 2026. The limits shown in your account control and can change; AutoLander cannot override them.'],
       ['Is bulk posting to Facebook Marketplace against Facebook’s rules — will it get me banned?',
         'Meta’s Terms prohibit automated access without prior permission, and no tool can guarantee that an account will remain eligible or that listings will be approved. AutoLander’s local desktop architecture and queue controls do not override Meta’s rules or account limits. See the [account-safety page](/safest-facebook-marketplace-auto-poster/) and [current dealer posting guide](/guide/how-to-sell-cars-on-facebook-marketplace/) before you start.'],
       ['Does AutoLander post the cars automatically, or do I still click each one?',

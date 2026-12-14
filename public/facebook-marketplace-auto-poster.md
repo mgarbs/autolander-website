@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/facebook-marketplace-auto-poster/  
 Author: The AutoLander team  
-Updated: September 3, 2026
+Updated: December 14, 2026
 
 **Short answer:** A Facebook Marketplace auto poster is the execution layer for dealership posting: it takes eligible vehicles from your inventory, puts them into a controlled queue and works through that queue without a salesperson reopening Marketplace for every VIN. AutoLander runs the queue from your own computer, provides pacing controls, refreshes price changes and removes sold units. It can manage a whole-lot workflow, while actual publishing remains subject to Meta’s eligibility and listing limits. Plans start at $39/mo with 5 free posts.
 
@@ -79,7 +79,7 @@ Yes. AutoLander can support one salesperson posting an eligible set of vehicles 
 
 ## A posting queue does not override Meta’s limits
 
-Marketplace eligibility, commercial-seller rules, vehicle-category availability and listing limits can vary by account and market. [Meta’s Help Center](https://www.facebook.com/help/811082570742714) currently documents monthly new-listing limits that include five vehicle listings and 20 listings total. Meta’s Terms also prohibit automated access without prior permission, and no vendor can promise approval or uninterrupted access. AutoLander’s local session and queue controls do not create Meta permission or endorsement. Check the rules shown in your account and read the [policy and safety guide](https://autolander.ai/guide/facebook-marketplace-automation/) before posting.
+Marketplace eligibility, commercial-seller rules, vehicle-category availability and listing limits can vary by account and market. Meta’s Help Center has an article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714), but opened from the United States in December 2026 it says it does not apply to this region and shows no numbers. Meta’s Terms also prohibit automated access without prior permission, and no vendor can promise approval or uninterrupted access. AutoLander’s local session and queue controls do not create Meta permission or endorsement. Check the rules shown in your account and read the [policy and safety guide](https://autolander.ai/guide/facebook-marketplace-automation/) before posting.
 
 ## What dealers say
 

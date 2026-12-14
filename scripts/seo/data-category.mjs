@@ -27,6 +27,7 @@ export const PAGES = [
     eyebrow: 'For car dealers & sales reps',
     h1: 'Facebook Marketplace auto poster for car dealers',
     bylineUpdated: true,
+    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
     tldr:
       'A Facebook Marketplace auto poster is the execution layer for dealership posting: it takes eligible '
       + 'vehicles from your inventory, puts them into a controlled queue and works through that queue without '
@@ -130,8 +131,8 @@ export const PAGES = [
         type: 'callout',
         title: 'A posting queue does not override Meta’s limits',
         body: 'Marketplace eligibility, commercial-seller rules, vehicle-category availability and listing limits '
-          + 'can vary by account and market. [Meta’s Help Center](https://www.facebook.com/help/811082570742714) '
-          + 'currently documents monthly new-listing limits that include five vehicle listings and 20 listings total. Meta’s Terms also '
+          + 'can vary by account and market. Meta’s Help Center has an article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714), '
+          + 'but opened from the United States in December 2026 it says it does not apply to this region and shows no numbers. Meta’s Terms also '
           + 'prohibit automated access without prior permission, and no vendor can promise approval or uninterrupted '
           + 'access. AutoLander’s local session and queue controls do not create Meta permission or endorsement. '
           + 'Check the rules shown in your account and read the [policy and safety guide]'

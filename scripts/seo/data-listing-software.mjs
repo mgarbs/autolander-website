@@ -29,6 +29,7 @@ export const PAGES = [
     eyebrow: 'For car dealers & sales reps',
     h1: 'Facebook Marketplace listing tool & software for car dealers',
     bylineUpdated: true,
+    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
     tldr:
       'Facebook Marketplace listing software is the creation and quality-control layer: it turns an inventory '
       + 'record into the year, make, model, trim, mileage, price, photos and description a shopper sees. AutoLander '
@@ -150,8 +151,8 @@ export const PAGES = [
         title: 'Catalog data and Marketplace access are separate questions',
         body: 'A clean vehicle record does not itself make a Marketplace posting method eligible. Marketplace access, '
           + 'commercial-seller rules, vehicle categories and listing limits vary by account and market; '
-          + '[Meta’s Help Center](https://www.facebook.com/help/811082570742714) currently documents monthly '
-          + 'new-listing limits that include five vehicles and 20 listings total. Meta’s Terms prohibit automated access without prior '
+          + 'Meta’s Help Center has an article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714), but opened from the United States in December 2026 it says it does not apply to this region and shows '
+          + 'no numbers. Meta’s Terms prohibit automated access without prior '
           + 'permission. AutoLander’s native-app architecture keeps session data on your own machine, but it is not '
           + 'an official Meta integration and cannot guarantee approval or uninterrupted access. Review the rules '
           + 'shown in your account and the [policy and safety guide]'
