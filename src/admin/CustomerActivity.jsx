@@ -82,8 +82,10 @@ const EMPTY_MATCH = { q: '', orgIds: null, matchedUsers: new Map() };
 const PAGE_SIZE = 50;
 // The cloud caches its snapshot for 60 s, so polling faster than that only repeats it.
 const REFRESH_MS = 60_000;
-// The 90-day posting aggregate is the heaviest read; it moves slowly, so refetch it sparingly.
-const USAGE_REFRESH_MS = 5 * 60_000;
+// The 90-day posting aggregate is the heaviest read, and the failed-post lookup is one request
+// per subscription status. Both move slowly, so they are refetched every few minutes (and on
+// Refresh) rather than every minute, which keeps an open tab to a handful of requests a minute.
+const SLOW_REFRESH_MS = 5 * 60_000;
 
 function findingFor(scope, summary) {
   const noun = SCOPE_NOUNS[scope] || 'accounts';
@@ -136,6 +138,7 @@ export default function CustomerActivity({
   const loadAbortRef = useRef(null);
   const metaRef = useRef(null);
   const usageLoadedAtRef = useRef(0);
+  const failedLoadedAtRef = useRef(0);
   const lastLoadAtRef = useRef(0);
   const listRef = useRef(null);
   const detailSeq = useRef(0);
@@ -178,16 +181,18 @@ export default function CustomerActivity({
       if (loadSeq.current !== seq) return;
       const statuses = accounts.rows.map((row) => String(row?.subStatus || 'none').toLowerCase());
       const stamp = accounts.stamp ? { _: accounts.stamp } : {};
-      const usageDue = fresh || Date.now() - usageLoadedAtRef.current > USAGE_REFRESH_MS;
+      const usageDue = fresh || Date.now() - usageLoadedAtRef.current > SLOW_REFRESH_MS;
+      const failedDue = fresh || Date.now() - failedLoadedAtRef.current > SLOW_REFRESH_MS;
       const [overviewResult, metaResult, usageResult, failedResult] = await Promise.allSettled([
         fetchOverview(stamp, { signal }),
         metaRef.current ? Promise.resolve(metaRef.current) : fetchAnalyticsMeta({ signal }),
         usageDue ? fetchPostingUsage({ signal }) : Promise.resolve(undefined),
-        fetchFailedPostOrgIds(statuses, { signal, stamp: accounts.stamp }),
+        failedDue ? fetchFailedPostOrgIds(statuses, { signal, stamp: accounts.stamp }) : Promise.resolve(undefined),
       ]);
       if (loadSeq.current !== seq) return;
       if (metaResult.status === 'fulfilled') metaRef.current = metaResult.value;
       if (usageDue && usageResult.status === 'fulfilled') usageLoadedAtRef.current = Date.now();
+      if (failedDue && failedResult.status === 'fulfilled') failedLoadedAtRef.current = Date.now();
       lastLoadAtRef.current = Date.now();
       setData((current) => ({
         rawRows: accounts.rows,
@@ -197,7 +202,9 @@ export default function CustomerActivity({
         meta: metaResult.status === 'fulfilled' ? metaResult.value : current.meta,
         usage: usageResult.status === 'fulfilled' && usageResult.value !== undefined ? usageResult.value : current.usage,
         usageError: usageResult.status === 'rejected' ? 'The posting trend could not be loaded.' : '',
-        failedOrgIds: failedResult.status === 'fulfilled' ? failedResult.value : current.failedOrgIds,
+        failedOrgIds: failedResult.status === 'fulfilled' && failedResult.value !== undefined
+          ? failedResult.value
+          : current.failedOrgIds,
         loadedAt: Date.now(),
       }));
       setLoadError('');
