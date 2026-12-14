@@ -46,11 +46,12 @@ function readStoredOpen(key) {
   }
 }
 
-export default function GlobalPostMonitor({ onUnauthorized, orgId = '' }) {
+export default function GlobalPostMonitor({ onUnauthorized, orgId = '', pinnedOpen = false }) {
   const scopedOrgId = String(orgId || '').trim();
   const accountScoped = Boolean(scopedOrgId);
   const openKey = accountScoped ? ACCOUNT_OPEN_KEY : GLOBAL_OPEN_KEY;
-  const [open, setOpen] = useState(() => readStoredOpen(openKey));
+  const [storedOpen, setOpen] = useState(() => readStoredOpen(openKey));
+  const open = pinnedOpen || storedOpen;
   const [windowDays, setWindowDays] = useState(30);
   const [posts, setPosts] = useState(EMPTY_POSTS);
   const [loading, setLoading] = useState(true);
@@ -70,11 +71,11 @@ export default function GlobalPostMonitor({ onUnauthorized, orgId = '' }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      window.localStorage.setItem(openKey, String(open));
+      window.localStorage.setItem(openKey, String(storedOpen));
     } catch {
       // Local storage may be unavailable in locked-down browser contexts.
     }
-  }, [open, openKey]);
+  }, [storedOpen, openKey]);
 
   const loadPosts = useCallback(async ({ clear = false, full = open } = {}) => {
     abortRef.current?.abort();
@@ -246,8 +247,9 @@ export default function GlobalPostMonitor({ onUnauthorized, orgId = '' }) {
           type="button"
           aria-expanded={open}
           aria-controls={bodyId}
+          disabled={pinnedOpen}
           onClick={() => setOpen((current) => !current)}
-          className="flex min-w-0 flex-1 items-start gap-3 px-4 py-4 text-left transition hover:bg-cyan-400/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-inset"
+          className="flex min-w-0 flex-1 items-start gap-3 px-4 py-4 text-left transition enabled:hover:bg-cyan-400/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-inset"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-200">
             {loading ? <Loader2 size={17} className="animate-spin" /> : <BarChart3 size={17} />}
@@ -269,7 +271,7 @@ export default function GlobalPostMonitor({ onUnauthorized, orgId = '' }) {
           <span className="shrink-0 rounded-lg border border-cyan-300/25 bg-cyan-300/10 px-2 py-1 text-[9px] font-black uppercase tracking-widest text-cyan-100">
             {error ? 'Unavailable' : pending ? '...' : formatMetricValue(headlineCount)}
           </span>
-          <ChevronDown size={18} aria-hidden="true" className={`mt-0.5 shrink-0 text-slate-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+          {!pinnedOpen && <ChevronDown size={18} aria-hidden="true" className={`mt-0.5 shrink-0 text-slate-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />}
         </button>
 
         {open && (
