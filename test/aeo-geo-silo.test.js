@@ -64,8 +64,8 @@ test('50 AEO articles, numbered 1 to 50, appended to SUGGESTED_ORDER in exactly 
   assert.deepEqual(AEO.map((a) => a.publishOrder), Array.from({ length: 50 }, (_, i) => i + 1));
   const aeoInOrder = SUGGESTED_ORDER.filter((slug) => BY_SLUG.has(slug));
   assert.deepEqual(aeoInOrder, AEO.map((a) => a.slug));
-  // after the 36 Marketplace-era slugs, never interleaved with them
-  assert.deepEqual(SUGGESTED_ORDER.slice(36), aeoInOrder);
+  // after the 36 Marketplace-era slugs, never interleaved with them (later batches append after #50)
+  assert.deepEqual(SUGGESTED_ORDER.slice(36, 86), aeoInOrder);
   assert.deepEqual(siloNumberingProblems(DRIP_ARTICLES), []);
 });
 

@@ -19,11 +19,14 @@ import { ARTICLES as G } from '../scripts/seo/articles/data-articles-growth.mjs'
 import { ARTICLES as M } from '../scripts/seo/articles/data-articles-meta-tools.mjs';
 import { ARTICLES as C } from '../scripts/seo/articles/data-articles-compare.mjs';
 import { ARTICLES as AEO } from '../scripts/seo/articles/data-articles-aeo-geo.mjs';
+import { ARTICLES as L27 } from '../scripts/seo/articles/data-articles-2027-01-leads.mjs';
+import { ARTICLES as M27 } from '../scripts/seo/articles/data-articles-2027-01-marketplace.mjs';
+import { ARTICLES as O27 } from '../scripts/seo/articles/data-articles-2027-01-other.mjs';
 import { DRIP_ARTICLES } from '../scripts/seo/articles/drip-articles.mjs';
 import { COMPETITORS } from '../scripts/compare-data.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const ALL = [...A, ...B, ...P, ...G, ...M, ...C, ...AEO];
+const ALL = [...A, ...B, ...P, ...G, ...M, ...C, ...AEO, ...L27, ...M27, ...O27];
 
 // Inline links may point only at evergreen pages (drafts would 404). Sibling links are
 // injected by the build system, never hand-written.
@@ -35,8 +38,8 @@ const WHITELIST = new Set([
   ...['#scan-form', '#plans', '#faq', '#what-is-aeo-geo'].map((hash) => NAV.aiVisibility.path + hash),
 ]);
 
-test('all 86 articles exist, slugs match the drip order exactly', () => {
-  assert.equal(ALL.length, 86);
+test('all 94 articles exist, slugs match the drip order exactly', () => {
+  assert.equal(ALL.length, 94);
   assert.deepEqual(ALL.map((a) => a.slug).sort(), [...SUGGESTED_ORDER].sort());
   assert.deepEqual(DRIP_ARTICLES.map((a) => a.slug).sort(), ALL.map((a) => a.slug).sort(),
     'drip-articles.mjs aggregates every content module');
@@ -46,7 +49,7 @@ test('all 86 articles exist, slugs match the drip order exactly', () => {
 // articles (Michael): no em-dashes or en-dashes, and none of the "that's not X. It's Y."
 // negation-then-reveal cadence.
 test('the Meta-tools, comparison and AEO articles carry no em-dashes, en-dashes, or negation-reveal cadence', () => {
-  for (const art of [...M, ...C, ...AEO]) {
+  for (const art of [...M, ...C, ...AEO, ...L27, ...M27, ...O27]) {
     const body = [
       art.title, art.description, art.h1, art.anchor, art.crumb, ...collectText(art), art.cta?.heading, art.cta?.sub,
     ].filter(Boolean).join('\n');

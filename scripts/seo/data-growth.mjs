@@ -7,6 +7,7 @@
 
 import { SITE, NAV } from './registry.mjs';
 import { STUDIO_IMAGES } from './articles/image-usage.mjs';
+import { SALES_LEADS_PAGE } from './data-growth-sales-leads.mjs';
 
 const home = SITE.origin + '/';
 const hubCrumb = { name: 'Car dealership marketing', url: SITE.origin + NAV.mktgHub.path };
@@ -239,106 +240,8 @@ export const PAGES = [
   },
 
   // ---------------------------------------------------------------- SPOKE: /guide/car-sales-leads/
-  {
-    key: 'salesLeads',
-    title: 'How to Get Car Sales Leads in 2026 (Without Buying Them)',
-    description:
-      'How to get car sales leads that close: rank sources by intent, turn Facebook Marketplace into a '
-      + 'lead engine, and answer buyers in seconds.',
-    eyebrow: 'Dealer growth guide',
-    h1: 'How to get car sales leads (without buying them)',
-    bylineUpdated: true,
-    tldr:
-      'The strongest car sales leads are people already messaging about a specific vehicle — which makes '
-      + 'your own inventory listings the best lead generation channel a dealership has. Put every unit on '
-      + 'Facebook Marketplace with real photos and prices, answer within a minute at any hour, capture a '
-      + 'phone number early, and book the appointment in the same conversation. Bought third-party leads are '
-      + 'shared, cold and slow by comparison.',
-    breadcrumbs: [{ name: 'Home', url: home }, hubCrumb, { name: 'Car sales leads', url: SITE.origin + NAV.salesLeads.path }],
-    sections: [
-      {
-        type: 'qa',
-        q: 'What counts as a car sales lead?',
-        a: [
-          'A car sales lead is a real person who raised their hand about buying a vehicle from you — a '
-          + 'Marketplace message about a specific unit, a website form, a call, a text, a walk-in. The quality '
-          + 'spread is enormous: a buyer messaging about one specific truck at your price is close to a sale; a '
-          + 'name on a purchased list who "showed interest in SUVs" is close to a cold call.',
-          'Rank every lead source by one question: did this person choose a specific car of ours, or did a '
-          + 'vendor choose us for them?',
-        ],
-      },
-      {
-        type: 'bullets',
-        variant: 'win',
-        h2: 'Car sales lead sources, ranked by intent',
-        items: [
-          'Inbound message on a specific listing (Facebook Marketplace, your site, a portal) — the buyer picked the car. Highest intent, free on Marketplace.',
-          '"Is it available?" quick-taps — lower effort from the buyer, still car-specific; the win is in the speed and quality of the first reply.',
-          'Google Business Profile calls and direction requests — store-level intent from "dealer near me" searches.',
-          'Website credit applications and payment-calculator submits — finance-ready buyers who prove intent with paperwork.',
-          'Your owned list (past customers, service customers, prior leads) — warm, cheap, and the only source competitors cannot buy.',
-          'Purchased third-party leads — shared with other stores, minutes-to-days old, and price-shopped. Buy them only to fill capacity you cannot fill above.',
-        ],
-      },
-      {
-        type: 'steps',
-        h2: 'Turn Facebook Marketplace into your lead engine',
-        intro: 'Marketplace is where local used-car demand already is. The system:',
-        steps: [
-          { title: 'Coverage: every unit live, every day', body: 'Leads scale with listings shoppers can find. A [Facebook Marketplace auto poster](/facebook-marketplace-auto-poster/) keeps the full lot posted within your account’s limits — no Sunday-night posting marathons.' },
-          { title: 'Merchandising: photos that stop the scroll', body: 'Same car, same price, better photo = more messages. An [AI car photo editor](/ai-car-photo-editor/) makes every listing look showroom-grade automatically.' },
-          { title: 'Price honestly and visibly', body: 'Price-filtered search is how buyers browse. A fair, visible price generates messages; "$1" games and hidden prices generate silence.' },
-          { title: 'Answer in seconds — at 9pm, at Sunday lunch', body: 'Marketplace buyers message several stores at once and buy where the conversation starts. Put Messenger on your closers’ phones, name an owner per shift and measure minutes-to-first-reply — and let AutoLander guarantee the unit’s price and specs are already right when they answer.' },
-          { title: 'Capture and book in the same thread', body: 'Get a name and phone number early, offer two appointment windows, confirm by text. A lead that leaves the thread without a next step is a lead you donated to the next dealer.' },
-        ],
-      },
-      {
-        type: 'twocol',
-        left: {
-          h2: 'Do',
-          items: [
-            'Measure speed-to-first-reply in seconds, per hour of the week',
-            'Put after-hours messages on a named owner’s phone instead of leaving a morning pile-up',
-            'Keep sold units off the channels with [inventory sync](/facebook-marketplace-inventory-sync/)',
-            'Work your owned list monthly — equity alerts, lease endings, service-to-sales',
-            'Track every lead to sold/lost with a reason',
-          ],
-        },
-        right: {
-          h2: 'Don’t',
-          items: [
-            'Buy shared leads while your own inbox goes unanswered for hours',
-            'Hide prices to "start conversations" — it starts silences',
-            'Let listings go stale; refreshed, accurate listings signal a live store',
-            'Reply with "call the store" — buyers chose chat for a reason',
-            'Count leads without counting appointments kept',
-          ],
-        },
-      },
-      {
-        type: 'callout',
-        title: 'About bought leads',
-        body: 'Third-party leads can fill gaps, but you are paying for a name that two or three other stores also '
-          + 'bought, hours after the buyer moved on. The same money spent on coverage, photos and response speed '
-          + 'generates exclusive leads that message you first. Fix the engine before renting one.',
-      },
-    ],
-    faq: [
-      ['How do car dealerships get more leads without buying them?',
-        'List the entire inventory where local buyers already search (Facebook Marketplace first — it is free), make photos showroom-grade, show real prices, and answer every message within a minute at any hour. Those four moves generate exclusive, car-specific leads instead of shared vendor names.'],
-      ['What is a good response time for car sales leads?',
-        'Under one minute. Marketplace and web shoppers message multiple dealers in one sitting, and the first real answer usually wins the appointment. Hitting that window is process, not heroics: Messenger notifications on a phone, a named inbox owner per shift, and listings accurate enough that anyone can answer — see the [honest guide to AI chat for car dealers](/ai-chat-for-car-dealers/).'],
-      ['Is there an app for managing car sales leads?',
-        'AutoLander’s desktop app manages the listing side end-to-end: it posts every unit, keeps prices and availability current and removes sold cars — with post-to-sale attribution to show which listings became deliveries. The conversations themselves stay with your people.'],
-      ['Are Facebook Marketplace leads any good for car dealers?',
-        'They are among the highest-intent free leads in used-car retail: local shoppers who selected a specific vehicle at your price and started a conversation. Quality problems usually trace to slow replies or stale listings, not the channel.'],
-    ],
-    cta: {
-      heading: 'Exclusive leads from your own inventory',
-      sub: 'AutoLander posts every unit and keeps it accurate — direct buyer conversations no other store is also working.',
-    },
-  },
+  // Rebuilt 2026-12 as the pillar of the leads cluster; the content lives in its own module.
+  SALES_LEADS_PAGE,
 
   // ------------------------------------------------- SPOKE: /guide/social-media-for-car-dealers/
   {
