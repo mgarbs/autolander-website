@@ -1,6 +1,7 @@
 /* global YT */
 'use strict';
-// Course player: ONE YouTube video (ePsAvCZWw_A, the full 24:28 Training V12 render) driven through
+// Course player: ONE YouTube video (data.youtubeVideoId, set from COURSE_VIDEO_ID in
+// build-training-mirror.mjs: the full 27:33 Training V13 render) driven through
 // the IFrame Player API on the youtube-nocookie host. Every lesson in the inline course-data JSON is
 // a [combinedStart, combinedEnd) window of that video:
 //   - selecting a lesson seeks to lesson.combinedStart (and plays when the learner clicked);
@@ -368,9 +369,17 @@
     showCheckpointFeedback(); renderList(); updateProgress();
   });
   window.addEventListener('pagehide', () => { if (!endReached) savePosition(); });
+  // Fragments are written as #<shortId> (e.g. #C1b) while ids are upper-case (COURSE_C1B), so match
+  // case-insensitively: #C1B, #c1b and #C1b all open the same lesson.
+  const idFromHash = () => {
+    let key = location.hash.slice(1);
+    try { key = decodeURIComponent(key); } catch { /* keep the raw fragment */ }
+    key = 'COURSE_' + key.toUpperCase();
+    return byId.has(key) ? key : null;
+  };
   window.addEventListener('hashchange', () => {
-    const id = 'COURSE_' + location.hash.slice(1);
-    if (byId.has(id) && (!current || current.id !== id)) selectLesson(id, {play:true});
+    const id = idFromHash();
+    if (id && (!current || current.id !== id)) selectLesson(id, {play:true});
   });
   setLink('manager-pdf', data.resources.manager);
   setLink('rep-manual', data.resources.repManual);
@@ -381,7 +390,6 @@
     $('resume-banner').hidden = false;
     $('resume-course').addEventListener('click', () => { selectLesson(initialResume.id, {resume:true}); $('resume-banner').hidden = true; });
   }
-  const fragmentId = 'COURSE_' + location.hash.slice(1);
-  selectLesson(byId.has(fragmentId) ? fragmentId : state.lastLesson);
+  selectLesson(idFromHash() || state.lastLesson);
   loadApi();
 })();
