@@ -89,7 +89,9 @@ function findingFor(scope, summary) {
   const noun = SCOPE_NOUNS[scope] || 'accounts';
   if (summary.total === 0) return `There are no ${noun} yet.`;
   if (summary.quiet7plus === 0) {
-    return `Every one of the ${formatInt(summary.total)} ${noun} with a posting history has posted a new car in the last 7 days.`;
+    return summary.unstarted > 0
+      ? `None of the ${formatInt(summary.total)} ${noun} has gone quiet; ${formatInt(summary.unstarted)} new ${plural(summary.unstarted, 'account has', 'accounts have')} not posted yet.`
+      : `All ${formatInt(summary.total)} ${noun} posted a new car in the last 7 days.`;
   }
   const lead = `${formatInt(summary.quiet7plus)} of ${formatInt(summary.total)} ${noun} have not posted a new car in 7 or more days`;
   return summary.dormant > 0
