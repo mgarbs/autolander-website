@@ -1,0 +1,247 @@
+1
+00:00:00,260 --> 00:00:01,300
+Use manual selection
+
+2
+00:00:01,300 --> 00:00:02,540
+when you have particular
+
+3
+00:00:02,540 --> 00:00:03,760
+vehicles in mind.
+
+4
+00:00:04,020 --> 00:00:05,440
+Choose them in Post to
+
+5
+00:00:05,440 --> 00:00:07,040
+Market and start that batch.
+
+6
+00:00:07,220 --> 00:00:08,660
+Use Auto-Pilot
+
+7
+00:00:08,660 --> 00:00:09,960
+for the ongoing routine.
+
+8
+00:00:10,720 --> 00:00:11,980
+Let's find its settings.
+
+9
+00:00:12,670 --> 00:00:13,870
+Click Post to Market
+
+10
+00:00:13,870 --> 00:00:15,110
+in the left sidebar.
+
+11
+00:00:15,560 --> 00:00:16,960
+Find Auto-Pilot,
+
+12
+00:00:16,960 --> 00:00:18,620
+then choose Customize.
+
+13
+00:00:18,980 --> 00:00:20,980
+My Order sits right next to it.
+
+14
+00:00:21,273 --> 00:00:22,873
+Set the start and stop
+
+15
+00:00:22,873 --> 00:00:24,293
+times for your posting window.
+
+16
+00:00:24,913 --> 00:00:26,943
+Choose which inventory to use,
+
+17
+00:00:26,943 --> 00:00:28,393
+then your photo options.
+
+18
+00:00:28,843 --> 00:00:30,163
+Read the message about
+
+19
+00:00:30,163 --> 00:00:31,773
+the window and your account's
+
+20
+00:00:31,773 --> 00:00:32,793
+daily allowance.
+
+21
+00:00:32,793 --> 00:00:34,663
+When the settings are right,
+
+22
+00:00:34,663 --> 00:00:36,193
+turn Auto-Pilot on.
+
+23
+00:00:36,713 --> 00:00:37,753
+Check that it shows
+
+24
+00:00:37,753 --> 00:00:38,853
+an active state.
+
+25
+00:00:38,953 --> 00:00:40,833
+It spreads posting across
+
+26
+00:00:40,833 --> 00:00:41,893
+your chosen window,
+
+27
+00:00:41,893 --> 00:00:42,913
+so you don't have
+
+28
+00:00:42,913 --> 00:00:44,393
+to start each batch yourself.
+
+29
+00:00:44,693 --> 00:00:46,473
+It also keeps existing
+
+30
+00:00:46,473 --> 00:00:47,853
+listings up to date.
+
+31
+00:00:48,373 --> 00:00:49,633
+When a price changes
+
+32
+00:00:49,633 --> 00:00:50,933
+in your connected inventory,
+
+33
+00:00:51,253 --> 00:00:52,713
+Auto-Pilot can update
+
+34
+00:00:52,713 --> 00:00:54,213
+the matching Facebook listing
+
+35
+00:00:54,213 --> 00:00:55,753
+posted through AutoLander.
+
+36
+00:00:55,773 --> 00:00:57,173
+When a vehicle
+
+37
+00:00:57,173 --> 00:00:59,013
+is marked sold, it handles
+
+38
+00:00:59,013 --> 00:01:00,913
+the supported sold update too.
+
+39
+00:01:00,913 --> 00:01:02,323
+You don't need
+
+40
+00:01:02,323 --> 00:01:03,343
+to sit on the Listing
+
+41
+00:01:03,343 --> 00:01:04,713
+Updates page and watch.
+
+42
+00:01:04,813 --> 00:01:06,913
+Keep the computer powered on
+
+43
+00:01:06,913 --> 00:01:08,293
+and connected to the internet,
+
+44
+00:01:08,293 --> 00:01:09,813
+with AutoLander running.
+
+45
+00:01:10,403 --> 00:01:12,023
+You can minimize the app.
+
+46
+00:01:12,353 --> 00:01:14,053
+Closing it or shutting down
+
+47
+00:01:14,053 --> 00:01:15,773
+the computer stops that work.
+
+48
+00:01:16,273 --> 00:01:17,653
+On a laptop, make
+
+49
+00:01:17,653 --> 00:01:19,213
+sure the computer stays awake.
+
+50
+00:01:19,763 --> 00:01:21,323
+Check the app each day,
+
+51
+00:01:21,323 --> 00:01:22,583
+and again after
+
+52
+00:01:22,583 --> 00:01:24,263
+a restart or lost connection.
+
+53
+00:01:25,073 --> 00:01:26,273
+Confirm Facebook,
+
+54
+00:01:26,413 --> 00:01:29,193
+the feed and Auto-Pilot, then
+
+55
+00:01:29,193 --> 00:01:31,253
+read any unfinished Queue items.
+
+56
+00:01:31,723 --> 00:01:33,363
+Which mode fits your day?
+
+57
+00:01:33,363 --> 00:01:35,523
+Note that in your workbook,
+
+58
+00:01:35,523 --> 00:01:36,773
+then find the schedule
+
+59
+00:01:36,773 --> 00:01:37,793
+on your own screen.
+
+60
+00:01:38,413 --> 00:01:39,433
+Change the live
+
+61
+00:01:39,433 --> 00:01:40,503
+settings only when
+
+62
+00:01:40,503 --> 00:01:41,673
+you're ready to use them.

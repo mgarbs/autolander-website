@@ -1539,76 +1539,76 @@ You'll see two routes:
 Website Scrape and Data Feed.
 
 386
-00:09:45,683 --> 00:09:46,943
+00:09:45,767 --> 00:09:47,175
 Let's start with a website.
 
 387
-00:09:46,943 --> 00:09:48,773
-For Cars dot com
+00:09:47,551 --> 00:09:49,257
+Use your dealership's own website
 
 388
-00:09:48,773 --> 00:09:50,583
-or CarGurus, copy
+00:09:49,257 --> 00:09:49,940
+first.
 
 389
-00:09:50,583 --> 00:09:52,053
-the address of your dealership's
+00:09:50,355 --> 00:09:51,571
+Copy the address of its
 
 390
-00:09:52,053 --> 00:09:53,073
+00:09:51,571 --> 00:09:52,901
 inventory page.
 
 391
-00:09:53,363 --> 00:09:55,683
-Back in AutoLander, choose Enter
+00:09:53,198 --> 00:09:55,492
+Cars dot com or CarGurus are
 
 392
-00:09:55,683 --> 00:09:57,923
-a URL under Website Scrape.
+00:09:55,492 --> 00:09:56,845
+a backup if your website
 
 393
-00:09:58,073 --> 00:09:59,093
-Paste that address
+00:09:56,845 --> 00:09:57,921
+doesn't sync.
 
 394
-00:09:59,093 --> 00:10:00,413
-into Website URL.
+00:09:58,414 --> 00:09:59,999
+Back in AutoLander,
 
 395
-00:10:00,553 --> 00:10:01,573
-You can add
+00:10:00,100 --> 00:10:01,865
+choose Enter a URL under
 
 396
-00:10:01,573 --> 00:10:02,683
-the dealer name as well.
+00:10:01,865 --> 00:10:03,293
+Website Scrape.
 
 397
-00:10:02,893 --> 00:10:03,913
-Click Verify
+00:10:03,394 --> 00:10:05,453
+Paste that address into Website
 
 398
-00:10:03,913 --> 00:10:05,203
-and read the result.
+00:10:05,453 --> 00:10:06,117
+URL.
 
 399
-00:10:05,523 --> 00:10:06,883
-When the source is ready,
+00:10:06,845 --> 00:10:08,159
+You can name your dealership
 
 400
-00:10:06,883 --> 00:10:08,743
-choose Connect Website.
+00:10:08,159 --> 00:10:09,019
+if you like.
 
 401
-00:10:08,743 --> 00:10:10,853
-For a custom dealership website,
+00:10:09,120 --> 00:10:11,175
+Then click Connect Website.
 
 402
-00:10:11,153 --> 00:10:12,713
-first ask AutoLander
+00:10:11,433 --> 00:10:13,002
+Your vehicle count appears on
 
 403
-00:10:12,713 --> 00:10:14,153
-to confirm that it's supported.
+00:10:13,002 --> 00:10:13,929
+the feed card.
 
 404
 00:10:14,313 --> 00:10:15,613
@@ -2631,1157 +2631,1605 @@ Click Post to Market
 in the left sidebar.
 
 659
-00:16:52,527 --> 00:16:53,917
+00:16:52,527 --> 00:16:53,927
 Find Auto-Pilot,
 
 660
-00:16:53,917 --> 00:16:55,627
-then choose Configure.
+00:16:53,927 --> 00:16:55,587
+then choose Customize.
 
 661
-00:16:56,107 --> 00:16:57,707
-Set the start and stop
+00:16:55,947 --> 00:16:57,947
+My Order sits right next to it.
 
 662
-00:16:57,707 --> 00:16:59,127
-times for your posting window.
+00:16:58,240 --> 00:16:59,840
+Set the start and stop
 
 663
-00:16:59,747 --> 00:17:01,777
-Choose which inventory to use,
+00:16:59,840 --> 00:17:01,260
+times for your posting window.
 
 664
-00:17:01,777 --> 00:17:03,227
-then your photo options.
+00:17:01,880 --> 00:17:03,910
+Choose which inventory to use,
 
 665
-00:17:03,677 --> 00:17:04,997
-Read the message about
+00:17:03,910 --> 00:17:05,360
+then your photo options.
 
 666
-00:17:04,997 --> 00:17:06,607
-the window and your account's
+00:17:05,810 --> 00:17:07,130
+Read the message about
 
 667
-00:17:06,607 --> 00:17:07,627
-daily allowance.
+00:17:07,130 --> 00:17:08,740
+the window and your account's
 
 668
-00:17:07,627 --> 00:17:09,497
-When the settings are right,
+00:17:08,740 --> 00:17:09,760
+daily allowance.
 
 669
-00:17:09,497 --> 00:17:11,027
-turn Auto-Pilot on.
+00:17:09,760 --> 00:17:11,630
+When the settings are right,
 
 670
-00:17:11,547 --> 00:17:12,587
-Check that it shows
+00:17:11,630 --> 00:17:13,160
+turn Auto-Pilot on.
 
 671
-00:17:12,587 --> 00:17:13,687
-an active state.
+00:17:13,680 --> 00:17:14,720
+Check that it shows
 
 672
-00:17:13,787 --> 00:17:15,667
-It spreads posting across
+00:17:14,720 --> 00:17:15,820
+an active state.
 
 673
-00:17:15,667 --> 00:17:16,727
-your chosen window,
+00:17:15,920 --> 00:17:17,800
+It spreads posting across
 
 674
-00:17:16,727 --> 00:17:17,747
-so you don't have
+00:17:17,800 --> 00:17:18,860
+your chosen window,
 
 675
-00:17:17,747 --> 00:17:19,227
-to start each batch yourself.
+00:17:18,860 --> 00:17:19,880
+so you don't have
 
 676
-00:17:19,527 --> 00:17:21,307
-It also keeps existing
+00:17:19,880 --> 00:17:21,360
+to start each batch yourself.
 
 677
-00:17:21,307 --> 00:17:22,687
-listings up to date.
+00:17:21,660 --> 00:17:23,440
+It also keeps existing
 
 678
-00:17:23,207 --> 00:17:24,467
-When a price changes
+00:17:23,440 --> 00:17:24,820
+listings up to date.
 
 679
-00:17:24,467 --> 00:17:25,767
-in your connected inventory,
+00:17:25,340 --> 00:17:26,600
+When a price changes
 
 680
-00:17:26,087 --> 00:17:27,547
-Auto-Pilot can update
+00:17:26,600 --> 00:17:27,900
+in your connected inventory,
 
 681
-00:17:27,547 --> 00:17:29,047
-the matching Facebook listing
+00:17:28,220 --> 00:17:29,680
+Auto-Pilot can update
 
 682
-00:17:29,047 --> 00:17:30,587
-posted through AutoLander.
+00:17:29,680 --> 00:17:31,180
+the matching Facebook listing
 
 683
-00:17:30,607 --> 00:17:32,007
-When a vehicle
+00:17:31,180 --> 00:17:32,720
+posted through AutoLander.
 
 684
-00:17:32,007 --> 00:17:33,847
-is marked sold, it handles
+00:17:32,740 --> 00:17:34,140
+When a vehicle
 
 685
-00:17:33,847 --> 00:17:35,747
-the supported sold update too.
+00:17:34,140 --> 00:17:35,980
+is marked sold, it handles
 
 686
-00:17:35,747 --> 00:17:37,157
-You don't need
+00:17:35,980 --> 00:17:37,880
+the supported sold update too.
 
 687
-00:17:37,157 --> 00:17:38,177
-to sit on the Listing
+00:17:37,880 --> 00:17:39,290
+You don't need
 
 688
-00:17:38,177 --> 00:17:39,547
-Updates page and watch.
+00:17:39,290 --> 00:17:40,310
+to sit on the Listing
 
 689
-00:17:39,647 --> 00:17:41,747
-Keep the computer powered on
+00:17:40,310 --> 00:17:41,680
+Updates page and watch.
 
 690
-00:17:41,747 --> 00:17:43,127
-and connected to the internet,
+00:17:41,780 --> 00:17:43,880
+Keep the computer powered on
 
 691
-00:17:43,127 --> 00:17:44,647
-with AutoLander running.
+00:17:43,880 --> 00:17:45,260
+and connected to the internet,
 
 692
-00:17:45,237 --> 00:17:46,857
-You can minimize the app.
+00:17:45,260 --> 00:17:46,780
+with AutoLander running.
 
 693
-00:17:47,187 --> 00:17:48,887
-Closing it or shutting down
+00:17:47,370 --> 00:17:48,990
+You can minimize the app.
 
 694
-00:17:48,887 --> 00:17:50,607
-the computer stops that work.
+00:17:49,320 --> 00:17:51,020
+Closing it or shutting down
 
 695
-00:17:51,107 --> 00:17:52,487
-On a laptop, make
+00:17:51,020 --> 00:17:52,740
+the computer stops that work.
 
 696
-00:17:52,487 --> 00:17:54,047
-sure the computer stays awake.
+00:17:53,240 --> 00:17:54,620
+On a laptop, make
 
 697
-00:17:54,597 --> 00:17:56,157
-Check the app each day,
+00:17:54,620 --> 00:17:56,180
+sure the computer stays awake.
 
 698
-00:17:56,157 --> 00:17:57,417
-and again after
+00:17:56,730 --> 00:17:58,290
+Check the app each day,
 
 699
-00:17:57,417 --> 00:17:59,097
-a restart or lost connection.
+00:17:58,290 --> 00:17:59,550
+and again after
 
 700
-00:17:59,907 --> 00:18:01,107
-Confirm Facebook,
+00:17:59,550 --> 00:18:01,230
+a restart or lost connection.
 
 701
-00:18:01,247 --> 00:18:04,027
-the feed and Auto-Pilot, then
+00:18:02,040 --> 00:18:03,240
+Confirm Facebook,
 
 702
-00:18:04,027 --> 00:18:06,087
-read any unfinished Queue items.
+00:18:03,380 --> 00:18:06,160
+the feed and Auto-Pilot, then
 
 703
-00:18:06,557 --> 00:18:08,197
-Which mode fits your day?
+00:18:06,160 --> 00:18:08,220
+read any unfinished Queue items.
 
 704
-00:18:08,197 --> 00:18:10,357
-Note that in your workbook,
+00:18:08,690 --> 00:18:10,330
+Which mode fits your day?
 
 705
-00:18:10,357 --> 00:18:11,607
-then find the schedule
+00:18:10,330 --> 00:18:12,490
+Note that in your workbook,
 
 706
-00:18:11,607 --> 00:18:12,627
-on your own screen.
+00:18:12,490 --> 00:18:13,740
+then find the schedule
 
 707
-00:18:13,247 --> 00:18:14,267
-Change the live
+00:18:13,740 --> 00:18:14,760
+on your own screen.
 
 708
-00:18:14,267 --> 00:18:15,337
-settings only when
+00:18:15,380 --> 00:18:16,400
+Change the live
 
 709
-00:18:15,337 --> 00:18:16,507
-you're ready to use them.
+00:18:16,400 --> 00:18:17,470
+settings only when
 
 710
-00:18:17,227 --> 00:18:18,247
-For groups,
+00:18:17,470 --> 00:18:18,640
+you're ready to use them.
 
 711
-00:18:18,247 --> 00:18:19,447
-start in Configuration
+00:18:19,450 --> 00:18:20,470
+My Order gives you
 
 712
-00:18:19,447 --> 00:18:21,257
-and click My Groups.
+00:18:20,470 --> 00:18:21,750
+control over which cars
 
 713
-00:18:21,257 --> 00:18:22,957
-With Facebook connected,
+00:18:21,750 --> 00:18:23,580
+Auto-Pilot posts first.
 
 714
-00:18:23,197 --> 00:18:24,917
-choose Load From Facebook
+00:18:23,750 --> 00:18:24,770
+Instead of leaving the
 
 715
-00:18:24,917 --> 00:18:26,017
-to see the groups
+00:18:24,770 --> 00:18:26,070
+order to Auto-Pilot,
 
 716
-00:18:26,017 --> 00:18:27,317
-available from your account.
+00:18:26,070 --> 00:18:27,090
+you can put specific
 
 717
-00:18:27,807 --> 00:18:28,967
-Select the relevant
+00:18:27,090 --> 00:18:28,420
+cars at the top,
 
 718
-00:18:28,967 --> 00:18:30,067
-local buy-and-sell
+00:18:28,570 --> 00:18:30,000
+your newest arrivals,
 
 719
-00:18:30,067 --> 00:18:31,287
-groups you want to use,
+00:18:30,070 --> 00:18:31,090
+your best sellers,
 
 720
-00:18:31,287 --> 00:18:33,337
-then choose Save Groups.
+00:18:31,290 --> 00:18:32,310
+or the units your
 
 721
-00:18:33,337 --> 00:18:34,467
-Pick groups
+00:18:32,310 --> 00:18:33,740
+store wants moved.
 
 722
-00:18:34,467 --> 00:18:35,487
-that fit your area
+00:18:34,030 --> 00:18:35,400
+Let's walk through it.
 
 723
-00:18:35,487 --> 00:18:36,977
-and the vehicles you sell.
+00:18:35,880 --> 00:18:37,180
+In Post to Market,
 
 724
-00:18:37,187 --> 00:18:38,367
-Read their rules.
+00:18:37,180 --> 00:18:38,950
+find the Auto-Pilot card.
 
 725
-00:18:38,607 --> 00:18:39,787
-Group administrators
+00:18:39,420 --> 00:18:40,620
+My Order sits right
 
 726
-00:18:39,787 --> 00:18:41,607
-still decide what gets approved.
+00:18:40,620 --> 00:18:42,230
+next to Customize.
 
 727
-00:18:41,887 --> 00:18:43,187
-Your choices don't
+00:18:42,420 --> 00:18:43,440
+Click My Order,
 
 728
-00:18:43,187 --> 00:18:44,227
-guarantee that a post
+00:18:43,440 --> 00:18:44,920
+and a window opens with
 
 729
-00:18:44,227 --> 00:18:45,427
-will appear in that group.
+00:18:44,920 --> 00:18:46,210
+your cars in line.
 
 730
-00:18:45,737 --> 00:18:46,937
-You can come back here
+00:18:46,680 --> 00:18:47,700
+At the top,
 
 731
-00:18:46,937 --> 00:18:48,077
-to review your choices.
+00:18:47,700 --> 00:18:49,010
+you can filter by New,
 
 732
-00:18:48,077 --> 00:18:50,327
-For an older Marketplace
+00:18:49,060 --> 00:18:51,230
+Used, or New and Used,
 
 733
-00:18:50,327 --> 00:18:52,147
-listing, first check that
+00:18:51,260 --> 00:18:52,780
+and by Auto-Pilot's feeds
 
 734
-00:18:52,147 --> 00:18:53,527
-the vehicle is still available
+00:18:52,780 --> 00:18:54,450
+or All feeds.
 
 735
-00:18:53,527 --> 00:18:55,387
-and its information is current.
+00:18:55,060 --> 00:18:57,080
+Auto-Pilot only posts cars that
 
 736
-00:18:55,617 --> 00:18:57,297
-Then click Post
+00:18:57,080 --> 00:18:58,850
+match your Customize settings,
 
 737
-00:18:57,297 --> 00:18:58,677
-to Market in the sidebar
+00:18:58,940 --> 00:19:01,030
+so set these filters to match.
 
 738
-00:18:58,677 --> 00:19:01,077
-and choose Posted to FB,
+00:19:01,280 --> 00:19:02,620
+Other cars in this
 
 739
-00:19:01,077 --> 00:19:03,637
-next to Available and Queue.
+00:19:02,620 --> 00:19:04,200
+list post only when
 
 740
-00:19:04,217 --> 00:19:05,237
-Find the vehicle
+00:19:04,200 --> 00:19:05,610
+you queue them yourself.
 
 741
-00:19:05,237 --> 00:19:07,017
-and choose Repost.
+00:19:06,310 --> 00:19:08,560
+Each car shows its spot in line.
 
 742
-00:19:07,037 --> 00:19:08,807
-The blue Delete
+00:19:08,850 --> 00:19:09,830
+Number one is the
 
 743
-00:19:08,807 --> 00:19:10,407
-and Repost control appears.
+00:19:09,830 --> 00:19:10,850
+top of the list,
 
 744
-00:19:10,667 --> 00:19:12,407
-This removes the original
+00:19:10,850 --> 00:19:12,430
+and Auto-Pilot posts from
 
 745
-00:19:12,407 --> 00:19:13,707
-listing published through
+00:19:12,430 --> 00:19:13,640
+number one down,
 
 746
-00:19:13,707 --> 00:19:15,537
-AutoLander and creates a fresh
+00:19:13,710 --> 00:19:14,930
+skipping any car it
 
 747
-00:19:15,537 --> 00:19:16,707
-listing for that vehicle.
+00:19:14,930 --> 00:19:16,120
+can't post yet.
 
 748
-00:19:16,707 --> 00:19:18,647
-It isn't simply an edit
+00:19:16,370 --> 00:19:17,390
+To move a car,
 
 749
-00:19:18,647 --> 00:19:19,717
-to the old description,
+00:19:17,390 --> 00:19:19,120
+click it and pick its new spot,
 
 750
-00:19:19,747 --> 00:19:21,027
-and it doesn't guarantee
+00:19:19,330 --> 00:19:20,970
+or hold the six-dot grip on
 
 751
-00:19:21,027 --> 00:19:22,167
-a particular place
+00:19:20,970 --> 00:19:22,400
+the left and drag it.
 
 752
-00:19:22,167 --> 00:19:23,227
-in a shopper's feed.
+00:19:22,650 --> 00:19:24,530
+For example, drag the car in
 
 753
-00:19:23,307 --> 00:19:25,617
-For practice, locate your group
+00:19:24,530 --> 00:19:26,660
+spot one down to spot six.
 
 754
-00:19:25,617 --> 00:19:26,977
-settings and the Posted
+00:19:26,770 --> 00:19:28,150
+Repeat until the line looks
 
 755
-00:19:26,977 --> 00:19:27,997
-to FB tab.
+00:19:28,150 --> 00:19:29,260
+the way you want.
 
 756
-00:19:28,327 --> 00:19:29,707
-Explain what Delete
+00:19:29,860 --> 00:19:30,880
+Under each car,
 
 757
-00:19:29,707 --> 00:19:31,547
-and Repost does, without
+00:19:30,880 --> 00:19:32,000
+you'll see a heat score
 
 758
-00:19:31,547 --> 00:19:33,487
-deleting or reposting a vehicle
+00:19:32,000 --> 00:19:33,300
+from one to one hundred,
 
 759
-00:19:33,487 --> 00:19:34,567
-just for the lesson.
+00:19:33,300 --> 00:19:34,650
+with a label:
 
 760
-00:19:35,627 --> 00:19:37,167
-AI Background is optional.
+00:19:34,760 --> 00:19:37,370
+Cold, Cool, Warm,
 
 761
-00:19:37,207 --> 00:19:38,227
-It changes
+00:19:37,540 --> 00:19:39,390
+Hot, or On Fire.
 
 762
-00:19:38,227 --> 00:19:39,527
-the setting around a vehicle
+00:19:39,920 --> 00:19:41,600
+AutoLander scores each car
 
 763
-00:19:39,527 --> 00:19:40,807
-from your inventory photo.
+00:19:41,600 --> 00:19:42,620
+on what tends to
 
 764
-00:19:41,117 --> 00:19:42,417
-This is the original
+00:19:42,620 --> 00:19:44,310
+sell fast on Marketplace:
 
 765
-00:19:42,417 --> 00:19:44,037
-image beside the finished
+00:19:44,340 --> 00:19:45,820
+its price, how it's
 
 766
-00:19:44,037 --> 00:19:45,497
-result for the same vehicle.
+00:19:45,820 --> 00:19:46,840
+priced against similar
 
 767
-00:19:45,577 --> 00:19:47,057
-To choose a style,
+00:19:46,840 --> 00:19:48,550
+cars across AutoLander,
 
 768
-00:19:47,057 --> 00:19:48,457
-click Configuration
+00:19:48,660 --> 00:19:50,250
+its age and mileage,
 
 769
-00:19:48,457 --> 00:19:49,637
-in the left sidebar.
+00:19:50,520 --> 00:19:52,270
+how quickly that make sells,
 
 770
-00:19:49,967 --> 00:19:51,937
-Open Post Style, then
+00:19:52,440 --> 00:19:54,150
+how long it's been on your lot,
 
 771
-00:19:51,937 --> 00:19:53,237
-find the background choices.
+00:19:54,280 --> 00:19:55,400
+recent price drops,
 
 772
-00:19:53,697 --> 00:19:54,807
-Select the style
+00:19:55,400 --> 00:19:58,370
+buyer interest and its photos.
 
 773
-00:19:54,807 --> 00:19:55,827
-you want to use.
+00:19:58,900 --> 00:20:00,100
+On Fire cars are the
 
 774
-00:19:56,077 --> 00:19:57,157
-Now click Post
+00:20:00,100 --> 00:20:02,110
+ones we suggest posting first,
 
 775
-00:19:57,157 --> 00:19:58,437
-to Market in the sidebar.
+00:20:02,200 --> 00:20:03,650
+then Hot and Warm.
 
 776
-00:19:58,787 --> 00:20:00,027
-On the vehicle card,
+00:20:04,080 --> 00:20:05,100
+A score doesn't
 
 777
-00:20:00,047 --> 00:20:01,567
-find AI Background.
+00:20:05,100 --> 00:20:06,160
+guarantee a sale,
 
 778
-00:20:02,027 --> 00:20:03,047
-First Photo
+00:20:06,160 --> 00:20:06,760
+but it helps you
 
 779
-00:20:03,047 --> 00:20:04,217
-changes the lead image.
+00:20:06,760 --> 00:20:07,780
+decide which cars
 
 780
-00:20:04,217 --> 00:20:05,417
-The other options
+00:20:07,780 --> 00:20:09,410
+deserve exposure first.
 
 781
-00:20:05,417 --> 00:20:07,057
-cover more exterior photos.
+00:20:09,920 --> 00:20:10,900
+Your own order
 
 782
-00:20:07,497 --> 00:20:09,117
-Before starting the post,
+00:20:10,900 --> 00:20:12,070
+always comes first.
 
 783
-00:20:09,237 --> 00:20:10,417
-read the credit cost
+00:20:12,770 --> 00:20:14,220
+Want a car to go next?
 
 784
-00:20:10,417 --> 00:20:11,557
-beside your choice.
+00:20:14,310 --> 00:20:15,330
+You don't have to drag
 
 785
-00:20:11,717 --> 00:20:13,317
-Prefer the original photos?
+00:20:15,330 --> 00:20:16,710
+it through the whole list.
 
 786
-00:20:13,477 --> 00:20:15,457
-Leave AI Background off.
+00:20:16,710 --> 00:20:18,290
+Click Post Next on the
 
 787
-00:20:15,577 --> 00:20:16,837
-You'll see the generated
+00:20:18,290 --> 00:20:19,390
+right side of that car,
 
 788
-00:20:16,837 --> 00:20:18,117
-result after posting.
+00:20:19,390 --> 00:20:21,420
+and it jumps to number one.
 
 789
-00:20:18,417 --> 00:20:19,777
-Open the finished Marketplace
+00:20:22,030 --> 00:20:23,860
+Prioritizing several cars today?
 
 790
-00:20:19,777 --> 00:20:21,397
-listing and check that
+00:20:24,090 --> 00:20:26,050
+Click Post Next on each,
 
 791
-00:20:21,397 --> 00:20:22,597
-the image still represents
+00:20:26,050 --> 00:20:27,310
+then use the grips to put
 
 792
-00:20:22,597 --> 00:20:23,877
-the vehicle accurately.
+00:20:27,310 --> 00:20:28,800
+them in the order you want.
 
 793
-00:20:24,117 --> 00:20:25,617
-If something is wrong,
+00:20:29,070 --> 00:20:30,300
+On a big inventory,
 
 794
-00:20:25,737 --> 00:20:27,137
-have the listing corrected.
+00:20:30,470 --> 00:20:32,060
+that saves a lot of scrolling.
 
 795
-00:20:27,587 --> 00:20:28,787
-Dealer-account users
+00:20:32,800 --> 00:20:34,280
+When the order looks right,
 
 796
-00:20:28,787 --> 00:20:30,007
-can tell their manager;
+00:20:34,280 --> 00:20:36,230
+click Done at the bottom right.
 
 797
-00:20:30,187 --> 00:20:31,627
-individual users can
+00:20:36,440 --> 00:20:38,130
+Your order saves as you go.
 
 798
-00:20:31,627 --> 00:20:33,267
-contact the AutoLander admin.
+00:20:38,800 --> 00:20:40,670
+Now turn Auto-Pilot on.
 
 799
-00:20:33,267 --> 00:20:35,057
-For this exercise,
+00:20:41,080 --> 00:20:42,520
+You can minimize AutoLander
 
 800
-00:20:35,197 --> 00:20:36,317
-find the style
+00:20:42,520 --> 00:20:43,730
+and keep working.
 
 801
-00:20:36,317 --> 00:20:37,717
-and First Photo controls
+00:20:44,480 --> 00:20:45,930
+Keep the computer on,
 
 802
-00:20:37,717 --> 00:20:39,157
-without starting a post.
+00:20:45,960 --> 00:20:46,980
+connected to the internet,
 
 803
-00:20:39,277 --> 00:20:40,977
-Then compare the original
+00:20:46,980 --> 00:20:48,750
+with AutoLander running.
 
 804
-00:20:40,977 --> 00:20:42,797
-and finished photos shown here.
+00:20:49,360 --> 00:20:51,310
+Auto-Pilot follows your order,
 
 805
-00:20:43,087 --> 00:20:44,167
-Your workbook has
+00:20:51,360 --> 00:20:52,640
+your daily allowance and
 
 806
-00:20:44,167 --> 00:20:45,337
-space to note the option
+00:20:52,640 --> 00:20:54,130
+each car's eligibility.
 
 807
-00:20:45,337 --> 00:20:46,357
-and its cost.
+00:20:54,740 --> 00:20:57,070
+You don't post each car by hand.
 
 808
-00:20:47,427 --> 00:20:48,467
-If a task stops,
+00:20:57,790 --> 00:20:58,910
+Here's the routine we
 
 809
-00:20:48,567 --> 00:20:49,797
-read the message before
+00:20:58,910 --> 00:21:00,540
+recommend each morning.
 
 810
-00:20:49,797 --> 00:20:50,817
-changing settings.
+00:21:00,830 --> 00:21:02,440
+Open Post to Market.
 
 811
-00:20:51,397 --> 00:20:52,417
-Open the Queue
+00:21:02,610 --> 00:21:04,170
+Open My Order and look
 
 812
-00:20:52,417 --> 00:20:54,047
-and find the affected vehicle.
+00:21:04,170 --> 00:21:05,300
+at the heat scores.
 
 813
-00:20:54,907 --> 00:20:56,107
-Failed means there's
+00:21:05,750 --> 00:21:07,630
+Click Post Next on your
 
 814
-00:20:56,107 --> 00:20:57,147
-a message to check.
+00:21:07,630 --> 00:21:09,430
+On Fire cars and anything
 
 815
-00:20:57,817 --> 00:20:58,837
-Processing means
+00:21:09,430 --> 00:21:10,920
+else you want out today,
 
 816
-00:20:58,837 --> 00:21:00,217
-the job is still working.
+00:21:11,070 --> 00:21:12,300
+then arrange them.
 
 817
-00:21:00,597 --> 00:21:01,897
-Give that job time
+00:21:12,390 --> 00:21:14,630
+Click Done, turn Auto-Pilot on,
 
 818
-00:21:01,897 --> 00:21:03,577
-instead of adding it again.
+00:21:14,630 --> 00:21:16,280
+and get back to selling.
 
 819
-00:21:04,497 --> 00:21:06,097
-If Facebook needs to reconnect,
+00:21:16,710 --> 00:21:17,800
+Your inventory.
 
 820
-00:21:06,277 --> 00:21:07,857
-start in the left sidebar.
+00:21:18,170 --> 00:21:19,190
+Your order.
 
 821
-00:21:08,577 --> 00:21:09,897
-Click Configuration.
+00:21:19,350 --> 00:21:20,800
+Your Auto-Pilot.
 
 822
-00:21:10,407 --> 00:21:11,927
-Open the Facebook tab,
+00:21:21,993 --> 00:21:23,013
+For groups,
 
 823
-00:21:11,967 --> 00:21:13,887
-then choose Reconnect Facebook.
+00:21:23,013 --> 00:21:24,213
+start in Configuration
 
 824
-00:21:14,367 --> 00:21:15,637
-Complete the sign-in
+00:21:24,213 --> 00:21:26,023
+and click My Groups.
 
 825
-00:21:15,637 --> 00:21:16,657
-steps privately.
+00:21:26,023 --> 00:21:27,723
+With Facebook connected,
 
 826
-00:21:17,407 --> 00:21:18,707
-Back in AutoLander,
+00:21:27,963 --> 00:21:29,683
+choose Load From Facebook
 
 827
-00:21:18,707 --> 00:21:19,827
-check Facebook Connected
+00:21:29,683 --> 00:21:30,783
+to see the groups
 
 828
-00:21:19,827 --> 00:21:20,847
-at the top right.
+00:21:30,783 --> 00:21:32,083
+available from your account.
 
 829
-00:21:20,847 --> 00:21:22,827
-Review the affected job
+00:21:32,573 --> 00:21:33,733
+Select the relevant
 
 830
-00:21:22,827 --> 00:21:24,647
-before retrying it, and leave
+00:21:33,733 --> 00:21:34,833
+local buy-and-sell
 
 831
-00:21:24,647 --> 00:21:26,247
-successful vehicles alone.
+00:21:34,833 --> 00:21:36,053
+groups you want to use,
 
 832
-00:21:26,487 --> 00:21:29,067
-If vehicles are missing, first
+00:21:36,053 --> 00:21:38,103
+then choose Save Groups.
 
 833
-00:21:29,067 --> 00:21:30,667
-clear the search and filters
+00:21:38,103 --> 00:21:39,233
+Pick groups
 
 834
-00:21:30,667 --> 00:21:31,827
-in Post to Market.
+00:21:39,233 --> 00:21:40,253
+that fit your area
 
 835
-00:21:32,397 --> 00:21:33,417
-Still missing?
+00:21:40,253 --> 00:21:41,743
+and the vehicles you sell.
 
 836
-00:21:33,467 --> 00:21:34,867
-Click Configuration
+00:21:41,953 --> 00:21:43,133
+Read their rules.
 
 837
-00:21:34,867 --> 00:21:35,987
-in the left sidebar.
+00:21:43,373 --> 00:21:44,553
+Group administrators
 
 838
-00:21:36,417 --> 00:21:38,217
-Choose Inventory Feeds
+00:21:44,553 --> 00:21:46,373
+still decide what gets approved.
 
 839
-00:21:38,217 --> 00:21:39,697
-and check the connected source.
+00:21:46,653 --> 00:21:47,953
+Your choices don't
 
 840
-00:21:40,027 --> 00:21:41,047
-Make sure it's
+00:21:47,953 --> 00:21:48,993
+guarantee that a post
 
 841
-00:21:41,047 --> 00:21:42,067
-the right dealership
+00:21:48,993 --> 00:21:50,193
+will appear in that group.
 
 842
-00:21:42,067 --> 00:21:43,237
-before changing anything.
+00:21:50,503 --> 00:21:51,703
+You can come back here
 
 843
-00:21:43,877 --> 00:21:45,337
-For Auto-Pilot, check
+00:21:51,703 --> 00:21:52,843
+to review your choices.
 
 844
-00:21:45,337 --> 00:21:47,207
-four things: is it on,
+00:21:52,843 --> 00:21:55,093
+For an older Marketplace
 
 845
-00:21:47,207 --> 00:21:48,777
-is it within the posting
+00:21:55,093 --> 00:21:56,913
+listing, first check that
 
 846
-00:21:48,777 --> 00:21:50,777
-window, is the computer online,
+00:21:56,913 --> 00:21:58,293
+the vehicle is still available
 
 847
-00:21:50,777 --> 00:21:53,017
-and is AutoLander running?
+00:21:58,293 --> 00:22:00,153
+and its information is current.
 
 848
-00:21:53,547 --> 00:21:54,567
-Read any
+00:22:00,383 --> 00:22:02,063
+Then click Post
 
 849
-00:21:54,567 --> 00:21:55,587
-warning on the screen.
+00:22:02,063 --> 00:22:03,443
+to Market in the sidebar
 
 850
-00:21:55,687 --> 00:21:57,407
-If you still need help,
+00:22:03,443 --> 00:22:05,843
+and choose Posted to FB,
 
 851
-00:21:57,427 --> 00:21:58,787
-record what you tried,
+00:22:05,843 --> 00:22:08,403
+next to Available and Queue.
 
 852
-00:21:58,887 --> 00:22:00,047
-what you expected
+00:22:08,983 --> 00:22:10,003
+Find the vehicle
 
 853
-00:22:00,087 --> 00:22:01,567
-and the exact message.
+00:22:10,003 --> 00:22:11,783
+and choose Repost.
 
 854
-00:22:01,667 --> 00:22:03,007
-Add the time
+00:22:11,803 --> 00:22:13,573
+The blue Delete
 
 855
-00:22:03,007 --> 00:22:04,257
-and a screenshot without
+00:22:13,573 --> 00:22:15,173
+and Repost control appears.
 
 856
-00:22:04,257 --> 00:22:05,277
-private information.
+00:22:15,433 --> 00:22:17,173
+This removes the original
 
 857
-00:22:05,527 --> 00:22:07,347
-To find the app version,
+00:22:17,173 --> 00:22:18,473
+listing published through
 
 858
-00:22:07,407 --> 00:22:08,447
-click Configuration,
+00:22:18,473 --> 00:22:20,303
+AutoLander and creates a fresh
 
 859
-00:22:08,587 --> 00:22:09,727
-then Updates.
+00:22:20,303 --> 00:22:21,473
+listing for that vehicle.
 
 860
-00:22:09,807 --> 00:22:11,847
-On a dealer account, send
+00:22:21,473 --> 00:22:23,413
+It isn't simply an edit
 
 861
-00:22:11,847 --> 00:22:13,327
-those details to your manager.
+00:22:23,413 --> 00:22:24,483
+to the old description,
 
 862
-00:22:13,447 --> 00:22:15,127
-On an individual account,
+00:22:24,513 --> 00:22:25,793
+and it doesn't guarantee
 
 863
-00:22:15,247 --> 00:22:17,027
-contact the AutoLander admin
+00:22:25,793 --> 00:22:26,933
+a particular place
 
 864
-00:22:17,027 --> 00:22:18,927
-through Support in the sidebar.
+00:22:26,933 --> 00:22:27,993
+in a shopper's feed.
 
 865
-00:22:19,447 --> 00:22:21,107
-Use the workbook's help form
+00:22:28,073 --> 00:22:30,383
+For practice, locate your group
 
 866
-00:22:21,107 --> 00:22:22,507
-to practice writing a clear
+00:22:30,383 --> 00:22:31,743
+settings and the Posted
 
 867
-00:22:22,507 --> 00:22:23,687
-report for this example.
+00:22:31,743 --> 00:22:32,763
+to FB tab.
 
 868
-00:22:24,983 --> 00:22:26,003
-Start each day with a
+00:22:33,093 --> 00:22:34,473
+Explain what Delete
 
 869
-00:22:26,003 --> 00:22:27,413
-quick check in AutoLander.
+00:22:34,473 --> 00:22:36,313
+and Repost does, without
 
 870
-00:22:27,553 --> 00:22:29,213
-Confirm Facebook is connected,
+00:22:36,313 --> 00:22:38,253
+deleting or reposting a vehicle
 
 871
-00:22:29,353 --> 00:22:30,803
-your inventory is right,
+00:22:38,253 --> 00:22:39,333
+just for the lesson.
 
 872
-00:22:30,803 --> 00:22:31,833
-and any unfinished
+00:22:40,393 --> 00:22:41,933
+AI Background is optional.
 
 873
-00:22:31,833 --> 00:22:33,133
-Queue items make sense.
+00:22:41,973 --> 00:22:42,993
+It changes
 
 874
-00:22:33,393 --> 00:22:35,213
-If you're using Auto-Pilot,
+00:22:42,993 --> 00:22:44,293
+the setting around a vehicle
 
 875
-00:22:35,213 --> 00:22:36,493
-check that it's on and
+00:22:44,293 --> 00:22:45,573
+from your inventory photo.
 
 876
-00:22:36,493 --> 00:22:37,793
-the app can keep running.
+00:22:45,883 --> 00:22:47,183
+This is the original
 
 877
-00:22:37,913 --> 00:22:39,233
-If you work manually,
+00:22:47,183 --> 00:22:48,803
+image beside the finished
 
 878
-00:22:39,313 --> 00:22:40,573
-choose the vehicles you
+00:22:48,803 --> 00:22:50,263
+result for the same vehicle.
 
 879
-00:22:40,573 --> 00:22:41,763
-want to post and review
+00:22:50,343 --> 00:22:51,823
+To choose a style,
 
 880
-00:22:41,763 --> 00:22:42,783
-Listing Updates.
+00:22:51,823 --> 00:22:53,223
+click Configuration
 
 881
-00:22:42,993 --> 00:22:45,033
-Then check Facebook Messenger.
+00:22:53,223 --> 00:22:54,403
+in the left sidebar.
 
 882
-00:22:45,353 --> 00:22:46,653
-That's where shopper
+00:22:54,733 --> 00:22:56,703
+Open Post Style, then
 
 883
-00:22:46,653 --> 00:22:48,053
-conversations come to you.
+00:22:56,703 --> 00:22:58,003
+find the background choices.
 
 884
-00:22:48,423 --> 00:22:49,443
-AutoLander handles
+00:22:58,463 --> 00:22:59,573
+Select the style
 
 885
-00:22:49,443 --> 00:22:50,503
-the posting routine;
+00:22:59,573 --> 00:23:00,593
+you want to use.
 
 886
-00:22:50,723 --> 00:22:52,123
-you handle the conversation.
+00:23:00,843 --> 00:23:01,923
+Now click Post
 
 887
-00:22:52,693 --> 00:22:53,993
-Open Messenger on
+00:23:01,923 --> 00:23:03,203
+to Market in the sidebar.
 
 888
-00:22:53,993 --> 00:22:55,213
-your computer or phone,
+00:23:03,553 --> 00:23:04,793
+On the vehicle card,
 
 889
-00:22:55,213 --> 00:22:57,313
-and keep notifications on so
+00:23:04,813 --> 00:23:06,333
+find AI Background.
 
 890
-00:22:57,313 --> 00:22:58,553
-you notice new questions.
+00:23:06,793 --> 00:23:07,813
+First Photo
 
 891
-00:22:58,957 --> 00:23:00,557
-Before you finish your shift,
+00:23:07,813 --> 00:23:08,983
+changes the lead image.
 
 892
-00:23:00,617 --> 00:23:02,477
-check remaining work and any
+00:23:08,983 --> 00:23:10,183
+The other options
 
 893
-00:23:02,477 --> 00:23:04,117
-messages you promise to answer.
+00:23:10,183 --> 00:23:11,823
+cover more exterior photos.
 
 894
-00:23:05,093 --> 00:23:06,333
-Let's finish with the tasks
+00:23:12,263 --> 00:23:13,883
+Before starting the post,
 
 895
-00:23:06,333 --> 00:23:07,453
-you'll use, not
+00:23:14,003 --> 00:23:15,183
+read the credit cost
 
 896
-00:23:07,453 --> 00:23:08,933
-just the lessons you've watched.
+00:23:15,183 --> 00:23:16,323
+beside your choice.
 
 897
-00:23:09,253 --> 00:23:10,393
-Open your workbook
+00:23:16,483 --> 00:23:18,083
+Prefer the original photos?
 
 898
-00:23:10,393 --> 00:23:12,053
-and mark each relevant task
+00:23:18,243 --> 00:23:20,223
+Leave AI Background off.
 
 899
-00:23:12,053 --> 00:23:14,193
-as independent, needs coaching,
+00:23:20,343 --> 00:23:21,603
+You'll see the generated
 
 900
-00:23:14,353 --> 00:23:16,353
-blocked by setup or access,
+00:23:21,603 --> 00:23:22,883
+result after posting.
 
 901
-00:23:16,453 --> 00:23:17,653
-or not your role.
+00:23:23,183 --> 00:23:24,543
+Open the finished Marketplace
 
 902
-00:23:18,233 --> 00:23:19,373
-For a salesperson,
+00:23:24,543 --> 00:23:26,163
+listing and check that
 
 903
-00:23:19,423 --> 00:23:20,443
-check that you can
+00:23:26,163 --> 00:23:27,363
+the image still represents
 
 904
-00:23:20,443 --> 00:23:21,493
-use the right account,
+00:23:27,363 --> 00:23:28,643
+the vehicle accurately.
 
 905
-00:23:21,513 --> 00:23:23,433
-confirm Facebook and inventory,
+00:23:28,883 --> 00:23:30,383
+If something is wrong,
 
 906
-00:23:23,713 --> 00:23:24,933
-select a vehicle,
+00:23:30,503 --> 00:23:31,903
+have the listing corrected.
 
 907
-00:23:25,013 --> 00:23:26,033
-read the Queue,
+00:23:32,353 --> 00:23:33,553
+Dealer-account users
 
 908
-00:23:26,173 --> 00:23:27,813
-review listing changes
+00:23:33,553 --> 00:23:34,773
+can tell their manager;
 
 909
-00:23:27,873 --> 00:23:29,473
-and answer a buyer's question.
+00:23:34,953 --> 00:23:36,393
+individual users can
 
 910
-00:23:30,003 --> 00:23:31,603
-If you use Auto-Pilot,
+00:23:36,393 --> 00:23:38,033
+contact the AutoLander admin.
 
 911
-00:23:31,643 --> 00:23:32,743
-explain what needs
+00:23:38,033 --> 00:23:39,823
+For this exercise,
 
 912
-00:23:32,743 --> 00:23:34,113
-to stay running and where
+00:23:39,963 --> 00:23:41,083
+find the style
 
 913
-00:23:34,113 --> 00:23:35,133
-you check its state.
+00:23:41,083 --> 00:23:42,483
+and First Photo controls
 
 914
-00:23:35,133 --> 00:23:37,413
-For an individual account owner,
+00:23:42,483 --> 00:23:43,923
+without starting a post.
 
 915
-00:23:37,413 --> 00:23:39,583
-include feed setup, listing
+00:23:44,043 --> 00:23:45,743
+Then compare the original
 
 916
-00:23:39,583 --> 00:23:40,953
-wording and the difference
+00:23:45,743 --> 00:23:47,563
+and finished photos shown here.
 
 917
-00:23:40,953 --> 00:23:41,973
-between your posting
+00:23:47,853 --> 00:23:48,933
+Your workbook has
 
 918
-00:23:41,973 --> 00:23:43,563
-allowance and AI credits.
+00:23:48,933 --> 00:23:50,103
+space to note the option
 
 919
-00:23:43,703 --> 00:23:45,103
-For a manager,
+00:23:50,103 --> 00:23:51,123
+and its cost.
 
 920
-00:23:45,143 --> 00:23:46,603
-include team access,
+00:23:52,193 --> 00:23:53,233
+If a task stops,
 
 921
-00:23:46,803 --> 00:23:48,383
-the correct reporting period
+00:23:53,333 --> 00:23:54,563
+read the message before
 
 922
-00:23:48,443 --> 00:23:50,483
-and one practical coaching task.
+00:23:54,563 --> 00:23:55,583
+changing settings.
 
 923
-00:23:50,723 --> 00:23:52,923
-A manager-only user doesn't
+00:23:56,163 --> 00:23:57,183
+Open the Queue
 
 924
-00:23:52,923 --> 00:23:54,093
-need to publish a vehicle
+00:23:57,183 --> 00:23:58,813
+and find the affected vehicle.
 
 925
-00:23:54,093 --> 00:23:55,333
-to complete their training.
+00:23:59,673 --> 00:24:00,873
+Failed means there's
 
 926
-00:23:55,703 --> 00:23:56,963
-Pick one task you
+00:24:00,873 --> 00:24:01,913
+a message to check.
 
 927
-00:23:56,963 --> 00:23:58,233
-want to improve and replay
+00:24:02,583 --> 00:24:03,603
+Processing means
 
 928
-00:23:58,233 --> 00:23:59,253
-that lesson.
+00:24:03,603 --> 00:24:04,983
+the job is still working.
 
 929
-00:23:59,693 --> 00:24:00,833
-Product Tour is at the
+00:24:05,363 --> 00:24:06,663
+Give that job time
 
 930
-00:24:00,833 --> 00:24:02,253
-bottom left of the AutoLander
+00:24:06,663 --> 00:24:08,343
+instead of adding it again.
 
 931
-00:24:02,253 --> 00:24:03,553
-sidebar if you need
+00:24:09,263 --> 00:24:10,863
+If Facebook needs to reconnect,
 
 932
-00:24:03,553 --> 00:24:04,663
-help finding the screen.
+00:24:11,043 --> 00:24:12,623
+start in the left sidebar.
 
 933
-00:24:04,663 --> 00:24:06,643
-Then try a different
+00:24:13,343 --> 00:24:14,663
+Click Configuration.
 
 934
-00:24:06,643 --> 00:24:08,083
-example and see whether
+00:24:15,173 --> 00:24:16,693
+Open the Facebook tab,
 
 935
-00:24:08,083 --> 00:24:09,503
-you can explain and locate
+00:24:16,733 --> 00:24:18,653
+then choose Reconnect Facebook.
 
 936
-00:24:09,503 --> 00:24:10,763
-the step without help.
+00:24:19,133 --> 00:24:20,403
+Complete the sign-in
 
 937
-00:24:11,263 --> 00:24:12,283
-If a setup issue
+00:24:20,403 --> 00:24:21,423
+steps privately.
 
 938
-00:24:12,283 --> 00:24:13,303
-is still open,
+00:24:22,173 --> 00:24:23,473
+Back in AutoLander,
 
 939
-00:24:13,303 --> 00:24:14,423
-write down who is
+00:24:23,473 --> 00:24:24,593
+check Facebook Connected
 
 940
-00:24:14,423 --> 00:24:16,123
-helping and what happens next.
+00:24:24,593 --> 00:24:25,613
+at the top right.
 
 941
-00:24:16,263 --> 00:24:17,773
-You don't need to buy,
+00:24:25,613 --> 00:24:27,593
+Review the affected job
 
 942
-00:24:17,853 --> 00:24:19,373
-post or delete something
+00:24:27,593 --> 00:24:29,413
+before retrying it, and leave
 
 943
-00:24:19,373 --> 00:24:20,913
-just to finish the workbook.
+00:24:29,413 --> 00:24:31,013
+successful vehicles alone.
 
 944
-00:24:21,263 --> 00:24:22,523
-Bring the same checks
+00:24:31,253 --> 00:24:33,833
+If vehicles are missing, first
 
 945
-00:24:22,523 --> 00:24:23,783
-into your next working day,
+00:24:33,833 --> 00:24:35,433
+clear the search and filters
 
 946
-00:24:23,783 --> 00:24:25,563
-and build confidence one
+00:24:35,433 --> 00:24:36,593
+in Post to Market.
 
 947
-00:24:25,563 --> 00:24:27,343
+00:24:37,163 --> 00:24:38,183
+Still missing?
+
+948
+00:24:38,233 --> 00:24:39,633
+Click Configuration
+
+949
+00:24:39,633 --> 00:24:40,753
+in the left sidebar.
+
+950
+00:24:41,183 --> 00:24:42,983
+Choose Inventory Feeds
+
+951
+00:24:42,983 --> 00:24:44,463
+and check the connected source.
+
+952
+00:24:44,793 --> 00:24:45,813
+Make sure it's
+
+953
+00:24:45,813 --> 00:24:46,833
+the right dealership
+
+954
+00:24:46,833 --> 00:24:48,003
+before changing anything.
+
+955
+00:24:48,643 --> 00:24:50,103
+For Auto-Pilot, check
+
+956
+00:24:50,103 --> 00:24:51,973
+four things: is it on,
+
+957
+00:24:51,973 --> 00:24:53,543
+is it within the posting
+
+958
+00:24:53,543 --> 00:24:55,543
+window, is the computer online,
+
+959
+00:24:55,543 --> 00:24:57,783
+and is AutoLander running?
+
+960
+00:24:58,313 --> 00:24:59,333
+Read any
+
+961
+00:24:59,333 --> 00:25:00,353
+warning on the screen.
+
+962
+00:25:00,453 --> 00:25:02,173
+If you still need help,
+
+963
+00:25:02,193 --> 00:25:03,553
+record what you tried,
+
+964
+00:25:03,653 --> 00:25:04,813
+what you expected
+
+965
+00:25:04,853 --> 00:25:06,333
+and the exact message.
+
+966
+00:25:06,433 --> 00:25:07,773
+Add the time
+
+967
+00:25:07,773 --> 00:25:09,023
+and a screenshot without
+
+968
+00:25:09,023 --> 00:25:10,043
+private information.
+
+969
+00:25:10,293 --> 00:25:12,113
+To find the app version,
+
+970
+00:25:12,173 --> 00:25:13,213
+click Configuration,
+
+971
+00:25:13,353 --> 00:25:14,493
+then Updates.
+
+972
+00:25:14,573 --> 00:25:16,613
+On a dealer account, send
+
+973
+00:25:16,613 --> 00:25:18,093
+those details to your manager.
+
+974
+00:25:18,213 --> 00:25:19,893
+On an individual account,
+
+975
+00:25:20,013 --> 00:25:21,793
+contact the AutoLander admin
+
+976
+00:25:21,793 --> 00:25:23,693
+through Support in the sidebar.
+
+977
+00:25:24,213 --> 00:25:25,873
+Use the workbook's help form
+
+978
+00:25:25,873 --> 00:25:27,273
+to practice writing a clear
+
+979
+00:25:27,273 --> 00:25:28,453
+report for this example.
+
+980
+00:25:29,750 --> 00:25:30,770
+Start each day with a
+
+981
+00:25:30,770 --> 00:25:32,180
+quick check in AutoLander.
+
+982
+00:25:32,320 --> 00:25:33,980
+Confirm Facebook is connected,
+
+983
+00:25:34,120 --> 00:25:35,570
+your inventory is right,
+
+984
+00:25:35,570 --> 00:25:36,600
+and any unfinished
+
+985
+00:25:36,600 --> 00:25:37,900
+Queue items make sense.
+
+986
+00:25:38,160 --> 00:25:39,980
+If you're using Auto-Pilot,
+
+987
+00:25:39,980 --> 00:25:41,260
+check that it's on and
+
+988
+00:25:41,260 --> 00:25:42,560
+the app can keep running.
+
+989
+00:25:42,680 --> 00:25:44,000
+If you work manually,
+
+990
+00:25:44,080 --> 00:25:45,340
+choose the vehicles you
+
+991
+00:25:45,340 --> 00:25:46,530
+want to post and review
+
+992
+00:25:46,530 --> 00:25:47,550
+Listing Updates.
+
+993
+00:25:47,760 --> 00:25:49,800
+Then check Facebook Messenger.
+
+994
+00:25:50,120 --> 00:25:51,420
+That's where shopper
+
+995
+00:25:51,420 --> 00:25:52,820
+conversations come to you.
+
+996
+00:25:53,190 --> 00:25:54,210
+AutoLander handles
+
+997
+00:25:54,210 --> 00:25:55,270
+the posting routine;
+
+998
+00:25:55,490 --> 00:25:56,890
+you handle the conversation.
+
+999
+00:25:57,460 --> 00:25:58,760
+Open Messenger on
+
+1000
+00:25:58,760 --> 00:25:59,980
+your computer or phone,
+
+1001
+00:25:59,980 --> 00:26:02,080
+and keep notifications on so
+
+1002
+00:26:02,080 --> 00:26:03,320
+you notice new questions.
+
+1003
+00:26:03,723 --> 00:26:05,323
+Before you finish your shift,
+
+1004
+00:26:05,383 --> 00:26:07,243
+check remaining work and any
+
+1005
+00:26:07,243 --> 00:26:08,883
+messages you promise to answer.
+
+1006
+00:26:09,860 --> 00:26:11,100
+Let's finish with the tasks
+
+1007
+00:26:11,100 --> 00:26:12,220
+you'll use, not
+
+1008
+00:26:12,220 --> 00:26:13,700
+just the lessons you've watched.
+
+1009
+00:26:14,020 --> 00:26:15,160
+Open your workbook
+
+1010
+00:26:15,160 --> 00:26:16,820
+and mark each relevant task
+
+1011
+00:26:16,820 --> 00:26:18,960
+as independent, needs coaching,
+
+1012
+00:26:19,120 --> 00:26:21,120
+blocked by setup or access,
+
+1013
+00:26:21,220 --> 00:26:22,420
+or not your role.
+
+1014
+00:26:23,000 --> 00:26:24,140
+For a salesperson,
+
+1015
+00:26:24,190 --> 00:26:25,210
+check that you can
+
+1016
+00:26:25,210 --> 00:26:26,260
+use the right account,
+
+1017
+00:26:26,280 --> 00:26:28,200
+confirm Facebook and inventory,
+
+1018
+00:26:28,480 --> 00:26:29,700
+select a vehicle,
+
+1019
+00:26:29,780 --> 00:26:30,800
+read the Queue,
+
+1020
+00:26:30,940 --> 00:26:32,580
+review listing changes
+
+1021
+00:26:32,640 --> 00:26:34,240
+and answer a buyer's question.
+
+1022
+00:26:34,770 --> 00:26:36,370
+If you use Auto-Pilot,
+
+1023
+00:26:36,410 --> 00:26:37,510
+explain what needs
+
+1024
+00:26:37,510 --> 00:26:38,880
+to stay running and where
+
+1025
+00:26:38,880 --> 00:26:39,900
+you check its state.
+
+1026
+00:26:39,900 --> 00:26:42,180
+For an individual account owner,
+
+1027
+00:26:42,180 --> 00:26:44,350
+include feed setup, listing
+
+1028
+00:26:44,350 --> 00:26:45,720
+wording and the difference
+
+1029
+00:26:45,720 --> 00:26:46,740
+between your posting
+
+1030
+00:26:46,740 --> 00:26:48,330
+allowance and AI credits.
+
+1031
+00:26:48,470 --> 00:26:49,870
+For a manager,
+
+1032
+00:26:49,910 --> 00:26:51,370
+include team access,
+
+1033
+00:26:51,570 --> 00:26:53,150
+the correct reporting period
+
+1034
+00:26:53,210 --> 00:26:55,250
+and one practical coaching task.
+
+1035
+00:26:55,490 --> 00:26:57,690
+A manager-only user doesn't
+
+1036
+00:26:57,690 --> 00:26:58,860
+need to publish a vehicle
+
+1037
+00:26:58,860 --> 00:27:00,100
+to complete their training.
+
+1038
+00:27:00,470 --> 00:27:01,730
+Pick one task you
+
+1039
+00:27:01,730 --> 00:27:03,000
+want to improve and replay
+
+1040
+00:27:03,000 --> 00:27:04,020
+that lesson.
+
+1041
+00:27:04,460 --> 00:27:05,600
+Product Tour is at the
+
+1042
+00:27:05,600 --> 00:27:07,020
+bottom left of the AutoLander
+
+1043
+00:27:07,020 --> 00:27:08,320
+sidebar if you need
+
+1044
+00:27:08,320 --> 00:27:09,430
+help finding the screen.
+
+1045
+00:27:09,430 --> 00:27:11,410
+Then try a different
+
+1046
+00:27:11,410 --> 00:27:12,850
+example and see whether
+
+1047
+00:27:12,850 --> 00:27:14,270
+you can explain and locate
+
+1048
+00:27:14,270 --> 00:27:15,530
+the step without help.
+
+1049
+00:27:16,030 --> 00:27:17,050
+If a setup issue
+
+1050
+00:27:17,050 --> 00:27:18,070
+is still open,
+
+1051
+00:27:18,070 --> 00:27:19,190
+write down who is
+
+1052
+00:27:19,190 --> 00:27:20,890
+helping and what happens next.
+
+1053
+00:27:21,030 --> 00:27:22,540
+You don't need to buy,
+
+1054
+00:27:22,620 --> 00:27:24,140
+post or delete something
+
+1055
+00:27:24,140 --> 00:27:25,680
+just to finish the workbook.
+
+1056
+00:27:26,030 --> 00:27:27,290
+Bring the same checks
+
+1057
+00:27:27,290 --> 00:27:28,550
+into your next working day,
+
+1058
+00:27:28,550 --> 00:27:30,330
+and build confidence one
+
+1059
+00:27:30,330 --> 00:27:32,110
 successful task at a time.
