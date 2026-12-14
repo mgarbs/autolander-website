@@ -45,8 +45,9 @@ function readStoredOpen() {
   }
 }
 
-export default function GlobalFailureMonitor({ onUnauthorized }) {
-  const [open, setOpen] = useState(readStoredOpen);
+export default function GlobalFailureMonitor({ onUnauthorized, pinnedOpen = false }) {
+  const [storedOpen, setOpen] = useState(readStoredOpen);
+  const open = pinnedOpen || storedOpen;
   const [windowDays, setWindowDays] = useState(30);
   const [failures, setFailures] = useState(EMPTY_FAILURES);
   const [loading, setLoading] = useState(true);
@@ -66,11 +67,11 @@ export default function GlobalFailureMonitor({ onUnauthorized }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      window.localStorage.setItem(OPEN_KEY, String(open));
+      window.localStorage.setItem(OPEN_KEY, String(storedOpen));
     } catch {
       // Local storage may be unavailable in locked-down browser contexts.
     }
-  }, [open]);
+  }, [storedOpen]);
 
   const loadFailures = useCallback(async ({ clear = false, full = open } = {}) => {
     const seq = requestSeq.current + 1;
@@ -255,8 +256,9 @@ export default function GlobalFailureMonitor({ onUnauthorized }) {
           type="button"
           aria-expanded={open}
           aria-controls={bodyId}
+          disabled={pinnedOpen}
           onClick={() => setOpen((current) => !current)}
-          className="flex min-w-0 flex-1 items-start gap-3 px-4 py-4 text-left transition hover:bg-red-500/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60 focus-visible:ring-inset"
+          className="flex min-w-0 flex-1 items-start gap-3 px-4 py-4 text-left transition enabled:hover:bg-red-500/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60 focus-visible:ring-inset"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/20 bg-red-400/10 text-red-300">
             {loading ? <Loader2 size={17} className="animate-spin" /> : <AlertTriangle size={17} />}
@@ -282,11 +284,13 @@ export default function GlobalFailureMonitor({ onUnauthorized }) {
           >
             {error ? 'Unavailable' : pending ? '···' : total > 0 ? total.toLocaleString() : 'All clear'}
           </span>
-          <ChevronDown
-            size={18}
-            aria-hidden="true"
-            className={`mt-0.5 shrink-0 text-slate-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-          />
+          {!pinnedOpen && (
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className={`mt-0.5 shrink-0 text-slate-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+            />
+          )}
         </button>
 
         {open && (

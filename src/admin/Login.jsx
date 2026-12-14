@@ -29,28 +29,28 @@ export default function Login({ onSuccess }) {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#050505] text-slate-100 px-6">
-      <form
-        onSubmit={submit}
-        className="w-full max-w-sm rounded-3xl border border-white/10 bg-white/[0.03] p-10 shadow-2xl"
-      >
-        <h1 className="text-2xl font-black uppercase italic tracking-tight">AutoLander Admin</h1>
-        <p className="mt-2 text-sm text-slate-400">Sign in to manage chatbot messages, Stripe links, and account links.</p>
+    <div className="flex min-h-screen items-center justify-center bg-[#050505] px-6 text-white">
+      <form onSubmit={submit} className="w-full max-w-sm rounded-[20px] bg-[#101113] p-8">
+        <img src="/autolander-logo-240.webp" alt="AutoLander" width="240" height="72" className="h-8 w-auto" />
+        <h1 className="mt-6 text-2xl font-semibold tracking-tight">Staff console</h1>
+        <p className="mt-1 text-sm leading-6 text-[#b4b4b4]">Customer health, posting activity, billing links and support tools.</p>
 
-        <label className="mt-8 block text-[10px] font-black uppercase tracking-widest text-slate-400">
+        <label htmlFor="admin-password" className="mt-7 block text-sm font-medium text-white">
           Password
         </label>
         <input
+          id="admin-password"
           type="password"
           autoFocus
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-2 w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm font-medium text-white outline-none transition focus:border-blue-500/60"
+          className="mt-2 h-10 w-full rounded-full border border-[#3d4047] bg-[#050505] px-4 text-sm text-white outline-none transition focus:border-white/60"
         />
 
         {error && (
-          <p className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300">
+          <p role="alert" className="mt-4 rounded-xl bg-[#1a1b1f] px-3 py-2 text-sm text-white">
+            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-[2px] bg-[#e5484d]" />
             {error}
           </p>
         )}
@@ -58,9 +58,9 @@ export default function Login({ onSuccess }) {
         <button
           type="submit"
           disabled={pending || !password}
-          className="mt-6 w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-black uppercase italic tracking-tight text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-6 h-10 w-full rounded-full bg-white px-4 text-sm font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {pending ? 'Signing in…' : 'Sign In'}
+          {pending ? 'Signing in...' : 'Sign in'}
         </button>
       </form>
     </div>

@@ -31,8 +31,8 @@ export default function AdminApp() {
 
   if (state === STATE.loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505] text-slate-400 text-xs font-bold uppercase tracking-widest">
-        Loading…
+      <div className="flex min-h-screen items-center justify-center bg-[#050505] text-sm text-[#b4b4b4]">
+        Loading the staff console...
       </div>
     );
   }

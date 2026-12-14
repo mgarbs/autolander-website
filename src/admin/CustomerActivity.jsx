@@ -1,25 +1,57 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Loader2, RefreshCw } from 'lucide-react';
-import AccountDetail from './AccountDetailDiagnostics.jsx';
-import { AccountsTable, FiltersBar, KpiRow } from './CustomerActivityParts.jsx';
-import GlobalFailureMonitor from './GlobalFailureMonitor.jsx';
-import GlobalPostMonitor from './GlobalPostMonitor.jsx';
+import { lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Loader2, RefreshCw } from 'lucide-react';
+import LazySection from './LazySection.jsx';
+import AccountsGrid from './overview/AccountsGrid.jsx';
+import DealerLot from './overview/DealerLot.jsx';
+import FacetCard from './overview/FacetCard.jsx';
+import KpiStrip from './overview/KpiStrip.jsx';
+import PostingTrendCard from './overview/PostingTrendCard.jsx';
+import { clockTime, formatInt, plural } from './overview/format.js';
 import { ApiError } from './lib/api.js';
+import {
+  QUIET_RECENCY,
+  SCOPES,
+  SCOPE_LABELS,
+  SCOPE_NOUNS,
+  SORT_OPTIONS,
+  accountsToCsv,
+  activeFilterChips,
+  buildFacets,
+  clearFilters,
+  decodeViewState,
+  effectiveScope,
+  encodeViewState,
+  filterAccounts,
+  hasActiveFilters,
+  inScope,
+  localDateKey,
+  normalizeAccounts,
+  scopeCounts,
+  sortAccounts,
+  summarizeAccounts,
+  toggleFilterValue,
+} from './lib/account-insights.js';
 import {
   OPS_SETUP_NOTE,
   fetchAccount,
   fetchAccountFeedFailures,
+  fetchAccountMatches,
   fetchAllAccountFailures,
-  fetchAccounts,
+  fetchAllAccounts,
   fetchAnalyticsMeta,
+  fetchFailedPostOrgIds,
   fetchOverview,
+  fetchPostingUsage,
   fetchTickets,
   isOpsNotConfigured,
   saveCsMeta,
   saveNote,
 } from './lib/analytics.js';
+import { buildPostingTrend } from './lib/posting-trend.js';
 
-const EMPTY_PAGE = { rows: [], total: 0, limit: 25, offset: 0 };
+// The account detail (and the charting library it uses) loads the first time a row is opened.
+const AccountDetail = lazy(() => import('./AccountDetailDiagnostics.jsx'));
+
 const EMPTY_FAILURES = { rows: [], total: 0, limit: 1_000, offset: 0, available: false, summary: {} };
 const EMPTY_FEED_FAILURES = {
   rows: [],
@@ -36,22 +68,62 @@ const EMPTY_DETAIL = {
   failuresError: '',
   feedFailuresError: '',
 };
-const DEFAULT_FILTERS = { plan: '', status: '', health: '', preset: '', sort: 'health', limit: 25, offset: 0 };
-export default function CustomerActivity({ embedded = false, onUnauthorized }) {
-  const [overview, setOverview] = useState(null);
-  const [analyticsMeta, setAnalyticsMeta] = useState(null);
-  const [overviewLoading, setOverviewLoading] = useState(true);
-  const [overviewError, setOverviewError] = useState('');
-  const [page, setPage] = useState(EMPTY_PAGE);
-  const [pageLoading, setPageLoading] = useState(true);
-  const [pageError, setPageError] = useState('');
-  const [opsUnavailable, setOpsUnavailable] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
+const EMPTY_DATA = {
+  rawRows: [],
+  total: 0,
+  truncated: false,
+  overview: null,
+  meta: null,
+  usage: null,
+  usageError: '',
+  failedOrgIds: null,
+  loadedAt: 0,
+};
+const EMPTY_MATCH = { q: '', orgIds: null, matchedUsers: new Map() };
+const PAGE_SIZE = 50;
+// The cloud caches its snapshot for 60 s, so polling faster than that only repeats it.
+const REFRESH_MS = 60_000;
+// The 90-day posting aggregate is the heaviest read, and the failed-post lookup is one request
+// per subscription status. Both move slowly, so they are refetched every few minutes (and on
+// Refresh) rather than every minute, which keeps an open tab to a handful of requests a minute.
+const SLOW_REFRESH_MS = 5 * 60_000;
 
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [selectedSearchCandidate, setSelectedSearchCandidate] = useState(null);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+function findingFor(scope, summary) {
+  const noun = SCOPE_NOUNS[scope] || 'accounts';
+  if (summary.total === 0) return `There are no ${noun} yet.`;
+  if (summary.quiet7plus === 0) {
+    return summary.unstarted > 0
+      ? `None of the ${formatInt(summary.total)} ${noun} has gone quiet; ${formatInt(summary.unstarted)} new ${plural(summary.unstarted, 'account has', 'accounts have')} not posted yet.`
+      : `All ${formatInt(summary.total)} ${noun} posted a new car in the last 7 days.`;
+  }
+  const lead = `${formatInt(summary.quiet7plus)} of ${formatInt(summary.total)} ${noun} have not posted a new car in 7 or more days`;
+  return summary.dormant > 0
+    ? `${lead}, ${formatInt(summary.dormant)} of them in 30 or more.`
+    : `${lead}.`;
+}
+
+export default function CustomerActivity({
+  active = true,
+  search = '',
+  selectedCandidate = null,
+  initialViewState = '',
+  onViewStateChange,
+  onClearSearch,
+  onOpenView,
+  onUnauthorized,
+}) {
+  const [data, setData] = useState(EMPTY_DATA);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [opsUnavailable, setOpsUnavailable] = useState(false);
+
+  const [view, setView] = useState(() => decodeViewState(initialViewState));
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [facetTab, setFacetTab] = useState('plan');
+  const [serverMatch, setServerMatch] = useState(EMPTY_MATCH);
+  const [pinnedOrgId, setPinnedOrgId] = useState('');
+  const [actionError, setActionError] = useState('');
 
   const [expandedOrgId, setExpandedOrgId] = useState('');
   const [detail, setDetail] = useState(EMPTY_DETAIL);
@@ -63,39 +135,22 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
   const [writePending, setWritePending] = useState(false);
   const [followUpPendingId, setFollowUpPendingId] = useState('');
 
-  const accountRequest = useMemo(
-    () => ({ ...filters, q: debouncedSearch }),
-    [debouncedSearch, filters],
-  );
-  const displayPage = useMemo(() => {
-    const candidateOrgId = String(selectedSearchCandidate?.orgId || '');
-    if (!candidateOrgId) return page;
-    return {
-      ...page,
-      rows: page.rows.map((row) => (
-        String(row.orgId || row.id || '') === candidateOrgId
-          ? {
-              ...row,
-              matchedUsers: selectedSearchCandidate.matchedUsers || row.matchedUsers,
-              admins: selectedSearchCandidate.admins || row.admins,
-              contactName: selectedSearchCandidate.contactName || row.contactName,
-              contactEmail: selectedSearchCandidate.email || row.contactEmail,
-              phone: selectedSearchCandidate.phone || row.phone,
-            }
-          : row
-      )),
-    };
-  }, [page, selectedSearchCandidate]);
-  const accountsSeq = useRef(0);
+  const loadSeq = useRef(0);
+  const loadAbortRef = useRef(null);
+  const metaRef = useRef(null);
+  const usageLoadedAtRef = useRef(0);
+  const failedLoadedAtRef = useRef(0);
+  const lastLoadAtRef = useRef(0);
+  const listRef = useRef(null);
   const detailSeq = useRef(0);
   const failuresSeq = useRef(0);
   const feedFailuresSeq = useRef(0);
-  const overviewAbortRef = useRef(null);
-  const accountsAbortRef = useRef(null);
   const detailAbortRef = useRef(null);
   const failuresAbortRef = useRef(null);
   const feedFailuresAbortRef = useRef(null);
-  const metaLoadedRef = useRef(false);
+
+  const { filters, sort } = view;
+  const q = search.trim();
 
   const handleError = useCallback((err, fallback) => {
     if (err instanceof ApiError && err.status === 401) {
@@ -111,65 +166,246 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
     return fallback;
   }, [onUnauthorized]);
 
-  const loadOverview = useCallback(async ({ silent = false, fresh = false } = {}) => {
-    overviewAbortRef.current?.abort();
+  // One load fills the whole screen: every account row, then the pieces that hang off it.
+  // `fresh` (the Refresh button) makes the cloud rebuild its snapshot once; routine loads
+  // read the cloud's cached snapshot.
+  const load = useCallback(async ({ fresh = false } = {}) => {
+    const seq = loadSeq.current + 1;
+    loadSeq.current = seq;
+    loadAbortRef.current?.abort();
     const controller = new AbortController();
-    overviewAbortRef.current = controller;
-    if (!silent) setOverviewLoading(true);
-    setOverviewError('');
+    loadAbortRef.current = controller;
+    const { signal } = controller;
+    lastLoadAtRef.current = Date.now();
+    setRefreshing(true);
     try {
-      const [nextOverview, nextMeta] = await Promise.all([
-        fetchOverview(fresh ? { fresh: 1 } : {}, { signal: controller.signal }),
-        metaLoadedRef.current
-          ? Promise.resolve(null)
-          : fetchAnalyticsMeta({ signal: controller.signal }),
-      ]);
-      setOverview(nextOverview);
-      if (nextMeta) {
-        metaLoadedRef.current = true;
-        setAnalyticsMeta(nextMeta);
-      }
+      const accounts = await fetchAllAccounts({ fresh, signal });
+      if (loadSeq.current !== seq) return;
+      // The rows go on screen now. The trend, failed-post lookup and totals below are slower
+      // and must never hold the list back.
+      setData((current) => ({
+        ...current,
+        rawRows: accounts.rows,
+        total: accounts.total,
+        truncated: accounts.truncated,
+        loadedAt: Date.now(),
+      }));
+      setLoading(false);
+      setLoadError('');
       setOpsUnavailable(false);
+      const statuses = accounts.rows.map((row) => String(row?.subStatus || 'none').toLowerCase());
+      const stamp = accounts.stamp ? { _: accounts.stamp } : {};
+      const usageDue = fresh || Date.now() - usageLoadedAtRef.current > SLOW_REFRESH_MS;
+      const failedDue = fresh || Date.now() - failedLoadedAtRef.current > SLOW_REFRESH_MS;
+      const [overviewResult, metaResult, usageResult, failedResult] = await Promise.allSettled([
+        fetchOverview(stamp, { signal }),
+        metaRef.current ? Promise.resolve(metaRef.current) : fetchAnalyticsMeta({ signal }),
+        usageDue ? fetchPostingUsage({ signal }) : Promise.resolve(undefined),
+        failedDue ? fetchFailedPostOrgIds(statuses, { signal, stamp: accounts.stamp }) : Promise.resolve(undefined),
+      ]);
+      if (loadSeq.current !== seq) return;
+      if (metaResult.status === 'fulfilled') metaRef.current = metaResult.value;
+      if (usageDue && usageResult.status === 'fulfilled') usageLoadedAtRef.current = Date.now();
+      if (failedDue && failedResult.status === 'fulfilled') failedLoadedAtRef.current = Date.now();
+      setData((current) => ({
+        ...current,
+        overview: overviewResult.status === 'fulfilled' ? overviewResult.value : current.overview,
+        meta: metaResult.status === 'fulfilled' ? metaResult.value : current.meta,
+        usage: usageResult.status === 'fulfilled' && usageResult.value !== undefined ? usageResult.value : current.usage,
+        usageError: usageResult.status === 'rejected' ? 'The posting trend could not be loaded.' : '',
+        failedOrgIds: failedResult.status === 'fulfilled' && failedResult.value !== undefined
+          ? failedResult.value
+          : current.failedOrgIds,
+      }));
     } catch (err) {
-      if (err?.name === 'AbortError') return;
-      const message = handleError(err, 'Could not load customer-activity totals.');
-      if (message) setOverviewError(message);
+      if (loadSeq.current !== seq || err?.name === 'AbortError') return;
+      const message = handleError(err, 'Customer accounts could not be loaded.');
+      if (message) setLoadError(message);
     } finally {
-      if (overviewAbortRef.current === controller) {
-        overviewAbortRef.current = null;
-        setOverviewLoading(false);
+      if (loadSeq.current === seq) {
+        loadAbortRef.current = null;
+        setLoading(false);
+        setRefreshing(false);
       }
     }
   }, [handleError]);
 
-  const loadAccounts = useCallback(async ({ silent = false, fresh = false } = {}) => {
-    const seq = accountsSeq.current + 1;
-    accountsSeq.current = seq;
-    accountsAbortRef.current?.abort();
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => { load(); }, 0);
+    return () => window.clearTimeout(timeoutId);
+  }, [load]);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    const refreshIfStale = () => {
+      // A load in flight (a manual Refresh waiting on the cloud's rebuild) is left alone.
+      if (document.hidden || loadAbortRef.current) return;
+      if (Date.now() - lastLoadAtRef.current >= REFRESH_MS - 1_000) load();
+    };
+    // Coming back to the Overview from another tool: catch up at once if the data has aged.
+    const catchUpId = window.setTimeout(() => {
+      if (lastLoadAtRef.current > 0) refreshIfStale();
+    }, 0);
+    const intervalId = window.setInterval(refreshIfStale, REFRESH_MS);
+    document.addEventListener('visibilitychange', refreshIfStale);
+    return () => {
+      window.clearTimeout(catchUpId);
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', refreshIfStale);
+    };
+  }, [active, load]);
+
+  useEffect(() => () => {
+    loadAbortRef.current?.abort();
+    detailAbortRef.current?.abort();
+    failuresAbortRef.current?.abort();
+    feedFailuresAbortRef.current?.abort();
+  }, []);
+
+  // Users are not part of the account rows, so a search also asks the cloud which accounts
+  // have a matching user. Local matches show at once; cloud matches join them when they land.
+  useEffect(() => {
+    if (q.length < 2) return undefined;
     const controller = new AbortController();
-    accountsAbortRef.current = controller;
-    if (!silent) setPageLoading(true);
-    setPageError('');
-    try {
-      const response = await fetchAccounts(
-        fresh ? { ...accountRequest, fresh: 1 } : accountRequest,
-        { signal: controller.signal },
-      );
-      if (accountsSeq.current !== seq) return;
-      setPage(response);
-      setOpsUnavailable(false);
-    } catch (err) {
-      if (accountsSeq.current !== seq) return;
-      if (err?.name === 'AbortError') return;
-      const message = handleError(err, 'Could not load customer accounts.');
-      if (message) setPageError(message);
-    } finally {
-      if (accountsSeq.current === seq) {
-        accountsAbortRef.current = null;
-        setPageLoading(false);
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        const result = await fetchAccountMatches(q, { signal: controller.signal });
+        setServerMatch({ q, orgIds: result.orgIds, matchedUsers: result.matchedUsers });
+      } catch (err) {
+        if (err?.name !== 'AbortError') setServerMatch({ q, orgIds: null, matchedUsers: new Map() });
       }
-    }
-  }, [accountRequest, handleError]);
+    }, 250);
+    return () => {
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, [q]);
+
+  useEffect(() => {
+    if (active) onViewStateChange?.(encodeViewState(filters, sort));
+  }, [active, filters, onViewStateChange, sort]);
+
+  const rows = useMemo(
+    () => normalizeAccounts(data.rawRows, { now: data.loadedAt, failedOrgIds: data.failedOrgIds }),
+    [data.failedOrgIds, data.loadedAt, data.rawRows],
+  );
+  const serverMatches = serverMatch.q === q ? serverMatch.orgIds : null;
+  const effectiveFilters = useMemo(() => ({ ...filters, q }), [filters, q]);
+  const scopedRows = useMemo(() => rows.filter((row) => inScope(row, filters.scope)), [filters.scope, rows]);
+  const summary = useMemo(() => summarizeAccounts(scopedRows), [scopedRows]);
+  const counts = useMemo(() => scopeCounts(rows), [rows]);
+  const facets = useMemo(
+    () => buildFacets(rows, effectiveFilters, { serverMatches, failedPostsKnown: Boolean(data.failedOrgIds) }),
+    [data.failedOrgIds, effectiveFilters, rows, serverMatches],
+  );
+  const filteredRows = useMemo(
+    () => filterAccounts(rows, effectiveFilters, { serverMatches }),
+    [effectiveFilters, rows, serverMatches],
+  );
+  const filtered = hasActiveFilters(effectiveFilters);
+  const sortedRows = useMemo(() => sortAccounts(filteredRows, sort), [filteredRows, sort]);
+  // An account opened from the health map is shown first, whether or not it passes the filters.
+  const listRows = useMemo(() => {
+    const pinned = pinnedOrgId ? rows.find((row) => row.orgId === pinnedOrgId) : null;
+    return pinned ? [pinned, ...sortedRows.filter((row) => row.orgId !== pinnedOrgId)] : sortedRows;
+  }, [pinnedOrgId, rows, sortedRows]);
+  const listScope = effectiveScope(effectiveFilters);
+  const listScopeTotal = listScope === filters.scope ? scopedRows.length : rows.length;
+  // The three accounts to phone first: red health, then whoever has gone longest without a post.
+  const callQueue = useMemo(
+    () => sortAccounts(scopedRows.filter((row) => row.health === 'red' || row.health === 'yellow')).slice(0, 3),
+    [scopedRows],
+  );
+  const matchIds = useMemo(
+    () => (filtered ? new Set(filteredRows.map((row) => row.orgId)) : null),
+    [filtered, filteredRows],
+  );
+  const trend = useMemo(
+    () => (data.usage ? buildPostingTrend(data.usage, { todayKey: localDateKey(new Date(data.loadedAt)) }) : null),
+    [data.loadedAt, data.usage],
+  );
+  const matchedUsers = useMemo(() => {
+    const merged = new Map(serverMatch.q === q ? serverMatch.matchedUsers : []);
+    const candidateId = String(selectedCandidate?.orgId || '');
+    const candidateUsers = selectedCandidate?.matchedUsers || selectedCandidate?.admins;
+    if (candidateId && Array.isArray(candidateUsers) && candidateUsers.length > 0) merged.set(candidateId, candidateUsers);
+    return merged;
+  }, [q, selectedCandidate, serverMatch]);
+  const chips = useMemo(() => {
+    const list = activeFilterChips(effectiveFilters);
+    return q ? [{ facet: 'q', value: q, label: `Search: ${q}`, id: 'q' }, ...list] : list;
+  }, [effectiveFilters, q]);
+
+  const noun = SCOPE_NOUNS[filters.scope] || 'accounts';
+  const latestDesktopVersion = data.meta?.latestDesktopVersion;
+  const generatedAt = data.overview?.generatedAt ? Date.parse(data.overview.generatedAt) : data.loadedAt;
+  const firstLoad = loading && rows.length === 0;
+  const failedFirstLoad = Boolean(loadError) && data.loadedAt === 0;
+
+  function updateFilters(change) {
+    setView((current) => ({ ...current, filters: typeof change === 'function' ? change(current.filters) : change }));
+    setVisibleCount(PAGE_SIZE);
+    setPinnedOrgId('');
+  }
+
+  function scrollToList() {
+    window.requestAnimationFrame(() => listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
+  function toggleFacet(facet, value) {
+    updateFilters((current) => toggleFilterValue(current, facet, value));
+  }
+
+  function removeChip(chip) {
+    if (chip.facet === 'q') onClearSearch?.();
+    else toggleFacet(chip.facet, chip.value);
+  }
+
+  function clearAll() {
+    updateFilters((current) => clearFilters(current));
+    onClearSearch?.();
+  }
+
+  function toggleSort(key) {
+    setView((current) => {
+      const option = SORT_OPTIONS.find((item) => item.key === key) || SORT_OPTIONS[0];
+      const next = current.sort.key === key
+        ? { key, dir: current.sort.dir === 'desc' ? 'asc' : 'desc' }
+        : { key, dir: option.defaultDir };
+      return { ...current, sort: next };
+    });
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  function chooseSort(key) {
+    const option = SORT_OPTIONS.find((item) => item.key === key) || SORT_OPTIONS[0];
+    setView((current) => ({ ...current, sort: { key: option.key, dir: option.defaultDir } }));
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  function exportCsv() {
+    const blob = new Blob(['\ufeff', accountsToCsv(sortedRows)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `autolander-${listScope}-accounts-${localDateKey()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+  }
+
+  // A local edit must not be overwritten by a refresh that started before it.
+  function patchRow(orgId, patch) {
+    loadSeq.current += 1;
+    loadAbortRef.current?.abort();
+    loadAbortRef.current = null;
+    setRefreshing(false);
+    setData((current) => ({
+      ...current,
+      rawRows: current.rawRows.map((row) => (String(row?.orgId || row?.id || '') === orgId ? { ...row, ...patch } : row)),
+    }));
+  }
 
   const loadDetail = useCallback(async (
     orgId,
@@ -291,82 +527,21 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
     }
   }, [failureDays, feedFailureDays, handleError]);
 
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => setDebouncedSearch(search.trim()), 100);
-    return () => window.clearTimeout(timeoutId);
-  }, [search]);
-
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => { loadOverview(); }, 0);
-    return () => window.clearTimeout(timeoutId);
-  }, [loadOverview]);
-
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => { loadAccounts(); }, 0);
-    return () => window.clearTimeout(timeoutId);
-  }, [loadAccounts]);
-
-  useEffect(() => {
-    const tick = () => {
-      if (document.hidden) return;
-      loadOverview({ silent: true, fresh: true });
-      loadAccounts({ silent: true, fresh: true });
-    };
-    const intervalId = window.setInterval(tick, 45000);
-    const handleVisibility = () => {
-      if (!document.hidden) tick();
-    };
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => {
-      window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, [loadAccounts, loadOverview]);
-
-  useEffect(() => () => {
-    overviewAbortRef.current?.abort();
-    accountsAbortRef.current?.abort();
+  function closeDetail() {
+    detailSeq.current += 1;
+    failuresSeq.current += 1;
+    feedFailuresSeq.current += 1;
     detailAbortRef.current?.abort();
     failuresAbortRef.current?.abort();
     feedFailuresAbortRef.current?.abort();
-  }, []);
-
-  function setFilter(name, value) {
-    setFilters((current) => ({ ...current, [name]: value, offset: 0 }));
+    setExpandedOrgId('');
+    setDetail(EMPTY_DETAIL);
+    setDetailLoading(false);
+    setFailuresLoading(false);
+    setFeedFailuresLoading(false);
   }
 
-  function applyPreset(preset) {
-    setFilters((current) => ({ ...current, preset, offset: 0 }));
-  }
-
-  function clearFilters() {
-    setSearch('');
-    setDebouncedSearch('');
-    setSelectedSearchCandidate(null);
-    setFilters(DEFAULT_FILTERS);
-  }
-
-  function setPageOffset(offset) {
-    setFilters((current) => ({ ...current, offset }));
-  }
-
-  function toggleAccount(row) {
-    const orgId = String(row.orgId || row.id || '');
-    if (!orgId) return;
-    if (expandedOrgId === orgId) {
-      detailSeq.current += 1;
-      failuresSeq.current += 1;
-      feedFailuresSeq.current += 1;
-      detailAbortRef.current?.abort();
-      failuresAbortRef.current?.abort();
-      feedFailuresAbortRef.current?.abort();
-      setExpandedOrgId('');
-      setDetail(EMPTY_DETAIL);
-      setDetailLoading(false);
-      setFailuresLoading(false);
-      setFeedFailuresLoading(false);
-      return;
-    }
+  function openDetail(orgId) {
     setExpandedOrgId(orgId);
     setFailureDays(30);
     setFeedFailureDays(30);
@@ -375,6 +550,25 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
     setFailuresLoading(true);
     setFeedFailuresLoading(true);
     loadDetail(orgId, { failureWindowDays: 30, feedFailureWindowDays: 30 });
+  }
+
+  function toggleAccount(row) {
+    const orgId = String(row.orgId || '');
+    if (!orgId) return;
+    if (expandedOrgId === orgId) {
+      closeDetail();
+      if (pinnedOrgId === orgId) setPinnedOrgId('');
+      return;
+    }
+    openDetail(orgId);
+  }
+
+  // From the health map: bring that account to the top of the list and open it.
+  function openFromLot(row) {
+    setPinnedOrgId(row.orgId);
+    setVisibleCount(PAGE_SIZE);
+    if (expandedOrgId !== row.orgId) openDetail(row.orgId);
+    scrollToList();
   }
 
   async function changeFailureDays(days) {
@@ -467,12 +661,7 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
     setWritePending(true);
     try {
       await saveCsMeta(expandedOrgId, meta);
-      setPage((current) => ({
-        ...current,
-        rows: current.rows.map((row) => String(row.orgId || row.id) === expandedOrgId
-          ? { ...row, csOwner: meta.owner || '', followUp: Boolean(meta.followUp) }
-          : row),
-      }));
+      patchRow(expandedOrgId, { csOwner: meta.owner || '', followUp: Boolean(meta.followUp) });
       await loadDetail(expandedOrgId, { silent: true });
     } finally {
       setWritePending(false);
@@ -480,18 +669,13 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
   }
 
   async function setRowFollowUp(row, followUp) {
-    const orgId = String(row.orgId || row.id || '');
+    const orgId = String(row.orgId || '');
     if (!orgId) return;
     setFollowUpPendingId(orgId);
-    setPageError('');
+    setActionError('');
     try {
       await saveCsMeta(orgId, { followUp });
-      setPage((current) => ({
-        ...current,
-        rows: current.rows.map((item) => String(item.orgId || item.id) === orgId
-          ? { ...item, followUp }
-          : item),
-      }));
+      patchRow(orgId, { followUp });
       if (expandedOrgId === orgId) {
         setDetail((current) => ({
           ...current,
@@ -501,131 +685,268 @@ export default function CustomerActivity({ embedded = false, onUnauthorized }) {
         }));
       }
     } catch (err) {
-      const message = handleError(err, 'Could not update the follow-up flag.');
-      if (message) setPageError(message);
+      const message = handleError(err, 'The follow-up flag could not be saved.');
+      if (message) setActionError(message);
     } finally {
-      setFollowUpPendingId((current) => current === orgId ? '' : current);
+      setFollowUpPendingId((current) => (current === orgId ? '' : current));
     }
   }
 
-  async function refreshAll() {
-    setRefreshing(true);
-    try {
-      await Promise.all([
-        loadOverview({ silent: true, fresh: true }),
-        loadAccounts({ silent: true, fresh: true }),
-        expandedOrgId ? loadDetail(expandedOrgId, { silent: true }) : Promise.resolve(),
-      ]);
-    } finally {
-      setRefreshing(false);
+  function renderExpanded(row) {
+    const orgId = row.orgId;
+    if (!detail.account && detailLoading) {
+      return (
+        <div className="flex items-center justify-center gap-2 px-5 py-12 text-sm text-(--al-muted)">
+          <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Loading account detail
+        </div>
+      );
     }
+    if (!detail.account) {
+      return <div className="px-5 py-8 text-center text-sm text-(--al-text)">{detail.error || 'Account detail is unavailable.'}</div>;
+    }
+    return (
+      <LazySection label="Loading account detail">
+        {detail.error && <div className="border-b border-amber-500/20 bg-amber-500/10 px-5 py-3 text-[13px] font-bold text-amber-200">{detail.error}</div>}
+        <AccountDetail
+          key={`${orgId}:${Boolean(row.followUp)}`}
+          orgId={orgId}
+          summary={row.raw}
+          latestDesktopVersion={latestDesktopVersion}
+          detail={detail.account}
+          tickets={detail.tickets}
+          failures={detail.failures}
+          failuresLoading={failuresLoading}
+          failuresError={detail.failuresError}
+          failureDays={failureDays}
+          feedFailures={detail.feedFailures}
+          feedFailuresLoading={feedFailuresLoading}
+          feedFailuresError={detail.feedFailuresError}
+          feedFailureDays={feedFailureDays}
+          refreshing={detailLoading || failuresLoading || feedFailuresLoading}
+          writePending={writePending}
+          onUnauthorized={onUnauthorized}
+          onFailureDaysChange={changeFailureDays}
+          onFeedFailureDaysChange={changeFeedFailureDays}
+          onRefresh={() => loadDetail(orgId)}
+          onAddNote={addNote}
+          onSaveCs={saveMeta}
+        />
+      </LazySection>
+    );
   }
+
+  function refreshAll() {
+    load({ fresh: true });
+    if (expandedOrgId) loadDetail(expandedOrgId, { silent: true });
+  }
+
+  const planTab = facetTab === 'status' ? 'status' : 'plan';
 
   return (
-    <section className={embedded ? 'min-w-0' : 'min-w-0 rounded-3xl border border-white/10 bg-white/[0.03]'}>
-      <div className={`flex flex-col gap-3 px-5 sm:flex-row sm:items-center sm:justify-between ${embedded ? 'pt-5' : 'border-b border-white/10 py-4'}`}>
-        <div className={embedded ? 'hidden' : 'flex min-w-0 items-center gap-3'}>
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-400/10 text-blue-300"><Activity size={20} /></span>
-          <div className="min-w-0">
-            <h2 className="text-sm font-black uppercase italic tracking-tight text-white">Customer Activity</h2>
-            <p className="min-w-0 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-              Subscribers, account health, posting activity, and follow-up
-              {overview?.generatedAt ? ` · updated ${new Date(overview.generatedAt).toLocaleTimeString()}` : ''}
-            </p>
-          </div>
+    <div className="min-w-0 space-y-[14px]">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-(--al-text)">Overview</h1>
+          <p className="mt-1 max-w-3xl text-base leading-6 text-(--al-muted)">
+            {firstLoad
+              ? 'Loading every account…'
+              : opsUnavailable
+                ? 'Customer analytics is not connected.'
+                : failedFirstLoad
+                  ? 'The accounts could not be loaded, so there is nothing to show yet.'
+                  : findingFor(filters.scope, summary)}
+          </p>
         </div>
-        {!opsUnavailable && (
-          <button type="button" onClick={refreshAll} disabled={refreshing} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-300 transition hover:text-white disabled:opacity-50">
-            {refreshing ? <Loader2 size={13} className="animate-spin" /> : <RefreshCw size={13} />} Refresh
+        {!firstLoad && !opsUnavailable && !failedFirstLoad && summary.quiet7plus > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              updateFilters((current) => ({ ...current, recency: [...QUIET_RECENCY] }));
+              scrollToList();
+            }}
+            className="h-9 shrink-0 rounded-full bg-(--al-text) px-4 text-sm font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Review {formatInt(summary.quiet7plus)} quiet {plural(summary.quiet7plus, 'account')}
           </button>
         )}
       </div>
 
-      <div className="min-w-0 space-y-5 p-5">
-        {opsUnavailable ? (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-bold leading-relaxed text-amber-200">{OPS_SETUP_NOTE}</div>
-        ) : (
-          <>
-            {overviewError && <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs font-bold text-red-200">{overviewError}</div>}
-            {overviewLoading && !overview ? (
-              <div className="grid animate-pulse grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">{Array.from({ length: 11 }, (_, index) => <div key={index} className="h-24 rounded-2xl bg-white/[0.04]" />)}</div>
-            ) : (
-              <KpiRow overview={overview || {}} onPreset={applyPreset} />
-            )}
-            <div className="grid min-w-0 items-start gap-4 xl:grid-cols-2">
-              <GlobalPostMonitor onUnauthorized={onUnauthorized} />
-              <GlobalFailureMonitor onUnauthorized={onUnauthorized} />
+      {opsUnavailable ? (
+        <p className="rounded-[20px] bg-(--al-surface) p-[22px] text-sm leading-6 text-(--al-text)">{OPS_SETUP_NOTE}</p>
+      ) : failedFirstLoad ? (
+        <div role="alert" className="rounded-[20px] bg-(--al-surface) p-[22px] text-sm leading-6 text-(--al-text)">
+          <p>
+            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-[2px] bg-(--al-bad)" />
+            {loadError}
+          </p>
+          <button
+            type="button"
+            onClick={() => load()}
+            disabled={refreshing}
+            className="mt-3 h-9 rounded-full bg-(--al-text) px-4 text-sm font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-50"
+          >
+            {refreshing ? 'Trying again' : 'Try again'}
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div role="group" aria-label="Which accounts to show" className="flex max-w-full overflow-x-auto rounded-full bg-(--al-surface) p-1">
+              {SCOPES.map((scope) => (
+                <button
+                  key={scope}
+                  type="button"
+                  aria-pressed={filters.scope === scope}
+                  onClick={() => updateFilters((current) => ({ ...current, scope }))}
+                  className={`flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-white/70 ${filters.scope === scope ? 'bg-(--al-text) font-medium text-black' : 'text-(--al-muted) hover:text-(--al-text)'}`}
+                >
+                  {SCOPE_LABELS[scope]}
+                  <span className={`tabular-nums ${filters.scope === scope ? 'text-black/60' : 'text-(--al-faint)'}`}>
+                    {firstLoad ? '' : formatInt(counts[scope])}
+                  </span>
+                </button>
+              ))}
             </div>
-            <FiltersBar
-              search={search}
-              filters={filters}
-              onSearch={(value) => {
-                setSearch(value);
-                if (String(value) !== String(selectedSearchCandidate?.orgId || '')) {
-                  setSelectedSearchCandidate(null);
-                }
-                setFilters((current) => ({ ...current, offset: 0 }));
-              }}
-              onCandidateSelect={(orgId, candidate) => {
-                setSelectedSearchCandidate(candidate);
-                setDebouncedSearch(orgId);
-              }}
-              onFilter={setFilter}
-              onPreset={applyPreset}
-              onClear={clearFilters}
+            <div className="flex items-center gap-3 text-sm text-(--al-faint)">
+              <span aria-live="polite">
+                {refreshing && !firstLoad ? 'Refreshing…' : generatedAt ? `Data as of ${clockTime(generatedAt)}` : ''}
+              </span>
+              <button
+                type="button"
+                onClick={refreshAll}
+                disabled={refreshing}
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-(--al-control) px-3.5 text-sm text-(--al-text) transition-colors hover:border-(--al-faint) focus-visible:outline-2 focus-visible:outline-white/70 disabled:cursor-wait disabled:text-(--al-faint)"
+              >
+                <RefreshCw size={14} aria-hidden="true" className={refreshing ? 'animate-spin' : ''} /> Refresh
+              </button>
+            </div>
+          </div>
+
+          {loadError && (
+            <p role="alert" className="rounded-[20px] bg-(--al-surface) px-[22px] py-4 text-sm text-(--al-text)">
+              <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-[2px] bg-(--al-bad)" />
+              {loadError}
+              {data.loadedAt > 0 && ` Showing the data from ${clockTime(data.loadedAt)}.`}{' '}
+              <button type="button" onClick={() => load()} className="underline decoration-(--al-control) underline-offset-4">Try again</button>
+            </p>
+          )}
+          {data.truncated && (
+            <p className="rounded-[20px] bg-(--al-surface) px-[22px] py-4 text-sm text-(--al-text)">
+              Loaded {formatInt(rows.length)} of {formatInt(data.total)} accounts. Totals on this page cover only the loaded accounts.
+            </p>
+          )}
+
+          <KpiStrip
+            summary={summary}
+            scope={filters.scope}
+            loading={firstLoad}
+            onShowQuiet={() => {
+              updateFilters((current) => ({ ...current, recency: [...QUIET_RECENCY] }));
+              scrollToList();
+            }}
+            onShowAttention={() => {
+              updateFilters((current) => ({ ...current, health: ['red'] }));
+              scrollToList();
+            }}
+          />
+
+          <div className="grid min-w-0 items-stretch gap-[14px] xl:grid-cols-[minmax(0,1fr)_384px]">
+            <DealerLot
+              rows={scopedRows}
+              queue={callQueue}
+              matchIds={matchIds}
+              selectedHealth={filters.health}
+              openOrgId={expandedOrgId}
+              onToggleHealth={(value) => toggleFacet('health', value)}
+              onOpen={openFromLot}
+              noun={noun}
+              loading={firstLoad}
             />
-            <AccountsTable
-              page={displayPage}
-              latestDesktopVersion={analyticsMeta?.latestDesktopVersion}
-              loading={pageLoading}
-              error={pageError}
+            <PostingTrendCard
+              trend={trend}
+              loading={firstLoad || (refreshing && !data.usage)}
+              error={data.usageError}
+              onOpenMonitor={() => onOpenView?.('posting')}
+            />
+          </div>
+
+          {/* One panel, four breakdowns: every row is a filter for the whole screen. */}
+          <div className="grid min-w-0 gap-px overflow-hidden rounded-[20px] bg-(--al-border) sm:grid-cols-2 xl:grid-cols-4">
+            <FacetCard
+              title="Last new post"
+              caption="Most recent new listing"
+              items={facets.recency.items}
+              max={facets.recency.max}
+              loading={firstLoad}
+              onToggle={(value) => toggleFacet('recency', value)}
+            />
+            <FacetCard
+              title={planTab === 'status' ? 'Subscription' : 'Plan'}
+              caption={planTab === 'status' ? 'Billing state' : 'Subscription plan'}
+              items={facets[planTab].items}
+              max={facets[planTab].max}
+              loading={firstLoad}
+              onToggle={(value) => toggleFacet(planTab, value)}
+              tabs={[{ value: 'plan', label: 'Plan' }, { value: 'status', label: 'Billing' }]}
+              activeTab={planTab}
+              onTab={setFacetTab}
+            />
+            <FacetCard
+              title="Signals"
+              caption="Pick several to combine them"
+              items={facets.signals.items}
+              max={facets.signals.max}
+              hideEmpty
+              loading={firstLoad}
+              onToggle={(value) => toggleFacet('signals', value)}
+            />
+            <FacetCard
+              title="Why accounts are flagged"
+              caption="Reasons behind the health marks"
+              items={facets.reasons.items}
+              max={facets.reasons.max}
+              rank
+              loading={firstLoad}
+              emptyText="No account in this view is flagged."
+              onToggle={(value) => toggleFacet('reasons', value)}
+            />
+          </div>
+
+          <div ref={listRef} className="scroll-mt-20">
+            <AccountsGrid
+              rows={listRows}
+              matchCount={sortedRows.length}
+              scopeTotal={listScopeTotal}
+              noun={SCOPE_NOUNS[listScope] || 'accounts'}
+              searching={listScope !== filters.scope}
+              loading={firstLoad}
+              error={actionError}
+              onDismissError={() => setActionError('')}
+              filtered={filtered}
+              chips={chips}
+              onRemoveChip={removeChip}
+              onClear={clearAll}
+              sort={sort}
+              onSort={toggleSort}
+              onSortChange={chooseSort}
+              ownerItems={facets.owner.items}
+              ownerValue={filters.owner[0] || ''}
+              onOwner={(value) => updateFilters((current) => ({ ...current, owner: value ? [value] : [] }))}
+              visibleCount={visibleCount}
+              onShowMore={() => setVisibleCount((current) => current + PAGE_SIZE)}
+              onShowAll={() => setVisibleCount(listRows.length)}
               expandedOrgId={expandedOrgId}
-              followUpPendingId={followUpPendingId}
               onToggle={toggleAccount}
+              renderExpanded={renderExpanded}
+              followUpPendingId={followUpPendingId}
               onFollowUp={setRowFollowUp}
-              onPage={setPageOffset}
-              renderExpanded={(row) => {
-                const orgId = String(row.orgId || row.id || '');
-                if (!detail.account && detailLoading) {
-                  return <div className="flex items-center justify-center gap-2 px-5 py-12 text-[10px] font-black uppercase tracking-widest text-slate-500"><Loader2 size={16} className="animate-spin" /> Loading account detail</div>;
-                }
-                if (!detail.account) {
-                  return <div className="px-5 py-8 text-center text-xs font-bold text-red-300">{detail.error || 'Account detail is unavailable.'}</div>;
-                }
-                return (
-                  <>
-                    {detail.error && <div className="border-b border-amber-500/20 bg-amber-500/10 px-5 py-3 text-xs font-bold text-amber-200">{detail.error}</div>}
-                    <AccountDetail
-                      key={`${orgId}:${Boolean(row.followUp)}`}
-                      orgId={orgId}
-                      summary={row}
-                      latestDesktopVersion={analyticsMeta?.latestDesktopVersion}
-                      detail={detail.account}
-                      tickets={detail.tickets}
-                      failures={detail.failures}
-                      failuresLoading={failuresLoading}
-                      failuresError={detail.failuresError}
-                      failureDays={failureDays}
-                      feedFailures={detail.feedFailures}
-                      feedFailuresLoading={feedFailuresLoading}
-                      feedFailuresError={detail.feedFailuresError}
-                      feedFailureDays={feedFailureDays}
-                      refreshing={detailLoading || failuresLoading || feedFailuresLoading}
-                      writePending={writePending}
-                      onUnauthorized={onUnauthorized}
-                      onFailureDaysChange={changeFailureDays}
-                      onFeedFailureDaysChange={changeFeedFailureDays}
-                      onRefresh={() => loadDetail(orgId)}
-                      onAddNote={addNote}
-                      onSaveCs={saveMeta}
-                    />
-                  </>
-                );
-              }}
+              matchedUsers={matchedUsers}
+              onExport={exportCsv}
+              now={data.loadedAt}
             />
-          </>
-        )}
-      </div>
-    </section>
+          </div>
+        </>
+      )}
+    </div>
   );
 }

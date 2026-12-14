@@ -26,6 +26,102 @@ export async function fetchAccounts(params = {}, options = {}) {
   };
 }
 
+// The cloud caps an accounts page at 200 rows.
+const ACCOUNT_PAGE_LIMIT = 200;
+
+/**
+ * Every account row, so the Overview can filter, sort and count in the browser.
+ *
+ * Page 1 decides which cloud snapshot is read. With `fresh` it alone asks the cloud to
+ * rebuild; the remaining pages carry a throwaway `_` key so they miss the cloud's 60 s
+ * response cache and read that same rebuilt snapshot instead of an older cached page.
+ * Without `fresh` nothing is forced: the cloud serves its cached snapshot.
+ */
+export async function fetchAllAccounts({ fresh = false, signal, maxRows = 20_000 } = {}) {
+  const stamp = fresh ? String(Date.now()) : '';
+  const base = { sort: 'name', limit: ACCOUNT_PAGE_LIMIT };
+  const first = await fetchAccounts(
+    { ...base, offset: 0, ...(fresh ? { fresh: 1 } : {}) },
+    { signal },
+  );
+  const rows = await loadRemainingPages({
+    first,
+    pageLimit: ACCOUNT_PAGE_LIMIT,
+    maxRows,
+    fetchPage: ({ offset, limit }) => fetchAccounts(
+      { ...base, limit, offset, ...(stamp ? { _: stamp } : {}) },
+      { signal },
+    ),
+  });
+  return {
+    rows,
+    total: first.total,
+    loaded: rows.length,
+    truncated: rows.length < first.total,
+    stamp,
+  };
+}
+
+/**
+ * Ids of accounts with at least one failed post attempt in the last 7 days. The account rows
+ * do not carry that count, so this asks the cloud's `failed_posts` preset once per
+ * subscription status (passing a status is what lifts the preset's paying-only scope).
+ */
+export async function fetchFailedPostOrgIds(statuses, { signal, stamp = '' } = {}) {
+  const ids = new Set();
+  const unique = [...new Set((statuses || []).map((status) => String(status || '').trim()).filter(Boolean))];
+  await mapWithConcurrency(unique, PAGE_CONCURRENCY, async (status) => {
+    const base = {
+      preset: 'failed_posts',
+      status,
+      sort: 'name',
+      limit: ACCOUNT_PAGE_LIMIT,
+      ...(stamp ? { _: stamp } : {}),
+    };
+    const first = await fetchAccounts({ ...base, offset: 0 }, { signal });
+    const rows = await loadRemainingPages({
+      first,
+      pageLimit: ACCOUNT_PAGE_LIMIT,
+      maxRows: 20_000,
+      fetchPage: ({ offset, limit }) => fetchAccounts({ ...base, limit, offset }, { signal }),
+    });
+    for (const row of rows) {
+      const id = String(row?.orgId || row?.id || '');
+      if (id) ids.add(id);
+    }
+  });
+  return ids;
+}
+
+/** Accounts the cloud matches on a user's name, username or email (not present in the rows). */
+export async function fetchAccountMatches(q, { signal } = {}) {
+  const base = { q, sort: 'name', limit: ACCOUNT_PAGE_LIMIT };
+  const page = await fetchAccounts({ ...base, offset: 0 }, { signal });
+  // A broad term ("gmail", a common first name) can match more than one page of accounts.
+  const rows = await loadRemainingPages({
+    first: page,
+    pageLimit: ACCOUNT_PAGE_LIMIT,
+    maxRows: 5_000,
+    fetchPage: ({ offset, limit }) => fetchAccounts({ ...base, limit, offset }, { signal }),
+  });
+  const orgIds = new Set();
+  const matchedUsers = new Map();
+  for (const row of rows) {
+    const id = String(row?.orgId || row?.id || '');
+    if (!id) continue;
+    orgIds.add(id);
+    if (Array.isArray(row.matchedUsers) && row.matchedUsers.length > 0) matchedUsers.set(id, row.matchedUsers);
+  }
+  return { orgIds, matchedUsers, total: page.total };
+}
+
+/** The metered new-posts-per-day timeline (all accounts) for the Overview trend. */
+export async function fetchPostingUsage({ days = 90, signal } = {}) {
+  const page = await fetchPostPage(`${BASE}/posts`, { days, limit: 1, offset: 0 }, { signal });
+  if (page.usageTimeline) return page.usageTimeline;
+  return String(page.timeline?.basis || '').includes('post_usage_metered') ? page.timeline : null;
+}
+
 export async function fetchAccount(orgId, options = {}) {
   const payload = await apiGet(`${BASE}/accounts/${encodeURIComponent(orgId)}`, options);
   return payload?.account && typeof payload.account === 'object' ? payload.account : payload || {};

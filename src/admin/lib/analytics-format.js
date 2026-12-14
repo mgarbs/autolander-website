@@ -1,7 +1,40 @@
+// Plain-language labels for the health reason codes the cloud sends (ops-analytics
+// healthForAccount). A code that is not listed here is shown as-is, so a new cloud reason
+// is never hidden.
 const HEALTH_REASON_LABELS = new Map([
   ['no_fb_activity_7d', 'No FB activity in 7+ days (posts, renewals, or updates)'],
-  ['trial_never_activated', 'Trial — never activated'],
+  ['trial_never_activated', 'Trial \u2014 never activated'],
+  // Red
+  ['autopilot_on_plan_blocked', 'AutoPilot blocked by the plan limit'],
+  ['subscription_past_due', 'Payment past due'],
+  ['no_fb_activity_14d', 'No Facebook activity in 14+ days'],
+  ['all_feeds_failing', 'Every inventory feed is failing'],
+  ['frequent_post_failures', '5 or more failed posts in 48 hours'],
+  ['all_fb_sessions_invalid_3d', 'Every seat logged out of Facebook for 3+ days'],
+  ['feed_sync_stale_7d', 'Inventory not synced in 7+ days'],
+  ['feed_sync_stale_desktop_online', 'Desktop is online but not syncing inventory'],
+  // Yellow
+  ['fb_activity_stale_3d', 'No Facebook activity in 3+ days'],
+  ['still_onboarding', 'Paying but has never posted'],
+  ['feed_stale_or_failing', 'An inventory feed is failing'],
+  ['feed_sync_stale', 'Inventory not synced in 48+ hours'],
+  ['some_fb_sessions_invalid', 'A seat is logged out of Facebook'],
+  ['outdated_desktop_version', 'Desktop app is out of date'],
+  ['trial_exhausted', 'Trial posts used up'],
+  ['trial_posts_low', 'Trial posts almost used up'],
+  ['no_ai_credits', 'AI Studio is active with no credits left'],
+  ['not_yet_healthy', 'Active, no recent Facebook activity yet'],
+  // Gray
+  ['no_subscription', 'No subscription'],
+  ['inactive_subscription', 'Subscription canceled or unpaid'],
+  ['no_paid_plan', 'Not on a paid plan'],
+  ['no_active_posting_seats', 'No active posting seats'],
 ]);
+
+export function healthReasonLabel(code) {
+  const key = String(code ?? '');
+  return HEALTH_REASON_LABELS.get(key) ?? key;
+}
 
 const FEED_HEALTH_STATES = new Set(['ok', 'stale', 'failing', 'paused', 'unchanged', 'unknown']);
 

@@ -129,7 +129,7 @@ export default function CustomerSearch({
     >
       <label className="relative block min-w-0">
         <span className="sr-only">Search customers and accounts</span>
-        <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+        <Search size={14} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#949494]" />
         <input
           type="search"
           role="combobox"
@@ -144,8 +144,8 @@ export default function CustomerSearch({
             if (candidates.length > 0) setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search name, username, email, phone, account, slug, or org ID..."
-          className="h-10 w-full min-w-0 rounded-xl border border-white/10 bg-black/50 pl-9 pr-9 text-xs text-white outline-none placeholder:text-slate-600 focus:border-blue-500/60 disabled:cursor-not-allowed disabled:opacity-50"
+          placeholder="Search customers by name, email, phone, account or org ID"
+          className="h-10 w-full min-w-0 rounded-full border border-white/15 bg-white/[0.04] pl-9 pr-9 text-[13px] text-white outline-none placeholder:text-[#949494] focus:border-white/50 disabled:cursor-not-allowed disabled:opacity-50"
         />
         {searching && (
           <Loader2
