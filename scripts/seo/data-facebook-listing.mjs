@@ -30,6 +30,7 @@ export const PAGES = [
     eyebrow: 'For car dealers & sales reps',
     h1: 'Facebook listing tool & software for car dealers',
     bylineUpdated: true,
+    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
     tldr:
       'For a car dealer, "Facebook listing" means getting your vehicles in front of buyers on Facebook — and the '
       + 'place buyers actually browse is Facebook Marketplace. AutoLander is Facebook listing software (a native '
@@ -69,8 +70,8 @@ export const PAGES = [
         q: 'Can every car dealer list vehicles on Facebook Marketplace?',
         a: [
           'No. Marketplace availability, vehicle categories and selling limits can vary by account, location and '
-          + 'Meta product changes. Meta’s Help Center currently states a monthly limit of five new Vehicles listings '
-          + 'and a total monthly limit of 20 Marketplace listings, but dealers should verify the current rules inside '
+          + 'Meta product changes. Meta publishes no listing-limit number for US sellers as of December 2026 (its Help Center article on listing limits says it does not apply to this region), '
+          + 'so dealers should verify the current rules inside '
           + 'their own accounts before building a workflow around them.',
           'AutoLander helps an eligible dealer prepare listings from inventory data, enhance the creative, manage a '
           + 'configurable queue and reconcile sold units. It cannot unlock Marketplace access, change an account’s '

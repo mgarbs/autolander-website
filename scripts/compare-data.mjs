@@ -475,6 +475,10 @@ export const EXTRA_FAQ = {
 // Educational pillar page — a fair, vendor-neutral guide. Top-of-funnel content that
 // interlinks with the /compare/ cluster to form one topical silo.
 export const GUIDE = {
+  // The guide's own modified date: its Meta citations were re-verified on this day. The rest of the
+  // comparison data keeps SITE.updated (last vendor review).
+  updated: '2026-12-14',
+  updatedHuman: 'December 14, 2026',
   path: 'guide/facebook-marketplace-automation',
   title: 'Facebook Marketplace Automation Policy & Safety',
   metaDescription:
@@ -483,7 +487,7 @@ export const GUIDE = {
   summary:
     'Meta prohibits unauthorized automated access, Marketplace limits can change, and no third-party tool can guarantee account access. This guide separates official policy and API claims from marketing, compares manual, browser, cloud and desktop workflows, and gives dealers practical questions to ask before connecting an account.',
   faq: [
-    ['Is automating Facebook Marketplace against the rules?', 'Meta’s Terms prohibit accessing or collecting data through unauthorized automated means. Marketplace eligibility, monthly limits and business inventory options also vary by account and market. A browser extension, cloud service or desktop app is not approved merely because of where it runs; ask the vendor to name the exact Meta product and permission it relies on.'],
+    ['Is automating Facebook Marketplace against the rules?', 'Meta’s Terms prohibit accessing or collecting data through unauthorized automated means. Marketplace eligibility, listing limits and business inventory options also vary by account and market. A browser extension, cloud service or desktop app is not approved merely because of where it runs; ask the vendor to name the exact Meta product and permission it relies on.'],
     ['Is there a Facebook Marketplace automation API?', 'Do not assume there is a general public API for bulk posting vehicle listings through a personal Marketplace profile. Meta offers different business, catalog and advertising products by market, but a vendor claiming an official API should identify the exact Meta product, permission and eligible account type.'],
     ['What can put a dealer’s Facebook account at risk?', 'Risk can come from policy violations, exceeding the limits shown for the account, duplicate or misleading listings, unusual security events, insecure credential handling, spam, or automation that Meta has not authorized. If the same profile also administers paid advertising assets, a restriction can affect more than Marketplace.'],
     ['Is a cloud tool or a desktop app safer for Facebook Marketplace posting?', 'Neither architecture creates Meta approval. Cloud tools keep the session on vendor infrastructure and can run without the dealer computer; native desktop apps keep the session on the dealer’s machine but require it to stay on. Compare credential handling, permissions, account controls and the vendor’s policy disclosure.'],

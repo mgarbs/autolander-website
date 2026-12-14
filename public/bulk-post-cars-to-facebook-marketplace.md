@@ -4,9 +4,9 @@
 
 Source: https://autolander.ai/bulk-post-cars-to-facebook-marketplace/  
 Author: The AutoLander team  
-Updated: September 3, 2026
+Updated: December 14, 2026
 
-**Short answer:** To bulk post cars to Facebook Marketplace, load your whole inventory from a feed and let AutoLander build a configurable queue of eligible vehicles. AutoLander runs on your own computer, keeps feed data current and removes sold units. Meta’s Help Center currently says sellers may create up to 5 new Vehicles listings per calendar month and 20 new listings total per calendar month; the limits shown in your account control, and AutoLander cannot override them. Plans start at $39/mo.
+**Short answer:** To bulk post cars to Facebook Marketplace, load your whole inventory from a feed and let AutoLander build a configurable queue of eligible vehicles. AutoLander runs on your own computer, keeps feed data current and removes sold units. Meta sets listing limits per account and publishes no number for US sellers as of December 2026; the limits shown in your account control, and AutoLander cannot override them. Plans start at $39/mo.
 
 _Posted at scale, still polished — a raw 2025 Toyota Tacoma lot photo (left) becomes a showroom-grade Marketplace listing (right), automatically._
 
@@ -14,7 +14,7 @@ _Posted at scale, still polished — a raw 2025 Toyota Tacoma lot photo (left) b
 
 To bulk post cars to Facebook Marketplace, you load your whole dealership inventory from a feed once, then use posting software to prepare and manage eligible vehicles instead of entering each one by hand. AutoLander reads your inventory — year, make, model, price, mileage, photos and a description — and builds a configurable posting queue, then keeps the source data current as your lot changes.
 
-Bulk feed loading is not permission to publish every VIN. Meta currently documents monthly limits of 5 new Vehicles listings and 20 new listings total, and eligibility or features can vary by account and market. AutoLander cannot bypass those limits or guarantee approval. See the [Facebook Marketplace auto poster](https://autolander.ai/facebook-marketplace-auto-poster/) page for the workflow and the [dealer posting guide](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/) for current-limit checks.
+Bulk feed loading is not permission to publish every VIN. Meta limits how many listings an account can create and publishes no number for US sellers as of December 2026, and eligibility or features can vary by account and market. AutoLander cannot bypass those limits or guarantee approval. See the [Facebook Marketplace auto poster](https://autolander.ai/facebook-marketplace-auto-poster/) page for the workflow and the [dealer posting guide](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/) for current-limit checks.
 
 ## How AutoLander bulk-posts your dealership inventory
 
@@ -27,11 +27,11 @@ AutoLander is a native desktop app, so it processes your selected vehicle queue 
 
 ## Bulk feed loading is not unlimited Marketplace publishing
 
-“Bulk” means AutoLander can import and organize a full dealership feed; it does not mean Facebook will allow every vehicle to be published. Meta’s Help Center currently states a limit of 5 new Vehicles listings per calendar month and 20 new listings total per calendar month. Limits, features and eligibility can change, so always follow what your account displays. AutoLander cannot bypass those controls. Review the [current dealer guide](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/) before building your queue.
+“Bulk” means AutoLander can import and organize a full dealership feed; it does not mean Facebook will allow every vehicle to be published. Meta’s Help Center has an article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714), but opened from the United States in December 2026 it says it does not apply to this region and shows no numbers. Limits, features and eligibility can change, so always follow what your account displays. AutoLander cannot bypass those controls. Review the [current dealer guide](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/) before building your queue.
 
 ## Can I post my entire dealership inventory to Facebook Marketplace?
 
-You can load an entire dealership feed into AutoLander, but the number of vehicles you may publish to Marketplace is controlled by Meta and your account. Meta’s Help Center currently lists 5 new Vehicles listings per calendar month and 20 new listings total per calendar month. AutoLander cannot increase those limits or restore eligibility.
+You can load an entire dealership feed into AutoLander, but the number of vehicles you may publish to Marketplace is controlled by Meta and your account. Meta publishes no number for US sellers: the figures often quoted online (5 new vehicle listings and 20 new listings a month) come from a Help Center article that says it does not apply to this region when opened from the United States, as of December 2026. AutoLander cannot increase the limits your account shows or restore eligibility.
 
 Within the limits available to your account, AutoLander can keep the source feed organized, queue eligible vehicles, detect new VINs and remove sold units. The feed-to-queue behavior is explained on the [inventory sync](https://autolander.ai/facebook-marketplace-inventory-sync/) page.
 
@@ -79,7 +79,7 @@ Meta’s Terms prohibit unauthorized automated access. Account eligibility, Mark
 
 ### How many cars can I bulk post to Facebook Marketplace?
 
-AutoLander can load a full inventory feed, but Meta controls how many listings may be published. Meta’s Help Center currently says sellers may create up to 5 new Vehicles listings per calendar month and 20 new listings total per calendar month. The limits shown in your account control and can change; AutoLander cannot override them.
+AutoLander can load a full inventory feed, but Meta controls how many listings may be published. Meta publishes no number for US sellers: its Help Center article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714) says it does not apply to this region when opened from the United States, as of December 2026. The limits shown in your account control and can change; AutoLander cannot override them.
 
 ### Is bulk posting to Facebook Marketplace against Facebook’s rules — will it get me banned?
 

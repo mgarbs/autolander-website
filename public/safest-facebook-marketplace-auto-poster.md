@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/safest-facebook-marketplace-auto-poster/  
 Author: The AutoLander team  
-Updated: September 3, 2026
+Updated: December 14, 2026
 
 **Short answer:** No Facebook Marketplace auto poster can guarantee account safety or listing approval. Meta’s Terms prohibit accessing or collecting data from its products through automated means without prior permission, and Marketplace eligibility, features and limits can change by account or market. AutoLander is a native desktop app with local session storage and a configurable posting queue, but that architecture does not create Meta permission or override Meta’s rules. Review the [current dealer posting guide](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/) before using any tool.
 
@@ -27,8 +27,8 @@ Those are product-architecture facts, not claims of Meta approval. A local sessi
 Use this policy-first checklist before posting vehicles or enabling any automation:
 
 - Read Meta’s current Terms and Marketplace Help Center guidance; features, eligibility and limits can vary or change.
-- [Meta says Marketplace is intended for consumers](https://www.facebook.com/help/1968285150185577) and that businesses that list there may be blocked or have listings removed. Confirm permission for the dealership’s exact workflow.
-- Meta’s Help Center currently says sellers may create up to 5 new Vehicles listings per calendar month and 20 new listings total per calendar month. The limits shown in your account control.
+- [Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) say Marketplace is intended for consumer-to-consumer sales, and Meta can [limit or suspend Marketplace access](https://www.facebook.com/help/972392066266648) for breaking them. Confirm permission for the dealership’s exact workflow.
+- Meta publishes no listing-limit number for US sellers: its Help Center article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714) says it does not apply to this region when opened from the United States, as of December 2026. The limits shown in your account control.
 - Confirm that every vehicle is eligible and that its price, mileage, condition, availability and photos are accurate before publishing.
 - Do not share your Facebook password with a vendor. Ask exactly where credentials, cookies and session data are stored and how access is revoked.
 - Treat claims such as “ban-proof,” “100% safe” or “Meta-approved” as unverified unless the vendor can document Meta’s permission for the exact workflow.

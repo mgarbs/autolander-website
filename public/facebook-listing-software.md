@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/facebook-listing-software/  
 Author: The AutoLander team  
-Updated: September 3, 2026
+Updated: December 14, 2026
 
 **Short answer:** For a car dealer, "Facebook listing" means getting your vehicles in front of buyers on Facebook — and the place buyers actually browse is Facebook Marketplace. AutoLander is Facebook listing software (a native desktop app) that automatically lists your inventory on Marketplace, enhances every photo, keeps listings current and removes sold units — with post-to-sale attribution. Plans from $39/mo with 5 free posts.
 
@@ -18,7 +18,7 @@ _From lot photo to Facebook-ready: AutoLander turns a raw 2021 Ram 1500 lot shot
 
 ## Can every car dealer list vehicles on Facebook Marketplace?
 
-No. Marketplace availability, vehicle categories and selling limits can vary by account, location and Meta product changes. Meta’s Help Center currently states a monthly limit of five new Vehicles listings and a total monthly limit of 20 Marketplace listings, but dealers should verify the current rules inside their own accounts before building a workflow around them.
+No. Marketplace availability, vehicle categories and selling limits can vary by account, location and Meta product changes. Meta publishes no listing-limit number for US sellers as of December 2026 (its Help Center article on listing limits says it does not apply to this region), so dealers should verify the current rules inside their own accounts before building a workflow around them.
 
 AutoLander helps an eligible dealer prepare listings from inventory data, enhance the creative, manage a configurable queue and reconcile sold units. It cannot unlock Marketplace access, change an account’s limits or create Meta approval. Our [dealer Marketplace guide](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/) covers eligibility, limits and a practical workflow before you start.
 

@@ -28,10 +28,11 @@ export const PAGES = [
     eyebrow: 'For car dealers & dealerships',
     h1: 'Facebook Marketplace for car dealers',
     bylineUpdated: true,
+    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
     tldr:
-      'Facebook Marketplace can introduce vehicles to local shoppers, but [Meta says it is intended for consumers](https://www.facebook.com/help/1968285150185577) '
-      + 'and that businesses listing there may be blocked or have listings removed. Dealers must confirm permission, '
-      + 'account eligibility and current monthly limits before posting. AutoLander '
+      'Facebook Marketplace can introduce vehicles to local shoppers, but [Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) '
+      + 'say it is intended for consumer-to-consumer sales, and Meta can limit or suspend Marketplace access for breaking them. Dealers must confirm permission, '
+      + 'account eligibility and the limits their own account shows before posting. AutoLander '
       + 'is a native desktop app that prepares and manages inventory listings, enhances photos, removes sold units '
       + 'and tracks which listings sold cars. It cannot override Meta’s rules or account limits. Plans start at '
       + '$39/mo with 5 free posts.',
@@ -46,10 +47,10 @@ export const PAGES = [
         type: 'qa',
         q: 'Can car dealers sell cars on Facebook Marketplace?',
         a: [
-          'Dealers must confirm the current rules before participating. [Meta says Marketplace is intended for consumers](https://www.facebook.com/help/1968285150185577) and '
-          + 'that businesses listing there may be blocked or have listings removed. Meta also '
-          + 'discontinued vehicle listings from business Pages in major markets in 2023, and its Help Center '
-          + 'documents monthly Marketplace listing limits.',
+          'Dealers must confirm the current rules before participating. [Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) say Marketplace is intended for consumer-to-consumer sales. '
+          + 'The business restrictions that page spells out name the European Economic Area, the Philippines and India, so a US dealer gets neither an explicit permission nor an explicit ban, and Meta’s Help Center says [Marketplace access can be limited or suspended](https://www.facebook.com/help/972392066266648) for breaking those policies. Meta also '
+          + 'stopped supporting vehicle listings created from business Pages in major markets, including the US, in January 2023. '
+          + 'Listing limits are set per account, so check what yours shows.',
           'Before using any posting tool, confirm the rules shown in the account and read our practical '
           + '[guide to selling cars on Facebook Marketplace](/guide/how-to-sell-cars-on-facebook-marketplace/). '
           + 'AutoLander reduces repetitive inventory work, but it does not create Meta approval, bypass listing '
@@ -81,7 +82,7 @@ export const PAGES = [
         h2: 'How to use Facebook Marketplace as a car dealer',
         intro: 'The dealers who win on Marketplace treat it like inventory, not a one-off post. Here is the playbook.',
         steps: [
-          { title: 'Confirm eligibility first', body: 'Check the Marketplace access, vehicle category, monthly limits and commercial-seller rules shown for the account. Meta’s business inventory and paid-ad products vary by market; do not assume a personal-profile posting API is approved.' },
+          { title: 'Confirm eligibility first', body: 'Check the Marketplace access, vehicle category, listing limits and commercial-seller rules shown for the account. Meta’s business inventory and paid-ad products vary by market; do not assume a personal-profile posting API is approved.' },
           { title: 'Get your inventory in', body: 'Pull vehicles from your feed or DMS instead of typing them — AutoLander syncs CarGurus, Cars.com or a custom export so listings match your real lot. See the [integrations](/integrations/) page.' },
           { title: 'Make every listing look professional', body: 'Lead with clean, well-ordered photos and an accurate, VIN-specific description. AutoLander’s AI Photo Studio swaps lot backgrounds for showroom backdrops and adds a walkaround video.' },
           { title: 'Respond fast and keep it current', body: 'Answer Messenger leads quickly, refresh prices, and take sold cars down immediately. AutoLander refreshes listings and removes sold units automatically via [inventory sync](/facebook-marketplace-inventory-sync/).' },
@@ -102,7 +103,7 @@ export const PAGES = [
           ['Knowing what sold', 'Guesswork', 'Post-to-sale attribution'],
           ['Platform risk', 'Lowest automation risk', 'Still subject to Meta eligibility, limits and enforcement'],
         ],
-        note: 'Meta account eligibility, monthly listing limits, terms and enforcement still apply to every workflow.',
+        note: 'Meta account eligibility, listing limits, terms and enforcement still apply to every workflow.',
       },
       {
         type: 'features',
@@ -167,11 +168,11 @@ export const PAGES = [
     ],
     faq: [
       ['Is it against Facebook’s rules for dealers to use Marketplace?',
-        '[Meta says Marketplace is intended for consumers](https://www.facebook.com/help/1968285150185577) and businesses that list may be blocked or have listings removed. Its Terms also prohibit unauthorized automated access. AutoLander’s local desktop architecture is not Meta permission and cannot guarantee access. Confirm the current rules shown for the account and read our [automation policy and safety guide](/guide/facebook-marketplace-automation/).'],
+        '[Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) say Marketplace is intended for consumer-to-consumer sales, and Meta can limit or suspend Marketplace access for breaking them. The business restrictions that page spells out name the European Economic Area, the Philippines and India, and it gives US dealers no explicit permission either. Meta’s Terms also prohibit unauthorized automated access. AutoLander’s local desktop architecture is not Meta permission and cannot guarantee access. Confirm the current rules shown for the account and read our [automation policy and safety guide](/guide/facebook-marketplace-automation/).'],
       ['How do car dealers post their inventory to Facebook Marketplace?',
-        'Eligible dealers either prepare listings by hand or use [Facebook Marketplace listing software](/facebook-marketplace-listing-software/) to sync inventory and reduce repetitive entry. Any software workflow remains subject to Meta’s current account eligibility, monthly listing limits and policies.'],
+        'Eligible dealers either prepare listings by hand or use [Facebook Marketplace listing software](/facebook-marketplace-listing-software/) to sync inventory and reduce repetitive entry. Any software workflow remains subject to Meta’s current account eligibility, listing limits and policies.'],
       ['How many cars can a dealer list on Facebook Marketplace?',
-        'Meta’s current Help Center documents monthly limits of 5 new listings in Vehicles and 20 total Marketplace listings. Availability and enforcement can vary, but every newly created listing can count even if deleted. AutoLander can prepare and manage a large feed, but it cannot override the limits shown for a Facebook account.'],
+        'Meta publishes no number for US sellers. Its Help Center has an article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714), but opened from the United States in December 2026 it says it does not apply to this region. The figures often quoted online (5 new vehicle listings and 20 new listings a month) come from the version shown in other regions. The limit that counts is the one your own account shows. AutoLander can prepare and manage a large feed, but it cannot override the limits shown for a Facebook account.'],
       ['Does Facebook Marketplace cost dealers anything?',
         'Meta does not currently publish a fee for creating an ordinary Marketplace listing, although optional ads and third-party tools have their own costs and product terms can change. AutoLander publishes self-serve plans from $39/mo with 5 free posts to start. See the [pricing page](/facebook-marketplace-auto-poster-pricing/).'],
       ['What is the best tool for car dealers on Facebook Marketplace?',

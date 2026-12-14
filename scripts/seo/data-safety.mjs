@@ -27,6 +27,7 @@ export const PAGES = [
     eyebrow: 'Account safety, honestly',
     h1: 'The safest way to use a Facebook Marketplace auto poster',
     bylineUpdated: true,
+    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
     tldr:
       'No Facebook Marketplace auto poster can guarantee account safety or listing approval. Meta’s Terms '
       + 'prohibit accessing or collecting data from its products through automated means without prior '
@@ -83,8 +84,8 @@ export const PAGES = [
         intro: 'Use this policy-first checklist before posting vehicles or enabling any automation:',
         items: [
           'Read Meta’s current Terms and Marketplace Help Center guidance; features, eligibility and limits can vary or change.',
-          '[Meta says Marketplace is intended for consumers](https://www.facebook.com/help/1968285150185577) and that businesses that list there may be blocked or have listings removed. Confirm permission for the dealership’s exact workflow.',
-          'Meta’s Help Center currently says sellers may create up to 5 new Vehicles listings per calendar month and 20 new listings total per calendar month. The limits shown in your account control.',
+          '[Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) say Marketplace is intended for consumer-to-consumer sales, and Meta can [limit or suspend Marketplace access](https://www.facebook.com/help/972392066266648) for breaking them. Confirm permission for the dealership’s exact workflow.',
+          'Meta publishes no listing-limit number for US sellers: its Help Center article on [Marketplace listing limits](https://www.facebook.com/help/811082570742714) says it does not apply to this region when opened from the United States, as of December 2026. The limits shown in your account control.',
           'Confirm that every vehicle is eligible and that its price, mileage, condition, availability and photos are accurate before publishing.',
           'Do not share your Facebook password with a vendor. Ask exactly where credentials, cookies and session data are stored and how access is revoked.',
           'Treat claims such as “ban-proof,” “100% safe” or “Meta-approved” as unverified unless the vendor can document Meta’s permission for the exact workflow.',
