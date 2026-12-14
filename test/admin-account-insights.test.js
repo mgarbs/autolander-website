@@ -9,6 +9,7 @@ import {
   clearFilters,
   dayKeyDiff,
   decodeViewState,
+  effectiveScope,
   encodeViewState,
   filterAccounts,
   hasActiveFilters,
@@ -126,6 +127,12 @@ test('buckets posting recency and keeps "30+ days or never" apart from provably 
   assert.equal(normalizeAccount(raw({ lastPostAt: '2026-12-15T00:00:00.000Z' }), CONTEXT).quietDays, 0);
   // A stamp that falls out of the window is dormant, not "quiet 14 to 29 days".
   assert.equal(normalizeAccount(raw({ lastPostAt: '2026-11-10T00:00:00.000Z' }), CONTEXT).recency, 'dormant');
+  // At the soft edge of the cloud's 30-day window a single early post could already have aged
+  // out, so an account that old is not called "new, no post yet".
+  const noPost = { lastPostAt: null, lastActivityAt: null };
+  assert.equal(normalizeAccount(raw({ ...noPost, createdAt: '2026-11-16T12:00:00.000Z' }), CONTEXT).recency, 'dormant');
+  assert.equal(normalizeAccount(raw({ ...noPost, createdAt: '2026-11-20T12:00:00.000Z' }), CONTEXT).recency, 'unstarted');
+  assert.equal(normalizeAccount(raw({ ...noPost, createdAt: null }), CONTEXT).recency, 'dormant');
 });
 
 test('derives paying, seats and signals the same way the cloud defines them', () => {
@@ -164,11 +171,21 @@ test('drops rows without an id and keeps one row per account', () => {
 
 test('scope decides the row set every number is computed from', () => {
   const rows = fleet();
-  assert.deepEqual(scopeCounts(rows), { paying: 4, trialing: 1, all: 6 });
+  assert.deepEqual(scopeCounts(rows), { paying: 4, past_due: 0, trialing: 1, all: 6 });
   const paying = filterAccounts(rows, { ...EMPTY_FILTERS, scope: 'paying' });
   assert.deepEqual(paying.map((row) => row.orgId).sort(), ['org-1', 'org-2', 'org-3', 'org-6']);
   assert.deepEqual(filterAccounts(rows, { ...EMPTY_FILTERS, scope: 'trialing' }).map((row) => row.orgId), ['org-4']);
   assert.equal(filterAccounts(rows, { ...EMPTY_FILTERS, scope: 'all' }).length, 6);
+});
+
+test('a payer whose card failed is past due, not paying, and has its own scope', () => {
+  const rows = normalizeAccounts([
+    raw(),
+    raw({ orgId: 'org-pd', name: 'Overdue Motors', subStatus: 'past_due', plan: 'PRO', health: 'RED', reasons: ['subscription_past_due'] }),
+  ], CONTEXT);
+  assert.deepEqual(scopeCounts(rows), { paying: 1, past_due: 1, trialing: 0, all: 2 });
+  assert.deepEqual(filterAccounts(rows, { ...EMPTY_FILTERS, scope: 'paying' }).map((row) => row.orgId), ['org-1']);
+  assert.deepEqual(filterAccounts(rows, { ...EMPTY_FILTERS, scope: 'past_due' }).map((row) => row.orgId), ['org-pd']);
 });
 
 test('combines facets: any value within a facet, every facet and every signal together', () => {
@@ -201,6 +218,27 @@ test('searches locally on account fields and accepts cloud matches on user name 
   assert.deepEqual(ids('org-5'), ['org-5']);
   assert.deepEqual(ids('jane@dealer.test'), [], 'user emails are not in the rows');
   assert.deepEqual(ids('jane@dealer.test', { serverMatches: new Set(['org-3']) }), ['org-3']);
+});
+
+test('a search looks at every account, whatever scope is selected', () => {
+  const rows = fleet();
+  const paying = { ...EMPTY_FILTERS, scope: 'paying' };
+  // Sunset Imports is a trial and Mountain Empire is canceled: neither is in the paying scope.
+  assert.deepEqual(filterAccounts(rows, paying).some((row) => row.orgId === 'org-4'), false);
+  assert.deepEqual(filterAccounts(rows, { ...paying, q: 'sunset' }).map((row) => row.orgId), ['org-4']);
+  assert.deepEqual(filterAccounts(rows, { ...paying, q: 'mountain empire' }).map((row) => row.orgId), ['org-5']);
+  assert.deepEqual(
+    filterAccounts(rows, { ...paying, q: 'someone@else.test' }, { serverMatches: new Set(['org-5']) }).map((row) => row.orgId),
+    ['org-5'],
+  );
+  assert.equal(effectiveScope(paying), 'paying');
+  assert.equal(effectiveScope({ ...paying, q: '  ' }), 'paying');
+  assert.equal(effectiveScope({ ...paying, q: 'sunset' }), 'all');
+  // The other filters still apply to a search, and facet counts follow the same rows.
+  assert.deepEqual(filterAccounts(rows, { ...paying, q: 'sunset', health: ['red'] }), []);
+  const facets = buildFacets(rows, { ...paying, q: 'sunset' });
+  assert.equal(facets.status.items.find((item) => item.value === 'trialing').count, 1);
+  assert.equal(facets.status.total, 1);
 });
 
 test('facet counts answer "how many if I picked this", with the other filters applied', () => {
@@ -315,7 +353,7 @@ test('a view round-trips through the URL hash without the search text', () => {
     recency: ['dormant'],
     signals: ['fb_disconnected', 'follow_up'],
     reasons: ['subscription_past_due'],
-    owner: [UNASSIGNED_OWNER, 'Dana'],
+    owner: [UNASSIGNED_OWNER, 'Dana', 'Jos\u00e9 N\u00fa\u00f1ez', "O'Brien & Co"],
     q: 'jane@dealer.test',
   };
   const encoded = encodeViewState(filters, { key: 'posts30d', dir: 'desc' });

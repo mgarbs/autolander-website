@@ -71,13 +71,20 @@ export function buildPostingTrend(timeline, { todayKey = localDateKey() } = {}) 
   };
 }
 
-/** The most recent `count` days ending today, oldest first, padded with zero days. */
+/**
+ * The most recent days ending today, oldest first, at most `count` of them. A gap inside the
+ * data is a real zero. Days before the first one the cloud returned are unknown, not zero, so
+ * they are left out rather than drawn as an empty bar.
+ */
 export function recentDays(trend, count) {
-  const byKey = new Map((trend?.days || []).map((day) => [day.key, day]));
+  const days = trend?.days || [];
+  const byKey = new Map(days.map((day) => [day.key, day]));
   const todayKey = trend?.todayKey || localDateKey();
+  const firstKey = days.length > 0 ? days[0].key : todayKey;
   const result = [];
   for (let offset = count - 1; offset >= 0; offset -= 1) {
     const key = shiftDayKey(todayKey, -offset);
+    if (key < firstKey) continue;
     result.push(byKey.get(key) || { key, total: 0, isToday: key === todayKey });
   }
   return result;

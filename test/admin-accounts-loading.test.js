@@ -122,6 +122,20 @@ test('returns the accounts and users the cloud matched for a search', async () =
   }
 });
 
+test('pages through search matches when a broad term matches more than one page', async () => {
+  const matches = Array.from({ length: 450 }, (_, index) => ({ orgId: `m-${index}` }));
+  const mock = mockFetch((_path, query) => accountsPage(matches, query));
+  try {
+    const result = await fetchAccountMatches('gmail');
+    assert.equal(result.orgIds.size, 450);
+    assert.equal(result.total, 450);
+    assert.equal(mock.requests.length, 3);
+    for (const request of mock.requests) assert.equal(request.query.q, 'gmail');
+  } finally {
+    mock.restore();
+  }
+});
+
 test('asks for the metered usage timeline with a single receipt row', async () => {
   const mock = mockFetch(() => ({
     rows: [],

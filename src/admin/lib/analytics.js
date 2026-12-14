@@ -95,10 +95,18 @@ export async function fetchFailedPostOrgIds(statuses, { signal, stamp = '' } = {
 
 /** Accounts the cloud matches on a user's name, username or email (not present in the rows). */
 export async function fetchAccountMatches(q, { signal } = {}) {
-  const page = await fetchAccounts({ q, sort: 'name', limit: ACCOUNT_PAGE_LIMIT, offset: 0 }, { signal });
+  const base = { q, sort: 'name', limit: ACCOUNT_PAGE_LIMIT };
+  const page = await fetchAccounts({ ...base, offset: 0 }, { signal });
+  // A broad term ("gmail", a common first name) can match more than one page of accounts.
+  const rows = await loadRemainingPages({
+    first: page,
+    pageLimit: ACCOUNT_PAGE_LIMIT,
+    maxRows: 5_000,
+    fetchPage: ({ offset, limit }) => fetchAccounts({ ...base, limit, offset }, { signal }),
+  });
   const orgIds = new Set();
   const matchedUsers = new Map();
-  for (const row of page.rows) {
+  for (const row of rows) {
     const id = String(row?.orgId || row?.id || '');
     if (!id) continue;
     orgIds.add(id);

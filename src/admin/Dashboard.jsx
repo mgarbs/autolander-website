@@ -185,6 +185,7 @@ export default function Dashboard({ onLogout }) {
   const [supportRefreshing, setSupportRefreshing] = useState(false);
   const [overviewQuery, setOverviewQuery] = useState(() => readRoute().query);
   const reportedQuery = useRef('');
+  const menuCloseRef = useRef(null);
   const { view } = route;
   const messagesVisited = visited.has('messages');
 
@@ -211,6 +212,17 @@ export default function Dashboard({ onLogout }) {
     }, WARM_DELAY_MS);
     return () => window.clearTimeout(timeoutId);
   }, []);
+
+  // The phone menu covers the screen: put focus inside it and let Escape close it.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    menuCloseRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const navigate = useCallback((nextView) => {
     setMenuOpen(false);
@@ -423,10 +435,11 @@ export default function Dashboard({ onLogout }) {
       </div>
 
       {menuOpen && (
-        <div role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-40 flex flex-col bg-(--al-ground) lg:hidden">
+        <div role="dialog" aria-label="Menu" className="fixed inset-0 z-40 flex flex-col bg-(--al-ground) lg:hidden">
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-(--al-border) px-4">
             <Wordmark />
             <button
+              ref={menuCloseRef}
               type="button"
               aria-label="Close the menu"
               onClick={() => setMenuOpen(false)}

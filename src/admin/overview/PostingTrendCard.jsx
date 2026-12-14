@@ -54,14 +54,17 @@ function Change({ change, days }) {
   );
 }
 
-function Figure({ label, value, children, loading }) {
+// With no trend to read from, a figure is a grey dash: a printed 0 would claim nobody posted.
+function Figure({ label, value, children, loading, missing }) {
   return (
     <div className="min-w-0">
       <p className="truncate text-[13px] text-(--al-muted)">{label}</p>
       {loading
         ? <span className="mt-1 block h-6 w-14 rounded-md bg-(--al-raised)" />
-        : <p className="mt-0.5 text-xl font-semibold leading-7 tracking-tight text-(--al-text)">{value}</p>}
-      {children && <p className={`leading-[18px] ${loading ? 'invisible' : ''}`}>{children}</p>}
+        : missing
+          ? <p className="mt-0.5 text-xl leading-7 text-(--al-faint)" aria-label="Not available">-</p>
+          : <p className="mt-0.5 text-xl font-semibold leading-7 tracking-tight text-(--al-text)">{value}</p>}
+      {children && <p className={`leading-[18px] ${loading || missing ? 'invisible' : ''}`}>{children}</p>}
     </div>
   );
 }
@@ -112,12 +115,12 @@ export default function PostingTrendCard({ trend, loading, error, onOpenMonitor 
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
-        <Figure label="Today so far" value={formatInt(trend?.today)} loading={pending} />
-        <Figure label="Yesterday" value={formatInt(trend?.yesterday)} loading={pending} />
-        <Figure label="7 days to yesterday" value={formatInt(trend?.last7)} loading={pending}>
+        <Figure label="Today so far" value={formatInt(trend?.today)} loading={pending} missing={unavailable} />
+        <Figure label="Yesterday" value={formatInt(trend?.yesterday)} loading={pending} missing={unavailable} />
+        <Figure label="7 days to yesterday" value={formatInt(trend?.last7)} loading={pending} missing={unavailable}>
           <Change change={trend?.change7} days={7} />
         </Figure>
-        <Figure label="30 days to yesterday" value={formatInt(trend?.last30)} loading={pending}>
+        <Figure label="30 days to yesterday" value={formatInt(trend?.last30)} loading={pending} missing={unavailable}>
           <Change change={trend?.change30} days={30} />
         </Figure>
       </div>

@@ -2,7 +2,7 @@ import { ArrowDownRight } from 'lucide-react';
 import { SCOPE_NOUNS } from '../lib/account-insights.js';
 import { formatInt, plural } from './format.js';
 
-const HEADINGS = { paying: 'Paying dealers', trialing: 'Trial accounts', all: 'Accounts' };
+const HEADINGS = { paying: 'Paying dealers', past_due: 'Past-due accounts', trialing: 'Trial accounts', all: 'Accounts' };
 
 // One container split by hairlines. Every figure is a sum over the rows in the current scope,
 // so the cells always agree with each other and with the list below.

@@ -66,12 +66,35 @@ test('refuses a timeline that is not metered new posts', () => {
   assert.equal(buildPostingTrend({ basis: BASIS, buckets: [] }, { todayKey: '2026-12-14' }).available, false);
 });
 
-test('recent days are zero-filled and end on today', () => {
+test('recent days end on today and never invent a zero before the data starts', () => {
   const data = timeline('2026-12-14', (back) => (back < 3 ? 7 : 0), 3);
   const trend = buildPostingTrend(data, { todayKey: '2026-12-14' });
   const days = recentDays(trend, 5);
-  assert.deepEqual(days.map((day) => `${day.key}:${day.total}`), [
-    '2026-12-10:0', '2026-12-11:0', '2026-12-12:7', '2026-12-13:7', '2026-12-14:7',
-  ]);
+  // The cloud returned 12 to 14 Dec. 10 and 11 Dec are unknown, not zero, so they are left out.
+  assert.deepEqual(days.map((day) => `${day.key}:${day.total}`), ['2026-12-12:7', '2026-12-13:7', '2026-12-14:7']);
   assert.equal(days.at(-1).isToday, true);
+  assert.equal(recentDays(trend, 2).length, 2);
+});
+
+test('a missing day inside the data is a real zero', () => {
+  const trend = buildPostingTrend({
+    basis: BASIS,
+    buckets: [
+      { startAt: '2026-12-10T00:00:00.000Z', total: 4 },
+      { startAt: '2026-12-13T00:00:00.000Z', total: 9 },
+    ],
+  }, { todayKey: '2026-12-14' });
+  assert.deepEqual(recentDays(trend, 30).map((day) => `${day.key}:${day.total}`), [
+    '2026-12-10:4', '2026-12-11:0', '2026-12-12:0', '2026-12-13:9', '2026-12-14:0',
+  ]);
+});
+
+test('in a US evening the 90-day view starts where the cloud window starts', () => {
+  // The cloud's 90 buckets end on its UTC date (15 Dec); the viewer is still on 14 Dec, so
+  // the window holds 89 of the viewer's days. The 90th would be a bar that was never measured.
+  const trend = buildPostingTrend(timeline('2026-12-15', (back) => (back === 0 ? 0 : 10)), { todayKey: '2026-12-14' });
+  const days = recentDays(trend, 90);
+  assert.equal(days.length, 89);
+  assert.equal(days[0].key, shiftDayKey('2026-12-15', -89));
+  assert.equal(days.every((day) => day.total === 10), true);
 });

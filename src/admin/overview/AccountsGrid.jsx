@@ -68,11 +68,13 @@ function contactLine(matchedUsers) {
 
 export default function AccountsGrid({
   rows,
+  matchCount,
   scopeTotal,
   noun,
+  searching = false,
   loading,
   error,
-  onRetry,
+  onDismissError,
   filtered,
   chips,
   onRemoveChip,
@@ -97,6 +99,8 @@ export default function AccountsGrid({
 }) {
   const visible = rows.slice(0, visibleCount);
   const remaining = rows.length - visible.length;
+  // An account opened from the health map is listed first even when it is outside the filters.
+  const opened = rows.length - matchCount;
 
   return (
     <section aria-labelledby="accounts-title" className="@container min-w-0 rounded-[20px] bg-(--al-surface)">
@@ -106,7 +110,7 @@ export default function AccountsGrid({
           {loading && rows.length === 0
             ? 'Loading'
             : filtered
-              ? `${formatInt(rows.length)} of ${formatInt(scopeTotal)} ${noun}`
+              ? `${formatInt(matchCount)} of ${formatInt(scopeTotal)} ${noun}${searching ? ' (a search covers every account)' : ''}${opened > 0 ? ', plus the account you opened' : ''}`
               : `${formatInt(scopeTotal)} ${noun}`}
         </p>
         <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -137,7 +141,7 @@ export default function AccountsGrid({
           >
             {sort.dir === 'desc' ? <ArrowDown size={15} aria-hidden="true" /> : <ArrowUp size={15} aria-hidden="true" />}
           </button>
-          <button type="button" onClick={onExport} disabled={rows.length === 0} className={`${CONTROL} inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:text-(--al-faint)`}>
+          <button type="button" onClick={onExport} disabled={matchCount === 0} className={`${CONTROL} inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:text-(--al-faint)`}>
             <Download size={14} aria-hidden="true" /> Export CSV
           </button>
         </div>
@@ -168,7 +172,7 @@ export default function AccountsGrid({
         <p role="alert" className="mx-[22px] mt-4 rounded-xl bg-(--al-raised) px-4 py-3 text-sm text-(--al-text)">
           <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-[2px] bg-(--al-bad)" />
           {error}{' '}
-          <button type="button" onClick={onRetry} className="underline decoration-(--al-control) underline-offset-4 hover:text-(--al-text)">Try again</button>
+          <button type="button" onClick={onDismissError} className="underline decoration-(--al-control) underline-offset-4 hover:text-(--al-text)">Dismiss</button>
         </p>
       )}
 
@@ -314,7 +318,7 @@ export default function AccountsGrid({
       {rows.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-(--al-rule) px-[22px] py-4 text-sm text-(--al-muted)">
           <span className="tabular-nums">
-            Showing {formatInt(visible.length)} of {formatInt(rows.length)}
+            Showing {formatInt(Math.max(0, visible.length - opened))} of {formatInt(matchCount)}
           </span>
           {remaining > 0 && (
             <span className="flex items-center gap-2">

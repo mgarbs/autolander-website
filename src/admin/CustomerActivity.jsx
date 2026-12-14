@@ -19,6 +19,7 @@ import {
   buildFacets,
   clearFilters,
   decodeViewState,
+  effectiveScope,
   encodeViewState,
   filterAccounts,
   hasActiveFilters,
@@ -175,10 +176,23 @@ export default function CustomerActivity({
     const controller = new AbortController();
     loadAbortRef.current = controller;
     const { signal } = controller;
+    lastLoadAtRef.current = Date.now();
     setRefreshing(true);
     try {
       const accounts = await fetchAllAccounts({ fresh, signal });
       if (loadSeq.current !== seq) return;
+      // The rows go on screen now. The trend, failed-post lookup and totals below are slower
+      // and must never hold the list back.
+      setData((current) => ({
+        ...current,
+        rawRows: accounts.rows,
+        total: accounts.total,
+        truncated: accounts.truncated,
+        loadedAt: Date.now(),
+      }));
+      setLoading(false);
+      setLoadError('');
+      setOpsUnavailable(false);
       const statuses = accounts.rows.map((row) => String(row?.subStatus || 'none').toLowerCase());
       const stamp = accounts.stamp ? { _: accounts.stamp } : {};
       const usageDue = fresh || Date.now() - usageLoadedAtRef.current > SLOW_REFRESH_MS;
@@ -193,11 +207,8 @@ export default function CustomerActivity({
       if (metaResult.status === 'fulfilled') metaRef.current = metaResult.value;
       if (usageDue && usageResult.status === 'fulfilled') usageLoadedAtRef.current = Date.now();
       if (failedDue && failedResult.status === 'fulfilled') failedLoadedAtRef.current = Date.now();
-      lastLoadAtRef.current = Date.now();
       setData((current) => ({
-        rawRows: accounts.rows,
-        total: accounts.total,
-        truncated: accounts.truncated,
+        ...current,
         overview: overviewResult.status === 'fulfilled' ? overviewResult.value : current.overview,
         meta: metaResult.status === 'fulfilled' ? metaResult.value : current.meta,
         usage: usageResult.status === 'fulfilled' && usageResult.value !== undefined ? usageResult.value : current.usage,
@@ -205,10 +216,7 @@ export default function CustomerActivity({
         failedOrgIds: failedResult.status === 'fulfilled' && failedResult.value !== undefined
           ? failedResult.value
           : current.failedOrgIds,
-        loadedAt: Date.now(),
       }));
-      setLoadError('');
-      setOpsUnavailable(false);
     } catch (err) {
       if (loadSeq.current !== seq || err?.name === 'AbortError') return;
       const message = handleError(err, 'Customer accounts could not be loaded.');
@@ -230,7 +238,8 @@ export default function CustomerActivity({
   useEffect(() => {
     if (!active) return undefined;
     const refreshIfStale = () => {
-      if (document.hidden) return;
+      // A load in flight (a manual Refresh waiting on the cloud's rebuild) is left alone.
+      if (document.hidden || loadAbortRef.current) return;
       if (Date.now() - lastLoadAtRef.current >= REFRESH_MS - 1_000) load();
     };
     // Coming back to the Overview from another tool: catch up at once if the data has aged.
@@ -294,11 +303,14 @@ export default function CustomerActivity({
     [effectiveFilters, rows, serverMatches],
   );
   const filtered = hasActiveFilters(effectiveFilters);
+  const sortedRows = useMemo(() => sortAccounts(filteredRows, sort), [filteredRows, sort]);
+  // An account opened from the health map is shown first, whether or not it passes the filters.
   const listRows = useMemo(() => {
-    const sorted = sortAccounts(filteredRows, sort);
-    const pinned = pinnedOrgId ? scopedRows.find((row) => row.orgId === pinnedOrgId) : null;
-    return pinned ? [pinned, ...sorted.filter((row) => row.orgId !== pinnedOrgId)] : sorted;
-  }, [filteredRows, pinnedOrgId, scopedRows, sort]);
+    const pinned = pinnedOrgId ? rows.find((row) => row.orgId === pinnedOrgId) : null;
+    return pinned ? [pinned, ...sortedRows.filter((row) => row.orgId !== pinnedOrgId)] : sortedRows;
+  }, [pinnedOrgId, rows, sortedRows]);
+  const listScope = effectiveScope(effectiveFilters);
+  const listScopeTotal = listScope === filters.scope ? scopedRows.length : rows.length;
   // The three accounts to phone first: red health, then whoever has gone longest without a post.
   const callQueue = useMemo(
     () => sortAccounts(scopedRows.filter((row) => row.health === 'red' || row.health === 'yellow')).slice(0, 3),
@@ -328,6 +340,7 @@ export default function CustomerActivity({
   const latestDesktopVersion = data.meta?.latestDesktopVersion;
   const generatedAt = data.overview?.generatedAt ? Date.parse(data.overview.generatedAt) : data.loadedAt;
   const firstLoad = loading && rows.length === 0;
+  const failedFirstLoad = Boolean(loadError) && data.loadedAt === 0;
 
   function updateFilters(change) {
     setView((current) => ({ ...current, filters: typeof change === 'function' ? change(current.filters) : change }));
@@ -371,11 +384,11 @@ export default function CustomerActivity({
   }
 
   function exportCsv() {
-    const blob = new Blob(['\ufeff', accountsToCsv(listRows)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['\ufeff', accountsToCsv(sortedRows)], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `autolander-${filters.scope}-accounts-${localDateKey()}.csv`;
+    link.download = `autolander-${listScope}-accounts-${localDateKey()}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -735,10 +748,16 @@ export default function CustomerActivity({
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold tracking-tight text-(--al-text)">Overview</h1>
           <p className="mt-1 max-w-3xl text-base leading-6 text-(--al-muted)">
-            {firstLoad ? 'Loading every account…' : opsUnavailable ? 'Customer analytics is not connected.' : findingFor(filters.scope, summary)}
+            {firstLoad
+              ? 'Loading every account…'
+              : opsUnavailable
+                ? 'Customer analytics is not connected.'
+                : failedFirstLoad
+                  ? 'The accounts could not be loaded, so there is nothing to show yet.'
+                  : findingFor(filters.scope, summary)}
           </p>
         </div>
-        {!firstLoad && !opsUnavailable && summary.quiet7plus > 0 && (
+        {!firstLoad && !opsUnavailable && !failedFirstLoad && summary.quiet7plus > 0 && (
           <button
             type="button"
             onClick={() => {
@@ -754,17 +773,32 @@ export default function CustomerActivity({
 
       {opsUnavailable ? (
         <p className="rounded-[20px] bg-(--al-surface) p-[22px] text-sm leading-6 text-(--al-text)">{OPS_SETUP_NOTE}</p>
+      ) : failedFirstLoad ? (
+        <div role="alert" className="rounded-[20px] bg-(--al-surface) p-[22px] text-sm leading-6 text-(--al-text)">
+          <p>
+            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-[2px] bg-(--al-bad)" />
+            {loadError}
+          </p>
+          <button
+            type="button"
+            onClick={() => load()}
+            disabled={refreshing}
+            className="mt-3 h-9 rounded-full bg-(--al-text) px-4 text-sm font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-50"
+          >
+            {refreshing ? 'Trying again' : 'Try again'}
+          </button>
+        </div>
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div role="group" aria-label="Which accounts to show" className="flex rounded-full bg-(--al-surface) p-1">
+            <div role="group" aria-label="Which accounts to show" className="flex max-w-full overflow-x-auto rounded-full bg-(--al-surface) p-1">
               {SCOPES.map((scope) => (
                 <button
                   key={scope}
                   type="button"
                   aria-pressed={filters.scope === scope}
                   onClick={() => updateFilters((current) => ({ ...current, scope }))}
-                  className={`flex h-8 items-center gap-2 rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-white/70 ${filters.scope === scope ? 'bg-(--al-text) font-medium text-black' : 'text-(--al-muted) hover:text-(--al-text)'}`}
+                  className={`flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-white/70 ${filters.scope === scope ? 'bg-(--al-text) font-medium text-black' : 'text-(--al-muted) hover:text-(--al-text)'}`}
                 >
                   {SCOPE_LABELS[scope]}
                   <span className={`tabular-nums ${filters.scope === scope ? 'text-black/60' : 'text-(--al-faint)'}`}>
@@ -881,11 +915,13 @@ export default function CustomerActivity({
           <div ref={listRef} className="scroll-mt-20">
             <AccountsGrid
               rows={listRows}
-              scopeTotal={scopedRows.length}
-              noun={noun}
+              matchCount={sortedRows.length}
+              scopeTotal={listScopeTotal}
+              noun={SCOPE_NOUNS[listScope] || 'accounts'}
+              searching={listScope !== filters.scope}
               loading={firstLoad}
               error={actionError}
-              onRetry={() => setActionError('')}
+              onDismissError={() => setActionError('')}
               filtered={filtered}
               chips={chips}
               onRemoveChip={removeChip}

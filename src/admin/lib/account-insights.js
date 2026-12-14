@@ -37,6 +37,9 @@ const HEALTH_PRIORITY = { red: 0, yellow: 1, gray: 2, green: 3 };
 // was 31+ days ago" from "never posted". Those two share one honest bucket ('dormant'). An
 // account younger than the window with no post is provably new ('unstarted').
 export const POST_HISTORY_DAYS = 30;
+// The cloud's window is 30 UTC days over dealer-local dates, so its edge is a day or two soft.
+// Only call an account "new, no post yet" when it is clearly younger than that window.
+const NEW_ACCOUNT_DAYS = POST_HISTORY_DAYS - 2;
 export const RECENCY_ORDER = Object.freeze(['posting', 'slowing', 'quiet', 'dormant', 'unstarted']);
 export const RECENCY_LABELS = Object.freeze({
   posting: 'Posted in the last 7 days',
@@ -47,9 +50,17 @@ export const RECENCY_LABELS = Object.freeze({
 });
 export const QUIET_RECENCY = Object.freeze(['slowing', 'quiet', 'dormant']);
 
-export const SCOPES = Object.freeze(['paying', 'trialing', 'all']);
-export const SCOPE_LABELS = Object.freeze({ paying: 'Paying', trialing: 'Trials', all: 'All accounts' });
-export const SCOPE_NOUNS = Object.freeze({ paying: 'paying dealers', trialing: 'trial accounts', all: 'accounts' });
+// "Paying" is the cloud's own definition of an active subscriber: status active on a paid plan.
+// A payer whose card failed is `past_due`, not active, so those accounts get their own scope
+// instead of vanishing from the default view.
+export const SCOPES = Object.freeze(['paying', 'past_due', 'trialing', 'all']);
+export const SCOPE_LABELS = Object.freeze({ paying: 'Paying', past_due: 'Past due', trialing: 'Trials', all: 'All accounts' });
+export const SCOPE_NOUNS = Object.freeze({
+  paying: 'paying dealers',
+  past_due: 'past-due accounts',
+  trialing: 'trial accounts',
+  all: 'accounts',
+});
 
 // Yes/no facts about an account. Selecting several narrows to accounts with ALL of them.
 export const SIGNALS = Object.freeze([
@@ -206,7 +217,7 @@ export function normalizeAccounts(rawRows, context = {}) {
 
 function recencyBucket({ quietDays, createdAt, now }) {
   if (quietDays === null) {
-    const isNew = createdAt !== null && now - createdAt < POST_HISTORY_DAYS * DAY_MS;
+    const isNew = createdAt !== null && now - createdAt < NEW_ACCOUNT_DAYS * DAY_MS;
     return isNew ? 'unstarted' : 'dormant';
   }
   if (quietDays < 7) return 'posting';
@@ -216,14 +227,16 @@ function recencyBucket({ quietDays, createdAt, now }) {
 
 export function inScope(row, scope) {
   if (scope === 'paying') return row.paying;
+  if (scope === 'past_due') return row.status === 'past_due';
   if (scope === 'trialing') return row.status === 'trialing';
   return true;
 }
 
 export function scopeCounts(rows) {
-  const counts = { paying: 0, trialing: 0, all: rows.length };
+  const counts = { paying: 0, past_due: 0, trialing: 0, all: rows.length };
   for (const row of rows) {
     if (row.paying) counts.paying += 1;
+    if (row.status === 'past_due') counts.past_due += 1;
     if (row.status === 'trialing') counts.trialing += 1;
   }
   return counts;
@@ -238,13 +251,22 @@ function facetValue(row, facet) {
   return row[facet];
 }
 
+/** The scope a list is really drawn from: a search always looks at every account. */
+export function effectiveScope(filters) {
+  return searchTokens(filters?.q).length > 0 ? 'all' : filters?.scope;
+}
+
 /**
  * `skip` leaves one facet out, which is how facet counts are computed: "how many would match
  * if I changed only this facet". `serverMatches` is the set of account ids the cloud matched
  * on a user's name or email, which the rows themselves do not carry.
+ *
+ * A search ignores the scope: looking up a trial or canceled customer must find them even
+ * while the screen is set to paying dealers.
  */
 export function matchesFilters(row, filters, { skip = '', serverMatches = null, tokens } = {}) {
-  if (!inScope(row, filters.scope)) return false;
+  const terms = tokens || searchTokens(filters.q);
+  if (terms.length === 0 && !inScope(row, filters.scope)) return false;
   for (const facet of LIST_FACETS) {
     if (facet === skip) continue;
     const selected = filters[facet];
@@ -261,7 +283,6 @@ export function matchesFilters(row, filters, { skip = '', serverMatches = null, 
       if (signal && !signal.test(row)) return false;
     }
   }
-  const terms = tokens || searchTokens(filters.q);
   if (terms.length > 0) {
     const local = terms.every((term) => row.searchText.includes(term));
     if (!local && !(serverMatches && serverMatches.has(row.orgId))) return false;
@@ -507,12 +528,16 @@ const URL_FACETS = [
   ['owner', 'owner'],
 ];
 const SAFE_VALUE = /^[A-Za-z0-9_.@ -]{1,60}$/;
+// CS owner names are free text ("José", "O'Brien"); the only character a value cannot hold is
+// the comma that separates values. URLSearchParams does the escaping.
+const SAFE_OWNER = /^[^,\n\r\t]{1,60}$/u;
+const safeValue = (facet) => (facet === 'owner' ? SAFE_OWNER : SAFE_VALUE);
 
 export function encodeViewState(filters, sort = DEFAULT_SORT) {
   const params = new URLSearchParams();
   if (filters.scope && filters.scope !== EMPTY_FILTERS.scope) params.set('scope', filters.scope);
   for (const [facet, param] of URL_FACETS) {
-    const values = (filters[facet] || []).filter((value) => SAFE_VALUE.test(value));
+    const values = (filters[facet] || []).filter((value) => safeValue(facet).test(value));
     if (values.length > 0) params.set(param, values.join(','));
   }
   const normalized = normalizeSort(sort);
@@ -528,7 +553,7 @@ export function decodeViewState(query) {
   const scope = params.get('scope');
   if (SCOPES.includes(scope)) filters.scope = scope;
   for (const [facet, param] of URL_FACETS) {
-    const values = text(params.get(param)).split(',').map((value) => value.trim()).filter((value) => SAFE_VALUE.test(value));
+    const values = text(params.get(param)).split(',').map((value) => value.trim()).filter((value) => safeValue(facet).test(value));
     const allowed = facet === 'health' ? values.filter((value) => HEALTH_ORDER.includes(value))
       : facet === 'recency' ? values.filter((value) => RECENCY_ORDER.includes(value))
         : facet === 'signals' ? values.filter((value) => SIGNAL_BY_KEY.has(value))
