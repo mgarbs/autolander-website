@@ -182,13 +182,24 @@ function projectPost(modelPost) {
     .map((field) => [field, modelPost[field]]));
 }
 
+// A brief can be nothing but the topic ("used car financing tips"). Every article about that topic
+// contains the phrase, so it is not a leak. Only a short run of plain words (or a year) counts: an
+// address, a price, a name with punctuation or a full instruction stays private.
+const TOPIC_MAX_WORDS = 8;
+const TOPIC_WORD_RE = /^(?:\p{L}[\p{L}'\u2019-]*|20\d{2})$/u;
+
+function isTopicPhrase(value) {
+  const words = value.trim().replace(/\?$/, '').trim().split(/\s+/);
+  return words.length <= TOPIC_MAX_WORDS && words.every((word) => TOPIC_WORD_RE.test(word));
+}
+
 function privateRequestValues(root) {
   const requestPath = resolve(root, '.blog-context', 'request.json');
   if (!existsSync(requestPath)) return [];
   try {
     const request = readJson(requestPath);
     return [request.prompt, request.feedback, request.originalPrompt]
-      .filter((value) => typeof value === 'string' && value.length > 0);
+      .filter((value) => typeof value === 'string' && value.length > 0 && !isTopicPhrase(value));
   } catch {
     return [];
   }

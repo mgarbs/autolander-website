@@ -706,6 +706,58 @@ test('finalize-draft rejects a draft that reproduces private request text', (t) 
   assert.ok(!allTextFiles(root, { excludeContext: true }).includes(SECRET));
 });
 
+test('finalize-draft keeps a draft when the whole brief is just its topic', (t) => {
+  // A short brief such as "used car financing tips" is also the search phrase, so every possible
+  // article contained it and the finished draft was thrown away as "private request text".
+  for (const [index, topic] of ['used car financing tips', 'Best trade-in questions in 2027?'].entries()) {
+    const root = seedRoot(t, `finalize-topic-brief-${index}`);
+    manifestBefore(root);
+    writeJson(resolve(root, '.blog-context', 'request.json'), {
+      requestId: 'request-topic', mode: 'new', slug: '', prompt: topic,
+      keyword: '', feedback: '', originalPrompt: '',
+    });
+    const post = readJson(FIXTURE);
+    post.tldr = `${post.tldr} ${topic}`;
+    writeJson(resolve(root, 'scripts', 'seo', 'articles', 'blog', `${SLUG}.json`), post);
+    const result = runNode(FINALIZE, [
+      '--root', root, '--no-build', '--request-id', 'request-topic', '--mode', 'new',
+      '--writer-result', seedWriterResult(root),
+    ], { cwd: root });
+    assert.equal(result.status, 0, result.stderr);
+    const marker = readJson(resolve(root, 'scripts', 'seo', 'articles', 'blog', '_requests', 'request-topic.json'));
+    assert.notEqual(marker.error, 'The writer reproduced private request text.', topic);
+    assert.ok(existsSync(resolve(root, 'scripts', 'seo', 'articles', 'blog', `${SLUG}.json`)), topic);
+  }
+});
+
+test('finalize-draft still rejects a reproduced brief that says more than a topic', (t) => {
+  const briefs = [
+    'Email owner@example.test first',
+    'Our launch price is $49',
+    'Mention the deal with Smith Motors. Keep it quiet',
+    'write about car leads and say that we are cheaper than everyone',
+  ];
+  for (const [index, brief] of briefs.entries()) {
+    const root = seedRoot(t, `finalize-private-brief-${index}`);
+    manifestBefore(root);
+    writeJson(resolve(root, '.blog-context', 'request.json'), {
+      requestId: 'request-private', mode: 'new', slug: '', prompt: brief,
+      keyword: '', feedback: '', originalPrompt: '',
+    });
+    const post = readJson(FIXTURE);
+    post.tldr = `${post.tldr} ${brief}`;
+    writeJson(resolve(root, 'scripts', 'seo', 'articles', 'blog', `${SLUG}.json`), post);
+    const result = runNode(FINALIZE, [
+      '--root', root, '--no-build', '--request-id', 'request-private', '--mode', 'new',
+      '--writer-result', seedWriterResult(root),
+    ], { cwd: root });
+    assert.equal(result.status, 0, result.stderr);
+    const marker = readJson(resolve(root, 'scripts', 'seo', 'articles', 'blog', '_requests', 'request-private.json'));
+    assert.equal(marker.error, 'The writer reproduced private request text.', brief);
+    assert.ok(!existsSync(resolve(root, 'scripts', 'seo', 'articles', 'blog', `${SLUG}.json`)), brief);
+  }
+});
+
 test('finalize-draft rejects secret-like content before unknown fields are projected away', (t) => {
   const secretLikeValues = [
     'sk-ant-Abcdefgh_123',
