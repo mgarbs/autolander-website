@@ -124,25 +124,25 @@ function updatedSchedule(overrides = {}) {
     },
     phases: [
       phase(PERIOD_START, PERIOD_END),
+      // Quantity 0 on the bridge: going back to 1 on the new date is an item
+      // change, the only anchor reset Stripe invoices in full in flexible mode.
       phase(PERIOD_END, TARGET, {
-        discounts: [{ source: { type: 'coupon', coupon: COUPON_ID } }],
+        items: [{ price: 'price_monthly39', quantity: 0, metadata: { item_source: 'checkout' } }],
       }),
-      // The renewal phase resets the anchor AND invoices it: on a flexible-mode
-      // subscription only `always_invoice` makes Stripe bill at phase start.
-      phase(TARGET, FULL_PERIOD_END, {
-        billing_cycle_anchor: 'phase_start',
-        proration_behavior: 'always_invoice',
-      }),
+      phase(TARGET, FULL_PERIOD_END, { billing_cycle_anchor: 'phase_start' }),
     ],
     ...overrides,
   });
 }
 
-// The pre-#232 shape: identical, except the renewal phase keeps `none`, which
-// moved the anchor without creating an invoice on flexible-mode subscriptions.
-function legacyUpdatedSchedule(overrides = {}) {
+// The pre-#232 shape: identical, except the bridge keeps the paid quantity, so
+// the anchor moved without an invoice (proration none) on flexible-mode
+// subscriptions, or with one for the extra days only (always_invoice).
+function legacyUpdatedSchedule(overrides = {}, renewalProration = 'none') {
   const schedule = updatedSchedule(overrides);
-  schedule.phases[2] = { ...schedule.phases[2], proration_behavior: 'none' };
+  schedule.phases[1].items[0].quantity = 1;
+  schedule.phases[1].discounts = [{ source: { type: 'coupon', coupon: COUPON_ID } }];
+  schedule.phases[2].proration_behavior = renewalProration;
   return schedule;
 }
 
@@ -313,16 +313,21 @@ test('moves Sep 6 to Sep 17, provisions the managed coupon, and preserves billin
   assert.equal(updateForm.get('phases[0][end_date]'), String(PERIOD_END));
   assert.equal(updateForm.get('phases[1][start_date]'), String(PERIOD_END));
   assert.equal(updateForm.get('phases[1][end_date]'), String(TARGET));
-  assert.equal(updateForm.get('phases[1][discounts][0][coupon]'), COUPON_ID);
+  // No coupon at quantity 0: Stripe would not use it up on the $0 invoice.
+  assert.equal(updateForm.has('phases[1][discounts][0][coupon]'), false);
   assert.equal(updateForm.get('phases[2][start_date]'), String(TARGET));
   assert.equal(updateForm.get('phases[2][end_date]'), String(FULL_PERIOD_END));
   assert.equal(updateForm.get('phases[2][billing_cycle_anchor]'), 'phase_start');
-  // #232: the paid period and the bridge create no prorations, and the renewal
-  // phase's anchor reset is invoiced, so the normal charge lands on Sep 17 and
-  // not a month later.
-  assert.equal(updateForm.get('phases[0][proration_behavior]'), 'none');
-  assert.equal(updateForm.get('phases[1][proration_behavior]'), 'none');
-  assert.equal(updateForm.get('phases[2][proration_behavior]'), 'always_invoice');
+  // #232: no phase prorates. The bridge drops to quantity 0 and the renewal
+  // phase returns to 1, so Stripe bills one full normal month on Sep 17 (proven
+  // on a Stripe test clock), not a month later and not only the extra days.
+  for (let index = 0; index < 3; index += 1) {
+    assert.equal(updateForm.get(`phases[${index}][proration_behavior]`), 'none');
+    assert.equal(updateForm.get(`phases[${index}][items][0][price]`), 'price_monthly39');
+  }
+  assert.equal(updateForm.get('phases[0][items][0][quantity]'), '1');
+  assert.equal(updateForm.get('phases[1][items][0][quantity]'), '0');
+  assert.equal(updateForm.get('phases[2][items][0][quantity]'), '1');
   assert.equal(updateForm.has('phases[0][discounts]'), false);
   assert.equal(updateForm.has('phases[2][discounts]'), false);
   assert.equal(updateForm.get('default_settings[automatic_tax][enabled]'), 'true');
@@ -925,9 +930,10 @@ test('a same-date retry uses a fresh operation key and updates the newly created
 
 // ---------------------------------------------------------------------------
 // #232: the move must produce one normal-price invoice ON the requested date.
-// Stripe does not invoice a flexible-mode billing-cycle-anchor reset unless the
-// phase carries proration_behavior=always_invoice; with `none` the anchor moved
-// and the first real charge landed a month after the requested date.
+// On a flexible-mode subscription Stripe does not invoice an anchor reset with
+// proration none, and with always_invoice it bills only the days past the free
+// bridge period ($25.48 of $79 on a 10-day move, Stripe test clock 2026-12-15).
+// Only an item change bills the full period, hence the quantity-0 bridge.
 // ---------------------------------------------------------------------------
 
 test('#232 a schedule whose renewal phase would not invoice on the requested date is released and named', async () => {
@@ -947,6 +953,43 @@ test('#232 a schedule whose renewal phase would not invoice on the requested dat
   assert.match(response.body.message, /proration_behavior none/);
   assert.match(response.body.message, /flexible-mode/);
   assert.equal(calls[4].url, releaseUrl);
+});
+
+test('#232 a schedule that would bill only the extra days on the requested date is released and named', async () => {
+  const { response, calls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription()) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule()) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(legacyUpdatedSchedule({}, 'always_invoice')) },
+    { url: releaseUrl, method: 'POST', response: stripeResponse({ id: SCHEDULE_ID, status: 'released' }) },
+  ]);
+
+  assert.equal(response.status, 502);
+  assert.equal(response.body.reason, 'schedule_verification_failed');
+  assert.equal(response.body.problem, 'renewal_phase_would_not_invoice');
+  assert.match(response.body.message, /always_invoice/);
+  assert.match(response.body.message, /only the extra days/);
+  assert.equal(calls[4].url, releaseUrl);
+});
+
+for (const [label, corrupt] of [
+  ['drops the quantity-0 bridge item', (schedule) => { schedule.phases[1].items = []; }],
+  ['leaves the one-time coupon on a quantity-0 bridge', (schedule) => {
+    schedule.phases[1].discounts = [{ source: { type: 'coupon', coupon: COUPON_ID } }];
+  }],
+]) test(`#232 a Stripe response that ${label} is not accepted`, async () => {
+  const unsafe = updatedSchedule();
+  corrupt(unsafe);
+  const { response } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription()) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule()) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(unsafe) },
+    { url: releaseUrl, method: 'POST', response: stripeResponse({ id: SCHEDULE_ID, status: 'released' }) },
+  ]);
+
+  assert.equal(response.status, 502);
+  assert.equal(response.body.reason, 'schedule_verification_failed');
 });
 
 test('#232 the renewal phase must also reset the anchor on the requested date', async () => {
@@ -1033,7 +1076,7 @@ test('#232 a repeated request for a different date while the corrected schedule 
   assert.equal(allCalls.every((call) => call.method === 'GET'), true);
 });
 
-test('#232 a classic-mode subscription keeps proration none: Stripe invoices a classic anchor reset itself', async () => {
+test('#232 a classic-mode subscription keeps its quantity on the bridge: Stripe invoices a classic anchor reset itself', async () => {
   const classicSubscription = subscription({ billing_mode: CLASSIC_MODE });
   const classicCreated = createdSchedule({ billing_mode: CLASSIC_MODE });
   const classicUpdated = legacyUpdatedSchedule({ billing_mode: CLASSIC_MODE });
@@ -1047,6 +1090,7 @@ test('#232 a classic-mode subscription keeps proration none: Stripe invoices a c
   assert.equal(response.status, 200);
   const updateForm = new URLSearchParams(calls[3].body);
   assert.equal(updateForm.get('phases[2][billing_cycle_anchor]'), 'phase_start');
+  assert.equal(updateForm.get('phases[1][items][0][quantity]'), '1');
   assert.equal(updateForm.get('phases[2][proration_behavior]'), 'none');
 });
 
@@ -1055,7 +1099,7 @@ test('#232 a classic-mode readback with always_invoice on the renewal phase is r
     { url: subscriptionUrl, response: stripeResponse(subscription({ billing_mode: CLASSIC_MODE })) },
     { url: defaultCouponUrl, response: stripeResponse(coupon()) },
     { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule({ billing_mode: CLASSIC_MODE })) },
-    { url: scheduleUrl, method: 'POST', response: stripeResponse(updatedSchedule({ billing_mode: CLASSIC_MODE })) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(legacyUpdatedSchedule({ billing_mode: CLASSIC_MODE }, 'always_invoice')) },
     { url: releaseUrl, method: 'POST', response: stripeResponse({ id: SCHEDULE_ID, status: 'released' }) },
   ]);
 
@@ -1065,7 +1109,7 @@ test('#232 a classic-mode readback with always_invoice on the renewal phase is r
   assert.match(response.body.message, /always_invoice instead of none/);
 });
 
-test('#232 a full-month move keeps proration none: the requested date is the subscription\'s own cycle boundary', async () => {
+test('#232 a full-month move keeps its quantity on the bridge: the requested date is the subscription\'s own cycle boundary', async () => {
   const fullMonthTarget = Date.UTC(2026, 9, 6, 12, 0, 0) / 1000;
   const fullMonthPeriodEnd = Date.UTC(2026, 10, 6, 12, 0, 0) / 1000;
   const fullMonthUpdated = createdSchedule({
@@ -1094,7 +1138,21 @@ test('#232 a full-month move keeps proration none: the requested date is the sub
   assert.equal(response.body.normalBillingPeriodEndsAt, fullMonthPeriodEnd);
   const updateForm = new URLSearchParams(calls[3].body);
   assert.equal(updateForm.get('phases[1][end_date]'), String(fullMonthTarget));
+  assert.equal(updateForm.get('phases[1][items][0][quantity]'), '1');
+  assert.equal(updateForm.get('phases[1][discounts][0][coupon]'), COUPON_ID);
   assert.equal(updateForm.get('phases[2][proration_behavior]'), 'none');
+
+  // Once the full-month bridge is the current period, a repeat request for the
+  // date still recognizes the schedule: it bills that date's ordinary renewal.
+  const inBridge = subscription({ schedule: SCHEDULE_ID });
+  inBridge.items.data[0] = { ...inBridge.items.data[0], current_period_start: PERIOD_END, current_period_end: fullMonthTarget };
+  const again = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(inBridge) },
+    { url: scheduleUrl, response: stripeResponse({ ...fullMonthUpdated, current_phase: { start_date: PERIOD_END, end_date: fullMonthTarget } }) },
+  ], {}, SECOND_OPERATION_ID, { preflight: false, nextBillingDate: '2026-10-20' });
+  assert.equal(again.response.status, 409);
+  assert.equal(again.response.body.reason, 'unsupported_subscription');
+  assert.match(again.response.body.message, /already has a Stripe schedule/);
 });
 
 test('#232 a subscription without a reported billing mode is refused before any Stripe write', async () => {
@@ -1108,28 +1166,75 @@ test('#232 a subscription without a reported billing mode is refused before any 
   assert.deepEqual(allCalls.map((call) => [call.method, call.url]), [['GET', subscriptionUrl]]);
 });
 
-test('#232 a multi-seat quantity is carried into every phase and the renewal phase still invoices', async () => {
+const withQuantity = (schedule, quantity) => {
+  for (const entry of schedule.phases) entry.items[0] = { ...entry.items[0], quantity };
+  return schedule;
+};
+
+for (const [label, overrides, quantity] of [
+  ['a multi-seat subscription', {}, 3],
+  ['a Dealer Plan with one recorded item', { metadata: { orgId: 'org-safe-fixture', plan: 'PRO_TEAM' } }, 1],
+]) {
+  test(`#232 a short move of ${label} is refused before any Stripe write and names the date that works`, async () => {
+    const seatSubscription = subscription(overrides);
+    seatSubscription.items.data[0] = { ...seatSubscription.items.data[0], quantity };
+    const { response, allCalls } = await invoke([
+      { url: subscriptionUrl, response: stripeResponse(seatSubscription) },
+    ], {}, OPERATION_ID, { preflight: false });
+
+    assert.equal(response.status, 409);
+    assert.equal(response.body.reason, 'billing_date_multi_seat_short_move');
+    assert.match(response.body.message, /2026-10-06/);
+    assert.deepEqual(allCalls.map((call) => call.method), ['GET']);
+  });
+}
+
+test('#232 a full-month move of a multi-seat subscription carries its seats into every phase', async () => {
   const seats = 3;
+  const fullMonthTarget = Date.UTC(2026, 9, 6, 12, 0, 0) / 1000;
+  const fullMonthPeriodEnd = Date.UTC(2026, 10, 6, 12, 0, 0) / 1000;
   const seatSubscription = subscription();
   seatSubscription.items.data[0] = { ...seatSubscription.items.data[0], quantity: seats };
-  const withSeats = (schedule) => {
-    for (const entry of schedule.phases) entry.items[0] = { ...entry.items[0], quantity: seats };
-    return schedule;
-  };
   const { response, calls } = await invoke([
     { url: subscriptionUrl, response: stripeResponse(seatSubscription) },
     { url: defaultCouponUrl, response: stripeResponse(coupon()) },
-    { url: schedulesUrl, method: 'POST', response: stripeResponse(withSeats(createdSchedule())) },
-    { url: scheduleUrl, method: 'POST', response: stripeResponse(withSeats(updatedSchedule())) },
-  ]);
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(withQuantity(createdSchedule(), seats)) },
+    {
+      url: scheduleUrl,
+      method: 'POST',
+      response: stripeResponse(withQuantity(createdSchedule({
+        metadata: {
+          autolander_billing_date_operation: OPERATION_ID,
+          autolander_billing_date_target: String(fullMonthTarget),
+          autolander_billing_date_coupon: COUPON_ID,
+        },
+        phases: [
+          phase(PERIOD_START, PERIOD_END),
+          phase(PERIOD_END, fullMonthTarget, { discounts: [{ source: { type: 'coupon', coupon: COUPON_ID } }] }),
+          phase(fullMonthTarget, fullMonthPeriodEnd, { billing_cycle_anchor: 'phase_start' }),
+        ],
+      }), seats)),
+    },
+  ], {}, OPERATION_ID, { nextBillingDate: '2026-10-06' });
 
   assert.equal(response.status, 200);
   const updateForm = new URLSearchParams(calls[3].body);
   for (let index = 0; index < 3; index += 1) {
     assert.equal(updateForm.get(`phases[${index}][items][0][quantity]`), String(seats));
-    assert.equal(updateForm.get(`phases[${index}][items][0][price]`), 'price_monthly39');
   }
-  assert.equal(updateForm.get('phases[2][proration_behavior]'), 'always_invoice');
+});
+
+test('#232 a subscription left at quantity 0 is refused with the reason, not treated as one seat', async () => {
+  const stuck = subscription();
+  stuck.items.data[0] = { ...stuck.items.data[0], quantity: 0 };
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(stuck) },
+  ], {}, OPERATION_ID, { preflight: false });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'unsupported_subscription');
+  assert.match(response.body.message, /quantity 0/);
+  assert.deepEqual(allCalls.map((call) => call.method), ['GET']);
 });
 
 test('#232 a month-end renewal: the clamped month end is a full-month move, an earlier date is a short move', async () => {
@@ -1145,7 +1250,7 @@ test('#232 a month-end renewal: the clamped month end is a full-month move, an e
     current_phase: { start_date: monthEndStart, end_date: monthEndRenewal },
     phases: [phase(monthEndStart, monthEndRenewal)],
   });
-  const monthEndUpdated = (target, fullPeriodEnd, renewalProration) => createdSchedule({
+  const monthEndUpdated = (target, fullPeriodEnd, bridgeQuantity) => createdSchedule({
     current_phase: { start_date: monthEndStart, end_date: monthEndRenewal },
     metadata: {
       autolander_billing_date_operation: OPERATION_ID,
@@ -1155,12 +1260,10 @@ test('#232 a month-end renewal: the clamped month end is a full-month move, an e
     phases: [
       phase(monthEndStart, monthEndRenewal),
       phase(monthEndRenewal, target, {
-        discounts: [{ source: { type: 'coupon', coupon: COUPON_ID } }],
+        items: [{ price: 'price_monthly39', quantity: bridgeQuantity, metadata: { item_source: 'checkout' } }],
+        discounts: bridgeQuantity === 0 ? [] : [{ source: { type: 'coupon', coupon: COUPON_ID } }],
       }),
-      phase(target, fullPeriodEnd, {
-        billing_cycle_anchor: 'phase_start',
-        proration_behavior: renewalProration,
-      }),
+      phase(target, fullPeriodEnd, { billing_cycle_anchor: 'phase_start' }),
     ],
   });
 
@@ -1172,12 +1275,12 @@ test('#232 a month-end renewal: the clamped month end is a full-month move, an e
     { url: subscriptionUrl, response: stripeResponse(monthEndSubscription) },
     { url: defaultCouponUrl, response: stripeResponse(coupon()) },
     { url: schedulesUrl, method: 'POST', response: stripeResponse(monthEndCreated) },
-    { url: scheduleUrl, method: 'POST', response: stripeResponse(monthEndUpdated(clampedTarget, clampedPeriodEnd, 'none')) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(monthEndUpdated(clampedTarget, clampedPeriodEnd, 1)) },
   ], {}, OPERATION_ID, { nextBillingDate: '2027-02-28' });
   assert.equal(clamped.response.status, 200);
   assert.equal(clamped.response.body.nextBillingAt, clampedTarget);
   assert.equal(clamped.response.body.normalBillingPeriodEndsAt, clampedPeriodEnd);
-  assert.equal(new URLSearchParams(clamped.calls[3].body).get('phases[2][proration_behavior]'), 'none');
+  assert.equal(new URLSearchParams(clamped.calls[3].body).get('phases[1][items][0][quantity]'), '1');
 
   // Jan 31 -> Feb 10 is a short move; its renewal phase ends Mar 10.
   const shortTarget = Date.UTC(2027, 1, 10, 12, 0, 0) / 1000;
@@ -1186,14 +1289,15 @@ test('#232 a month-end renewal: the clamped month end is a full-month move, an e
     { url: subscriptionUrl, response: stripeResponse(monthEndSubscription) },
     { url: defaultCouponUrl, response: stripeResponse(coupon()) },
     { url: schedulesUrl, method: 'POST', response: stripeResponse(monthEndCreated) },
-    { url: scheduleUrl, method: 'POST', response: stripeResponse(monthEndUpdated(shortTarget, shortPeriodEnd, 'always_invoice')) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(monthEndUpdated(shortTarget, shortPeriodEnd, 0)) },
   ], {}, OPERATION_ID, { nextBillingDate: '2027-02-10' });
   assert.equal(short.response.status, 200);
   assert.equal(short.response.body.nextBillingAt, shortTarget);
   assert.equal(short.response.body.normalBillingPeriodEndsAt, shortPeriodEnd);
   const shortForm = new URLSearchParams(short.calls[3].body);
   assert.equal(shortForm.get('phases[2][end_date]'), String(shortPeriodEnd));
-  assert.equal(shortForm.get('phases[2][proration_behavior]'), 'always_invoice');
+  assert.equal(shortForm.get('phases[1][items][0][quantity]'), '0');
+  assert.equal(shortForm.get('phases[2][proration_behavior]'), 'none');
 
   // Past the clamped maximum is still refused.
   const tooFar = await invoke([

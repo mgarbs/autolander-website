@@ -136,11 +136,10 @@ test('an AutoLander-owned billing-date schedule is reported as already scheduled
     default_settings: { collection_method: 'charge_automatically' },
     phases: [
       phase(PERIOD_START, PERIOD_END),
-      phase(PERIOD_END, target, { discounts: [{ coupon: 'FREE_MONTH_100' }] }),
-      phase(target, fullPeriodEnd, {
-        billing_cycle_anchor: 'phase_start',
-        proration_behavior: 'always_invoice',
+      phase(PERIOD_END, target, {
+        items: [{ ...item, quantity: 0 }],
       }),
+      phase(target, fullPeriodEnd, { billing_cycle_anchor: 'phase_start' }),
     ],
   };
   const { response, urls } = await readStatus(
