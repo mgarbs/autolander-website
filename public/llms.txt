@@ -222,6 +222,7 @@ The free scan is requested by the dealer on the page itself: https://autolander.
 - [Aged inventory: the 30/45/60-day playbook](https://autolander.ai/guide/aged-inventory-used-car-dealers.md): Aged inventory car dealership playbook: why units age, the 30/45/60-day triage — reprice, reshoot, renew — and when paying to boost finally makes sense.
 - [The Facebook Seller app: what it actually does for a car dealer](https://autolander.ai/guide/facebook-seller-app-for-car-dealers.md): The Facebook Seller app explained for car dealers: what Meta shipped on July 24, 2026, what it does for vehicle listings, and how it fits next to a posting tool.
 - [Meta Muse: what happens to your listings when the buyer sends an AI](https://autolander.ai/guide/meta-muse-ai-agent-for-car-dealers.md): Meta Muse explained for car dealers: what the AI agent Meta announced on September 8, 2026 does, whether it can shop Facebook Marketplace, and how to get listings ready.
+- [Can car dealers post on Facebook Marketplace? The rules going into 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers.md): Can car dealers post on Facebook Marketplace? What Meta’s own pages say as of December 2026: profiles, Pages, paid ads, removals, the two-year rule and price rules.
 
 ## Blog
 

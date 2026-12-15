@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2241,8 +2241,8 @@
       ],
       "description": "Can car dealers post on Facebook Marketplace? What Meta’s own pages say as of December 2026: profiles, Pages, paid ads, removals, the two-year rule and price rules.",
       "suggestedOrder": 87,
-      "status": "draft",
-      "publishedAt": null,
+      "status": "published",
+      "publishedAt": "2026-12-15",
       "siloOrder": 3,
       "cluster": null,
       "clusterLabel": null,

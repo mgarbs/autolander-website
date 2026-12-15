@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/blog/  
 Author: The AutoLander team  
-Updated: December 7, 2026
+Updated: December 15, 2026
 
 Practical guidance for dealership teams that publish, merchandise, and market vehicle inventory. Start with the latest posts, or browse every published guide by topic.
 
@@ -29,6 +29,7 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [Selling RVs on Facebook Marketplace: A Dealer Guide](https://autolander.ai/guide/sell-rvs-on-facebook-marketplace/)
 - [How Long Does It Take to Sell a Car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Boost a Facebook Marketplace Listing? When It’s Worth It](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
+- [Can Car Dealers Post on Facebook Marketplace? 2027 Rules](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 
 ## Guides and playbooks: Photos & merchandising
 
