@@ -20,6 +20,11 @@ const NEXT_BILLING_DATE = '2026-09-17';
 const STRIPE_VERSION = '2026-02-25.clover';
 const OPERATION_ID = 'op_sep17_attempt_01';
 const SECOND_OPERATION_ID = 'op_sep17_attempt_02';
+// New Checkout subscriptions are created in flexible billing mode (see the
+// Stripe-Version note in billing-cycle.js). Stripe does not invoice a flexible
+// anchor reset on its own, which is the #232 mechanism these tests pin.
+const FLEXIBLE_MODE = { type: 'flexible', flexible: { proration_discounts: 'included' } };
+const CLASSIC_MODE = { type: 'classic' };
 
 function stripeResponse(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -48,6 +53,7 @@ function subscription(overrides = {}) {
     customer: CUSTOMER_ID,
     status: 'active',
     schedule: null,
+    billing_mode: FLEXIBLE_MODE,
     collection_method: 'charge_automatically',
     automatic_tax: { enabled: true, liability: { type: 'self' } },
     default_payment_method: 'pm_customer_default',
@@ -94,6 +100,7 @@ function createdSchedule(overrides = {}) {
     id: SCHEDULE_ID,
     status: 'active',
     subscription: SUBSCRIPTION_ID,
+    billing_mode: FLEXIBLE_MODE,
     end_behavior: 'release',
     current_phase: { start_date: PERIOD_START, end_date: PERIOD_END },
     default_settings: {
@@ -120,30 +127,46 @@ function updatedSchedule(overrides = {}) {
       phase(PERIOD_END, TARGET, {
         discounts: [{ source: { type: 'coupon', coupon: COUPON_ID } }],
       }),
-      phase(TARGET, FULL_PERIOD_END, { billing_cycle_anchor: 'phase_start' }),
+      // The renewal phase resets the anchor AND invoices it: on a flexible-mode
+      // subscription only `always_invoice` makes Stripe bill at phase start.
+      phase(TARGET, FULL_PERIOD_END, {
+        billing_cycle_anchor: 'phase_start',
+        proration_behavior: 'always_invoice',
+      }),
     ],
     ...overrides,
   });
 }
 
-function request(operationId = OPERATION_ID) {
+// The pre-#232 shape: identical, except the renewal phase keeps `none`, which
+// moved the anchor without creating an invoice on flexible-mode subscriptions.
+function legacyUpdatedSchedule(overrides = {}) {
+  const schedule = updatedSchedule(overrides);
+  schedule.phases[2] = { ...schedule.phases[2], proration_behavior: 'none' };
+  return schedule;
+}
+
+function request(operationId = OPERATION_ID, nextBillingDate = NEXT_BILLING_DATE) {
   return new Request('https://admin.example.test/admin-api/support-adjustments/billing-date', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       subscriptionId: SUBSCRIPTION_ID,
-      nextBillingDate: NEXT_BILLING_DATE,
+      nextBillingDate,
       operationId,
     }),
   });
 }
 
-async function invoke(steps, env = {}, operationId = OPERATION_ID) {
+async function invoke(steps, env = {}, operationId = OPERATION_ID, options = {}) {
   const originalFetch = globalThis.fetch;
   const calls = [];
   const mismatches = [];
+  // preflight:false declares that the handler must refuse on the subscription
+  // read alone, before the pending-item and balance reads are even attempted.
   const expectedSteps = (
-    steps[0]?.url === subscriptionUrl
+    options.preflight !== false
+    && steps[0]?.url === subscriptionUrl
     && steps[1]?.url !== pendingInvoiceItemsUrl
     && !String(steps[1]?.url || '').includes('/subscription_schedules/')
   ) ? [
@@ -196,7 +219,7 @@ async function invoke(steps, env = {}, operationId = OPERATION_ID) {
   };
 
   try {
-    const response = await handleBillingDateSchedule(request(operationId), {
+    const response = await handleBillingDateSchedule(request(operationId, options.nextBillingDate), {
       STRIPE_BILLING_ADMIN_KEY: 'sk_test_billing',
       ...env,
     });
@@ -294,6 +317,12 @@ test('moves Sep 6 to Sep 17, provisions the managed coupon, and preserves billin
   assert.equal(updateForm.get('phases[2][start_date]'), String(TARGET));
   assert.equal(updateForm.get('phases[2][end_date]'), String(FULL_PERIOD_END));
   assert.equal(updateForm.get('phases[2][billing_cycle_anchor]'), 'phase_start');
+  // #232: the paid period and the bridge create no prorations, and the renewal
+  // phase's anchor reset is invoiced, so the normal charge lands on Sep 17 and
+  // not a month later.
+  assert.equal(updateForm.get('phases[0][proration_behavior]'), 'none');
+  assert.equal(updateForm.get('phases[1][proration_behavior]'), 'none');
+  assert.equal(updateForm.get('phases[2][proration_behavior]'), 'always_invoice');
   assert.equal(updateForm.has('phases[0][discounts]'), false);
   assert.equal(updateForm.has('phases[2][discounts]'), false);
   assert.equal(updateForm.get('default_settings[automatic_tax][enabled]'), 'true');
@@ -892,6 +921,297 @@ test('a same-date retry uses a fresh operation key and updates the newly created
   assert.notEqual(first.calls[2].headers['Idempotency-Key'], second.calls[2].headers['Idempotency-Key']);
   assert.equal(second.calls[3].url, secondScheduleUrl);
   assert.equal(second.calls[3].headers['Idempotency-Key'], `${operationKey(SECOND_OPERATION_ID)}:update`);
+});
+
+// ---------------------------------------------------------------------------
+// #232: the move must produce one normal-price invoice ON the requested date.
+// Stripe does not invoice a flexible-mode billing-cycle-anchor reset unless the
+// phase carries proration_behavior=always_invoice; with `none` the anchor moved
+// and the first real charge landed a month after the requested date.
+// ---------------------------------------------------------------------------
+
+test('#232 a schedule whose renewal phase would not invoice on the requested date is released and named', async () => {
+  const { response, calls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription()) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule()) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(legacyUpdatedSchedule()) },
+    { url: releaseUrl, method: 'POST', response: stripeResponse({ id: SCHEDULE_ID, status: 'released' }) },
+  ]);
+
+  assert.equal(response.status, 502);
+  assert.equal(response.body.reason, 'schedule_verification_failed');
+  assert.equal(response.body.problem, 'renewal_phase_would_not_invoice');
+  assert.equal(response.body.scheduleId, SCHEDULE_ID);
+  assert.match(response.body.message, /would not charge on the requested date/);
+  assert.match(response.body.message, /proration_behavior none/);
+  assert.match(response.body.message, /flexible-mode/);
+  assert.equal(calls[4].url, releaseUrl);
+});
+
+test('#232 the renewal phase must also reset the anchor on the requested date', async () => {
+  const unsafe = updatedSchedule();
+  unsafe.phases[2] = { ...unsafe.phases[2], billing_cycle_anchor: 'automatic' };
+  const { response } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription()) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule()) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(unsafe) },
+    { url: releaseUrl, method: 'POST', response: stripeResponse({ id: SCHEDULE_ID, status: 'released' }) },
+  ]);
+
+  assert.equal(response.status, 502);
+  assert.equal(response.body.reason, 'schedule_verification_failed');
+  assert.equal(response.body.problem, 'renewal_phase_would_not_invoice');
+  assert.match(response.body.message, /does not reset the billing cycle anchor/);
+});
+
+test('#232 an indeterminate update is not accepted from a readback that would not invoice on the date', async () => {
+  const { response, calls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription()) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule()) },
+    { url: scheduleUrl, method: 'POST', response: () => { throw new Error('first update response lost'); } },
+    { url: scheduleUrl, method: 'POST', response: () => { throw new Error('replayed update response lost'); } },
+    { url: scheduleUrl, response: stripeResponse(legacyUpdatedSchedule()) },
+  ]);
+
+  assert.equal(response.status, 502);
+  assert.equal(response.body.reason, 'schedule_update_outcome_unknown');
+  assert.equal(calls.some((call) => call.url === releaseUrl), false);
+});
+
+test('#232 a same-date retry against an earlier schedule that will not charge on it is refused without a write', async () => {
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ schedule: SCHEDULE_ID })) },
+    { url: scheduleUrl, response: stripeResponse(legacyUpdatedSchedule()) },
+  ], {}, OPERATION_ID, { preflight: false });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'billing_date_schedule_will_not_invoice');
+  assert.equal(response.body.scheduleId, SCHEDULE_ID);
+  assert.match(response.body.message, /proration_behavior none/);
+  assert.match(response.body.message, new RegExp(`charge on ${NEXT_BILLING_DATE} is not assured`));
+  assert.equal(allCalls.every((call) => call.method === 'GET'), true);
+  assert.equal(allCalls.length, 2);
+});
+
+test('#232 a different-date request against such a schedule is refused the same way', async () => {
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ schedule: SCHEDULE_ID })) },
+    { url: scheduleUrl, response: stripeResponse(legacyUpdatedSchedule()) },
+  ], {}, SECOND_OPERATION_ID, { preflight: false, nextBillingDate: '2026-09-20' });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'billing_date_schedule_will_not_invoice');
+  assert.equal(allCalls.every((call) => call.method === 'GET'), true);
+});
+
+test('#232 a repeated request for the same date recognizes the corrected shape and writes nothing', async () => {
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ schedule: SCHEDULE_ID })) },
+    { url: scheduleUrl, response: stripeResponse(updatedSchedule()) },
+    { url: pendingInvoiceItemsUrl, response: stripeResponse({ object: 'list', data: [], has_more: false }) },
+    { url: customerUrl, response: stripeResponse({ id: CUSTOMER_ID, balance: 0, invoice_credit_balance: {} }) },
+  ]);
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.scheduleId, SCHEDULE_ID);
+  assert.equal(response.body.nextBillingAt, TARGET);
+  assert.equal(allCalls.every((call) => call.method === 'GET'), true);
+});
+
+test('#232 a repeated request for a different date while the corrected schedule is attached is refused', async () => {
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ schedule: SCHEDULE_ID })) },
+    { url: scheduleUrl, response: stripeResponse(updatedSchedule()) },
+  ], {}, SECOND_OPERATION_ID, { preflight: false, nextBillingDate: '2026-09-20' });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'unsupported_subscription');
+  assert.match(response.body.message, /already has a Stripe schedule/);
+  assert.equal(allCalls.every((call) => call.method === 'GET'), true);
+});
+
+test('#232 a classic-mode subscription keeps proration none: Stripe invoices a classic anchor reset itself', async () => {
+  const classicSubscription = subscription({ billing_mode: CLASSIC_MODE });
+  const classicCreated = createdSchedule({ billing_mode: CLASSIC_MODE });
+  const classicUpdated = legacyUpdatedSchedule({ billing_mode: CLASSIC_MODE });
+  const { response, calls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(classicSubscription) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(classicCreated) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(classicUpdated) },
+  ]);
+
+  assert.equal(response.status, 200);
+  const updateForm = new URLSearchParams(calls[3].body);
+  assert.equal(updateForm.get('phases[2][billing_cycle_anchor]'), 'phase_start');
+  assert.equal(updateForm.get('phases[2][proration_behavior]'), 'none');
+});
+
+test('#232 a classic-mode readback with always_invoice on the renewal phase is rejected', async () => {
+  const { response } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ billing_mode: CLASSIC_MODE })) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule({ billing_mode: CLASSIC_MODE })) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(updatedSchedule({ billing_mode: CLASSIC_MODE })) },
+    { url: releaseUrl, method: 'POST', response: stripeResponse({ id: SCHEDULE_ID, status: 'released' }) },
+  ]);
+
+  assert.equal(response.status, 502);
+  assert.equal(response.body.reason, 'schedule_verification_failed');
+  assert.equal(response.body.problem, 'renewal_phase_would_not_invoice');
+  assert.match(response.body.message, /always_invoice instead of none/);
+});
+
+test('#232 a full-month move keeps proration none: the requested date is the subscription\'s own cycle boundary', async () => {
+  const fullMonthTarget = Date.UTC(2026, 9, 6, 12, 0, 0) / 1000;
+  const fullMonthPeriodEnd = Date.UTC(2026, 10, 6, 12, 0, 0) / 1000;
+  const fullMonthUpdated = createdSchedule({
+    metadata: {
+      autolander_billing_date_operation: OPERATION_ID,
+      autolander_billing_date_target: String(fullMonthTarget),
+      autolander_billing_date_coupon: COUPON_ID,
+    },
+    phases: [
+      phase(PERIOD_START, PERIOD_END),
+      phase(PERIOD_END, fullMonthTarget, {
+        discounts: [{ source: { type: 'coupon', coupon: COUPON_ID } }],
+      }),
+      phase(fullMonthTarget, fullMonthPeriodEnd, { billing_cycle_anchor: 'phase_start' }),
+    ],
+  });
+  const { response, calls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription()) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(createdSchedule()) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(fullMonthUpdated) },
+  ], {}, OPERATION_ID, { nextBillingDate: '2026-10-06' });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.nextBillingAt, fullMonthTarget);
+  assert.equal(response.body.normalBillingPeriodEndsAt, fullMonthPeriodEnd);
+  const updateForm = new URLSearchParams(calls[3].body);
+  assert.equal(updateForm.get('phases[1][end_date]'), String(fullMonthTarget));
+  assert.equal(updateForm.get('phases[2][proration_behavior]'), 'none');
+});
+
+test('#232 a subscription without a reported billing mode is refused before any Stripe write', async () => {
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ billing_mode: undefined })) },
+  ], {}, OPERATION_ID, { preflight: false });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'unsupported_subscription');
+  assert.match(response.body.message, /billing mode/);
+  assert.deepEqual(allCalls.map((call) => [call.method, call.url]), [['GET', subscriptionUrl]]);
+});
+
+test('#232 a multi-seat quantity is carried into every phase and the renewal phase still invoices', async () => {
+  const seats = 3;
+  const seatSubscription = subscription();
+  seatSubscription.items.data[0] = { ...seatSubscription.items.data[0], quantity: seats };
+  const withSeats = (schedule) => {
+    for (const entry of schedule.phases) entry.items[0] = { ...entry.items[0], quantity: seats };
+    return schedule;
+  };
+  const { response, calls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(seatSubscription) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(withSeats(createdSchedule())) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(withSeats(updatedSchedule())) },
+  ]);
+
+  assert.equal(response.status, 200);
+  const updateForm = new URLSearchParams(calls[3].body);
+  for (let index = 0; index < 3; index += 1) {
+    assert.equal(updateForm.get(`phases[${index}][items][0][quantity]`), String(seats));
+    assert.equal(updateForm.get(`phases[${index}][items][0][price]`), 'price_monthly39');
+  }
+  assert.equal(updateForm.get('phases[2][proration_behavior]'), 'always_invoice');
+});
+
+test('#232 a month-end renewal: the clamped month end is a full-month move, an earlier date is a short move', async () => {
+  const monthEndStart = Date.UTC(2026, 11, 31, 12, 0, 0) / 1000;
+  const monthEndRenewal = Date.UTC(2027, 0, 31, 12, 0, 0) / 1000;
+  const monthEndSubscription = subscription();
+  monthEndSubscription.items.data[0] = {
+    ...monthEndSubscription.items.data[0],
+    current_period_start: monthEndStart,
+    current_period_end: monthEndRenewal,
+  };
+  const monthEndCreated = createdSchedule({
+    current_phase: { start_date: monthEndStart, end_date: monthEndRenewal },
+    phases: [phase(monthEndStart, monthEndRenewal)],
+  });
+  const monthEndUpdated = (target, fullPeriodEnd, renewalProration) => createdSchedule({
+    current_phase: { start_date: monthEndStart, end_date: monthEndRenewal },
+    metadata: {
+      autolander_billing_date_operation: OPERATION_ID,
+      autolander_billing_date_target: String(target),
+      autolander_billing_date_coupon: COUPON_ID,
+    },
+    phases: [
+      phase(monthEndStart, monthEndRenewal),
+      phase(monthEndRenewal, target, {
+        discounts: [{ source: { type: 'coupon', coupon: COUPON_ID } }],
+      }),
+      phase(target, fullPeriodEnd, {
+        billing_cycle_anchor: 'phase_start',
+        proration_behavior: renewalProration,
+      }),
+    ],
+  });
+
+  // Jan 31 -> Feb 28 is the clamped one-month maximum, i.e. Stripe's own next
+  // cycle date for a Jan 31 anchor, so it is the full-month shape.
+  const clampedTarget = Date.UTC(2027, 1, 28, 12, 0, 0) / 1000;
+  const clampedPeriodEnd = Date.UTC(2027, 2, 28, 12, 0, 0) / 1000;
+  const clamped = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(monthEndSubscription) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(monthEndCreated) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(monthEndUpdated(clampedTarget, clampedPeriodEnd, 'none')) },
+  ], {}, OPERATION_ID, { nextBillingDate: '2027-02-28' });
+  assert.equal(clamped.response.status, 200);
+  assert.equal(clamped.response.body.nextBillingAt, clampedTarget);
+  assert.equal(clamped.response.body.normalBillingPeriodEndsAt, clampedPeriodEnd);
+  assert.equal(new URLSearchParams(clamped.calls[3].body).get('phases[2][proration_behavior]'), 'none');
+
+  // Jan 31 -> Feb 10 is a short move; its renewal phase ends Mar 10.
+  const shortTarget = Date.UTC(2027, 1, 10, 12, 0, 0) / 1000;
+  const shortPeriodEnd = Date.UTC(2027, 2, 10, 12, 0, 0) / 1000;
+  const short = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(monthEndSubscription) },
+    { url: defaultCouponUrl, response: stripeResponse(coupon()) },
+    { url: schedulesUrl, method: 'POST', response: stripeResponse(monthEndCreated) },
+    { url: scheduleUrl, method: 'POST', response: stripeResponse(monthEndUpdated(shortTarget, shortPeriodEnd, 'always_invoice')) },
+  ], {}, OPERATION_ID, { nextBillingDate: '2027-02-10' });
+  assert.equal(short.response.status, 200);
+  assert.equal(short.response.body.nextBillingAt, shortTarget);
+  assert.equal(short.response.body.normalBillingPeriodEndsAt, shortPeriodEnd);
+  const shortForm = new URLSearchParams(short.calls[3].body);
+  assert.equal(shortForm.get('phases[2][end_date]'), String(shortPeriodEnd));
+  assert.equal(shortForm.get('phases[2][proration_behavior]'), 'always_invoice');
+
+  // Past the clamped maximum is still refused.
+  const tooFar = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(monthEndSubscription) },
+  ], {}, OPERATION_ID, { preflight: false, nextBillingDate: '2027-03-01' });
+  assert.equal(tooFar.response.status, 409);
+  assert.equal(tooFar.response.body.reason, 'billing_date_too_far');
+});
+
+test('#232 an existing subscription discount is refused before any Stripe write, so it survives untouched', async () => {
+  const { response, allCalls } = await invoke([
+    { url: subscriptionUrl, response: stripeResponse(subscription({ discounts: [{ id: 'di_existing_loyalty' }] })) },
+  ], {}, OPERATION_ID, { preflight: false });
+
+  assert.equal(response.status, 409);
+  assert.equal(response.body.reason, 'unsupported_subscription');
+  assert.match(response.body.message, /discounts/);
+  assert.deepEqual(allCalls.map((call) => call.method), ['GET']);
 });
 
 test('the admin API preserves a safe backend Stripe diagnostic for the banner', async () => {
