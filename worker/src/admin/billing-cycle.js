@@ -1,11 +1,31 @@
 // Safe, admin-only billing-date realignment for simple monthly subscriptions.
 //
-// Flexible billing mode intentionally does not reset an anchor when a trial is
-// added, and AutoLander treats trialing subscriptions differently from paid
-// subscriptions. Instead, this creates a three-phase Stripe schedule:
+// AutoLander treats trialing subscriptions differently from paid ones, so a
+// trial is not used to move the date. Instead, this creates a three-phase
+// Stripe schedule:
 //   0. the already-paid current period, untouched;
-//   1. a short, 100%-discounted bridge to the requested renewal date;
+//   1. a short, free bridge to the requested renewal date;
 //   2. one normal monthly phase anchored at that requested date, then release.
+//
+// Phase 2 resets the billing cycle anchor (`billing_cycle_anchor=phase_start`).
+// Whether Stripe invoices that reset depends on the subscription's billing
+// mode (docs.stripe.com/billing/subscriptions/billing-mode/compare, "Cancel out
+// equivalent prorations on billing cycle anchor resets"). A classic
+// subscription is invoiced for the new period immediately. A flexible one is
+// not: with `proration_behavior=none` nothing is billed until a month after the
+// requested date (#232), and with `always_invoice` Stripe treats the free
+// bridge period as paid and bills only the days past it ($25.48 of $79.00 on a
+// 10-day move). It bills the full new period only when the reset comes with an
+// item change, so on a flexible subscription the bridge runs at quantity 0 and
+// phase 2 returns to the real quantity. Both results, and the full $79.00 on
+// 10-, 25- and 31-day moves with this shape, were measured on Stripe test
+// clocks (2026-12-15).
+//
+// When the bridge is exactly one month long the requested date is the
+// subscription's own cycle boundary and that renewal is the ordinary cycle
+// invoice, so the bridge keeps its quantity there. Short flexible moves are
+// limited to one seat: the AutoLander cloud reads a subscription's quantity as
+// its seats (and AI Studio credits), and can sell a seat during the bridge.
 //
 // The guards are deliberately narrow. If a subscription has an existing
 // schedule, discounts, multiple items, a cancellation, or special billing
@@ -73,6 +93,72 @@ function billingModeMatches(actual, expected) {
   const actualProration = actual.flexible?.proration_discounts || '';
   const expectedProration = expected.flexible?.proration_discounts || '';
   return actualProration === expectedProration;
+}
+
+function billingModeType(subscription) {
+  const type = subscription?.billing_mode?.type;
+  return type === 'classic' || type === 'flexible' ? type : '';
+}
+
+// Stripe always reports a licensed item's quantity; an absent one means 1. A
+// real 0 must stay 0: it is what the bridge carries.
+function itemQuantity(item) {
+  return Number(item?.quantity ?? 1);
+}
+
+// The quantity the bridge phase (P1) needs so that the renewal phase's anchor
+// reset bills the full new period on the requested date (see the file header).
+// Null when the billing mode is not reported: the invoice cannot be predicted,
+// so nothing is scheduled.
+function bridgeItemQuantity({ subscription, item, periodEnd, target }) {
+  const mode = billingModeType(subscription);
+  if (!mode) return null;
+  const isShortMove = target !== addUtcMonths(periodEnd, 1);
+  return mode === 'flexible' && isShortMove ? 0 : itemQuantity(item);
+}
+
+// A short flexible move runs the bridge at quantity 0, which is only safe on a
+// plan the cloud does not count by quantity. Returns '' when it is allowed.
+function multiSeatShortMoveReason({ subscription, item, periodEnd, target }) {
+  if (bridgeItemQuantity({ subscription, item, periodEnd, target }) !== 0) return '';
+  const metadata = subscription?.metadata || {};
+  const plan = text(metadata.plan || metadata.plan_code || metadata.planCode, 40).toUpperCase();
+  if (itemQuantity(item) === 1 && plan !== 'PRO_TEAM') return '';
+  return `This subscription has more than one seat or is a Dealer Plan, so a move shorter than one month cannot be billed correctly here. Choose ${utcDateOnly(addUtcMonths(periodEnd, 1))} (exactly one month after the current renewal), or move it in Stripe.`;
+}
+
+// Why a schedule would not bill the full normal price on the requested date, or
+// '' when it would. This is the check the verification helpers lacked: they
+// confirmed the phase shape but not that the anchor reset is actually billed.
+function renewalPhaseInvoiceProblem(phases, { target, bridgeQuantity }) {
+  const bridge = Array.isArray(phases) ? phases[1] : null;
+  const renewal = Array.isArray(phases) ? phases[2] : null;
+  if (!renewal || renewal.start_date !== target) {
+    return 'its renewal phase does not start on the requested date';
+  }
+  if (renewal.billing_cycle_anchor !== 'phase_start') {
+    return 'its renewal phase does not reset the billing cycle anchor on the requested date';
+  }
+  const proration = renewal.proration_behavior || 'unset';
+  if (bridgeQuantity === 0 && itemQuantity(bridge?.items?.[0]) !== 0) {
+    const outcome = proration === 'none'
+      ? 'which Stripe does not invoice'
+      : 'which Stripe invoices for only the extra days';
+    return `its free bridge keeps the paid quantity and its renewal phase resets the billing cycle anchor with proration_behavior ${proration}, ${outcome} on a flexible-mode subscription`;
+  }
+  if (proration !== 'none') {
+    return `its renewal phase uses proration_behavior ${proration} instead of none`;
+  }
+  return '';
+}
+
+function unsupportedBillingModeReason(subscription) {
+  if (billingModeType(subscription)) return '';
+  return 'Stripe did not report this subscription\'s billing mode (classic or flexible), so the invoice on the new billing date cannot be predicted. Move its billing date in Stripe.';
+}
+
+function scheduleWillNotInvoiceMessage(scheduleId, target, problem) {
+  return `An AutoLander billing-date schedule (${scheduleId}) is already attached, but ${problem}, so the normal charge on ${utcDateOnly(target)} is not assured. Review it in Stripe instead of moving the date again here.`;
 }
 
 export function parseDateOnly(value) {
@@ -310,10 +396,13 @@ function unsupportedSubscriptionReason(subscription, item) {
   if (
     !idOf(item.price)
     || !text(item.price?.currency, 20)
-    || !Number.isInteger(Number(item.quantity || 1))
-    || Number(item.quantity || 1) < 1
+    || !Number.isInteger(itemQuantity(item))
+    || itemQuantity(item) < 0
   ) {
     return 'This subscription item is not in a supported state.';
+  }
+  if (itemQuantity(item) === 0) {
+    return 'This subscription is at quantity 0, so it is billing nothing. An earlier billing-date schedule was probably released before its new date. Set the quantity back in Stripe first.';
   }
   return '';
 }
@@ -339,7 +428,7 @@ function unsupportedScheduleReason(schedule, subscription, period) {
     || schedule.current_phase?.end_date !== period.end
     || phaseItems.length !== 1
     || phasePriceId !== subscriptionPriceId
-    || Number(item.quantity || 1) !== Number(period.primary?.quantity || 1)
+    || itemQuantity(item) !== itemQuantity(period.primary)
   ) {
     return 'Stripe returned a schedule that does not exactly mirror the current subscription period.';
   }
@@ -480,14 +569,14 @@ function appendPhase(params, index, {
   discountCouponId: couponId,
   anchor,
   settings,
-  prorationBehavior = 'none',
+  quantity = itemQuantity(item),
 }) {
   const prefix = `phases[${index}]`;
   params.append(`${prefix}[start_date]`, String(start));
   if (Number.isInteger(end)) params.append(`${prefix}[end_date]`, String(end));
   params.append(`${prefix}[items][0][price]`, idOf(item.price));
-  params.append(`${prefix}[items][0][quantity]`, String(Number(item.quantity || 1)));
-  params.append(`${prefix}[proration_behavior]`, prorationBehavior);
+  params.append(`${prefix}[items][0][quantity]`, String(quantity));
+  params.append(`${prefix}[proration_behavior]`, 'none');
   if (anchor) params.append(`${prefix}[billing_cycle_anchor]`, anchor);
   appendBillingSettings(params, prefix, settings);
   appendMetadata(params, `${prefix}[metadata]`, metadata);
@@ -505,6 +594,7 @@ function scheduleUpdateForm({
   fullPeriodEnd,
   couponId,
   operationId,
+  bridgeQuantity,
 }) {
   const phase = schedule.phases[0];
   const phaseAnchor = ['automatic', 'phase_start'].includes(phase?.billing_cycle_anchor)
@@ -523,8 +613,8 @@ function scheduleUpdateForm({
   params.append('metadata[autolander_billing_date_operation]', operationId);
   params.append('metadata[autolander_billing_date_target]', String(target));
   params.append('metadata[autolander_billing_date_coupon]', couponId);
-  // This applies to modifying the current phase. Each future phase also carries
-  // `none`, so no surprise prorations are created at either transition.
+  // This applies to modifying the current phase. Every phase also carries `none`
+  // so that no proration is created when it starts.
   params.append('proration_behavior', 'none');
   appendBillingSettings(params, 'default_settings', settings);
 
@@ -539,20 +629,25 @@ function scheduleUpdateForm({
     anchor: phaseAnchor,
     settings,
   });
-  // P1: a short active bridge from the normal renewal to the selected day. The
-  // one-time 100% coupon waives its invoice without changing account access.
+  // P1: a short active bridge from the normal renewal to the selected day, free
+  // without changing account access. On a short flexible move it runs at
+  // quantity 0 (see bridgeItemQuantity) and must NOT carry the coupon: a $0
+  // invoice does not use up a one-time coupon, so it would stay on the
+  // subscription and waive a later month if the move ended early. Every other
+  // bridge keeps its quantity and the one-time 100% coupon waives its invoice.
   appendPhase(params, 1, {
     start: period.end,
     end: target,
     item,
     metadata: phaseMetadata,
-    discountCouponId: couponId,
+    discountCouponId: bridgeQuantity === 0 ? '' : couponId,
     anchor: 'automatic',
     settings,
+    quantity: bridgeQuantity,
   });
-  // P2: one normal monthly phase. `phase_start` deliberately changes the anchor
-  // even for flexible-mode subscriptions; release then leaves the subscription
-  // recurring normally on its new day.
+  // P2: one normal monthly phase at the real quantity. `phase_start` moves the
+  // anchor to the requested date and bills the full month there. Release then
+  // leaves the subscription recurring normally on its new day.
   appendPhase(params, 2, {
     start: target,
     end: fullPeriodEnd,
@@ -683,18 +778,26 @@ function phaseSettingsMatch(phase, defaults, settings) {
   );
 }
 
-function phaseItemMatches(phase, expectedItem) {
+function phaseItemMatches(phase, expectedItem, quantity = itemQuantity(expectedItem)) {
   const items = Array.isArray(phase?.items) ? phase.items : [];
   if (items.length !== 1) return false;
   const actual = items[0];
   return Boolean(
     firstId(actual?.price, actual?.plan) === idOf(expectedItem?.price)
-    && Number(actual?.quantity || 1) === Number(expectedItem?.quantity || 1)
+    && itemQuantity(actual) === quantity
     && metadataMatches(actual?.metadata, expectedItem?.metadata)
     && !activeBillingThresholds(actual?.billing_thresholds)
     && !activeDiscounts(actual?.discounts)
     && !nonEmptyArray(actual?.tax_rates)
   );
+}
+
+// The bridge is free exactly one way: quantity 0 with no coupon, or the paid
+// quantity under the one-time grace coupon.
+function bridgeMatches(bridge, expectedItem, quantity, couponId) {
+  const expectedDiscounts = quantity === 0 ? [] : [{ coupon: couponId }];
+  return phaseItemMatches(bridge, expectedItem, quantity)
+    && sameDiscountConfiguration(bridge?.discounts, expectedDiscounts);
 }
 
 function hasUnexpectedRouting(value) {
@@ -737,6 +840,7 @@ function updatedScheduleMatches(
     fullPeriodEnd,
     couponId,
     operationId,
+    bridgeQuantity,
   },
 ) {
   const phases = Array.isArray(schedule?.phases) ? schedule.phases : [];
@@ -752,7 +856,6 @@ function updatedScheduleMatches(
     : {};
   const defaults = schedule?.default_settings || {};
   const settings = billingSettings(null, subscription);
-  const bridgeDiscounts = discountConfiguration(bridge?.discounts);
   return Boolean(
     schedule?.status === 'active'
     && schedule?.id === sourceSchedule?.id
@@ -771,8 +874,6 @@ function updatedScheduleMatches(
     && bridge?.start_date === period.end
     && bridge?.end_date === target
     && bridge?.billing_cycle_anchor === 'automatic'
-    && bridgeDiscounts?.length === 1
-    && bridgeDiscounts[0] === `coupon:${couponId}`
     && renewal?.start_date === target
     && renewal?.end_date === fullPeriodEnd
     && renewal?.billing_cycle_anchor === 'phase_start'
@@ -781,8 +882,13 @@ function updatedScheduleMatches(
     && !defaultsHaveUnexpectedBillingOverrides(defaults)
     && phaseSettingsMatch({}, defaults, settings)
     && phases.every((phase) => !phaseHasUnexpectedBillingOverrides(phase))
-    && phases.every((phase) => phase?.proration_behavior === 'none')
-    && phases.every((phase) => phaseItemMatches(phase, period.primary))
+    && paid?.proration_behavior === 'none'
+    && bridge?.proration_behavior === 'none'
+    && Number.isInteger(bridgeQuantity)
+    && !renewalPhaseInvoiceProblem(phases, { target, bridgeQuantity })
+    && phaseItemMatches(paid, period.primary)
+    && bridgeMatches(bridge, period.primary, bridgeQuantity, couponId)
+    && phaseItemMatches(renewal, period.primary)
     && phases.every((phase) => metadataMatches(phase?.metadata, phaseMetadata))
     && sameDiscountConfiguration(paid?.discounts, originalPhase?.discounts)
     && sameDiscountConfiguration(renewal?.discounts, originalPhase?.discounts)
@@ -790,7 +896,12 @@ function updatedScheduleMatches(
   );
 }
 
-function managedBillingScheduleMatches(
+// The structural part of recognizing a schedule this tool wrote for the given
+// subscription and target. It deliberately does not judge the bridge's quantity
+// or the renewal phase's proration behavior: readManagedBillingSchedule adds
+// renewalPhaseInvoiceProblem on top, and uses the gap between the two to report
+// an earlier schedule that has the shape but will not charge on its date.
+function managedBillingScheduleShapeMatches(
   schedule,
   { subscription, period, target, fullPeriodEnd, couponId, operationId },
 ) {
@@ -803,7 +914,6 @@ function managedBillingScheduleMatches(
   const expectedMetadata = subscription?.metadata && typeof subscription.metadata === 'object'
     ? subscription.metadata
     : {};
-  const bridgeDiscounts = discountConfiguration(bridge?.discounts);
   const currentPhaseMatchesSubscription = (
     schedule?.current_phase?.start_date === period.start
     && schedule?.current_phase?.end_date === period.end
@@ -838,27 +948,36 @@ function managedBillingScheduleMatches(
     && !defaultsHaveUnexpectedBillingOverrides(defaults)
     && phaseSettingsMatch({}, defaults, settings)
     && phases.every((phase) => !phaseHasUnexpectedBillingOverrides(phase))
-    && phases.every((phase) => phase?.proration_behavior === 'none')
-    && phases.every((phase) => phaseItemMatches(phase, period.primary))
+    && paid?.proration_behavior === 'none'
+    && bridge?.proration_behavior === 'none'
+    && ['none', 'create_prorations', 'always_invoice'].includes(renewal?.proration_behavior)
+    && phaseItemMatches(paid, period.primary)
+    && [0, itemQuantity(period.primary)].some((quantity) => bridgeMatches(bridge, period.primary, quantity, couponId))
+    && phaseItemMatches(renewal, period.primary)
     && phases.every((phase) => metadataMatches(phase?.metadata, expectedMetadata))
     && sameDiscountConfiguration(paid?.discounts, [])
-    && bridgeDiscounts?.length === 1
-    && bridgeDiscounts[0] === `coupon:${couponId}`
     && sameDiscountConfiguration(renewal?.discounts, [])
     && phases.every((phase) => phaseSettingsMatch(phase, defaults, settings))
   );
 }
 
+// Reads the schedule attached to a subscription and classifies it:
+//   managed - this tool's schedule, and it will invoice on its target date;
+//   legacy  - this tool's schedule by shape and metadata, but it will not bill
+//             the full price on the target date (the pre-#232 shape on a
+//             flexible-mode subscription). Reported, never modified here.
+//   neither - someone else's schedule.
 async function readManagedBillingSchedule(key, subscription, period, couponId) {
+  const none = { managed: null, legacy: null, error: null };
   const scheduleId = idOf(subscription?.schedule);
-  if (!scheduleId) return { managed: null, error: null };
+  if (!scheduleId) return none;
   const read = await stripeRequest(
     key,
     `/subscription_schedules/${encodeURIComponent(scheduleId)}`,
   );
   if (!read.ok) {
     return {
-      managed: null,
+      ...none,
       error: stripeError(read, 'Stripe could not retrieve the existing billing-date schedule.', {
         reason: 'billing_date_schedule_read_failed',
         stage: 'existing schedule read',
@@ -872,23 +991,39 @@ async function readManagedBillingSchedule(key, subscription, period, couponId) {
   );
   const target = Number(schedule?.metadata?.autolander_billing_date_target);
   if (!operationId || !Number.isInteger(target) || !couponId) {
-    return { managed: null, error: null };
+    return none;
   }
   const fullPeriodEnd = addUtcMonths(target, 1);
-  if (!managedBillingScheduleMatches(schedule, {
+  // Measured from the paid phase, not from the subscription's current period: a
+  // full-month bridge becomes the current period once it starts.
+  const bridgeQuantity = bridgeItemQuantity({
+    subscription,
+    item: period.primary,
+    periodEnd: Number(schedule?.phases?.[0]?.end_date),
+    target,
+  });
+  const options = {
     subscription,
     period,
     target,
     fullPeriodEnd,
     couponId,
     operationId,
-  })) {
-    return { managed: null, error: null };
+    bridgeQuantity,
+  };
+  if (!managedBillingScheduleShapeMatches(schedule, options)) {
+    return none;
+  }
+  const problem = Number.isInteger(bridgeQuantity)
+    ? renewalPhaseInvoiceProblem(schedule.phases, options)
+    : 'its billing mode is not reported, so the invoice on the new date cannot be predicted';
+  if (problem) {
+    return { ...none, legacy: { schedule, target, problem } };
   }
 
   return {
+    ...none,
     managed: { schedule, target, fullPeriodEnd },
-    error: null,
   };
 }
 
@@ -1263,6 +1398,13 @@ export async function handleBillingStatus(_request, url, env) {
   if (subscription?.status === 'active' && subscription?.schedule && hasSimpleCurrentItem) {
     const existing = await readManagedBillingSchedule(key, subscription, period, graceCouponId);
     if (existing.error) return existing.error;
+    if (existing.legacy) {
+      return unsupportedBillingStatus(scheduleWillNotInvoiceMessage(
+        existing.legacy.schedule.id,
+        existing.legacy.target,
+        existing.legacy.problem,
+      ));
+    }
     if (existing.managed) {
       const customerId = idOf(subscription.customer);
       if (!customerId) {
@@ -1359,7 +1501,8 @@ export async function handleBillingStatus(_request, url, env) {
     if (!hasSimpleCurrentItem) {
       return unsupportedBillingStatus('Only a simple subscription with one current monthly item can be adjusted here.');
     }
-    const reason = unsupportedSubscriptionReason(subscription, period.primary);
+    const reason = unsupportedSubscriptionReason(subscription, period.primary)
+      || unsupportedBillingModeReason(subscription);
     if (reason) return unsupportedBillingStatus(reason);
 
     const customerId = idOf(subscription.customer);
@@ -1466,6 +1609,19 @@ export async function handleBillingDateSchedule(request, env) {
   if (subscription.schedule) {
     const existing = await readManagedBillingSchedule(key, subscription, period, couponId);
     if (existing.error) return existing.error;
+    if (existing.legacy) {
+      // A second request for the same (or another) date must not report
+      // success on the strength of a schedule that will not charge on it.
+      return result(409, errorBody(
+        'billing_date_schedule_will_not_invoice',
+        scheduleWillNotInvoiceMessage(
+          existing.legacy.schedule.id,
+          existing.legacy.target,
+          existing.legacy.problem,
+        ),
+        { scheduleId: existing.legacy.schedule.id },
+      ));
+    }
     if (existing.managed?.target === target) {
       const customerId = idOf(subscription.customer);
       if (!customerId) {
@@ -1508,8 +1664,13 @@ export async function handleBillingDateSchedule(request, env) {
     ));
   }
 
-  const subscriptionReason = unsupportedSubscriptionReason(subscription, period.primary);
+  const subscriptionReason = unsupportedSubscriptionReason(subscription, period.primary)
+    || unsupportedBillingModeReason(subscription);
   if (subscriptionReason) return result(409, errorBody('unsupported_subscription', subscriptionReason));
+  const move = { subscription, item: period.primary, periodEnd: period.end, target };
+  const multiSeatReason = multiSeatShortMoveReason(move);
+  if (multiSeatReason) return result(409, errorBody('billing_date_multi_seat_short_move', multiSeatReason));
+  const bridgeQuantity = bridgeItemQuantity(move);
 
   const customerId = idOf(subscription.customer);
   if (!customerId) {
@@ -1591,6 +1752,7 @@ export async function handleBillingDateSchedule(request, env) {
     fullPeriodEnd,
     couponId,
     operationId,
+    bridgeQuantity,
   };
   let update = await idempotentMutation(() => stripeRequest(
     key,
@@ -1605,6 +1767,7 @@ export async function handleBillingDateSchedule(request, env) {
         fullPeriodEnd,
         couponId,
         operationId,
+        bridgeQuantity,
       }),
       idempotencyKey: `${scheduleOperationKey}:update`,
     },
@@ -1648,12 +1811,23 @@ export async function handleBillingDateSchedule(request, env) {
 
   if (!updatedScheduleMatches(update.body, matchOptions)) {
     const released = await releaseSchedule(key, schedule.id, `${scheduleOperationKey}:rollback`);
+    // Name the money problem when there is one: a schedule whose renewal phase
+    // would not invoice on the requested date is the failure this tool exists
+    // to prevent, and must not be reported as a generic shape mismatch.
+    const invoiceProblem = renewalPhaseInvoiceProblem(update.body?.phases, matchOptions);
+    const problem = invoiceProblem
+      ? `Stripe returned a billing schedule that would not charge on the requested date: ${invoiceProblem}.`
+      : 'Stripe returned an unexpected billing schedule.';
     return result(502, errorBody(
       released ? 'schedule_verification_failed' : 'schedule_rollback_failed',
       released
-        ? 'Stripe returned an unexpected billing schedule. The schedule was released, but active-phase changes can persist; review the subscription in Stripe before retrying.'
-        : 'Stripe returned an unexpected billing schedule and it could not be released. Review the subscription in Stripe immediately.',
-      { scheduleId: schedule.id, stage: 'schedule verification' },
+        ? `${problem} The schedule was released, but active-phase changes can persist; review the subscription in Stripe before retrying.`
+        : `${problem} It could not be released. Review the subscription in Stripe immediately.`,
+      {
+        scheduleId: schedule.id,
+        stage: 'schedule verification',
+        ...(invoiceProblem ? { problem: 'renewal_phase_would_not_invoice' } : {}),
+      },
     ));
   }
 
