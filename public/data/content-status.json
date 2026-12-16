@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2268,8 +2268,8 @@
       ],
       "description": "Free car sales leads for dealers and salespeople: eight sources ranked by time, exclusivity and buyer readiness, with a first step for each this week.",
       "suggestedOrder": 88,
-      "status": "draft",
-      "publishedAt": null,
+      "status": "published",
+      "publishedAt": "2026-12-16",
       "siloOrder": 5,
       "cluster": null,
       "clusterLabel": null,

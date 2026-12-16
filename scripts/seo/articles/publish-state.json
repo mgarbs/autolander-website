@@ -364,8 +364,8 @@
     "publishedAt": "2026-12-15"
   },
   "free-car-sales-leads": {
-    "status": "draft",
-    "publishedAt": null
+    "status": "published",
+    "publishedAt": "2026-12-16"
   },
   "tax-refund-season-used-car-dealers": {
     "status": "draft",
