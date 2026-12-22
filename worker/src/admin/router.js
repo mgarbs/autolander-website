@@ -8,7 +8,9 @@ import { handleAnalyticsProxy } from './analytics.js';
 import {
   handleSupportAdjustmentCandidates,
   handleSupportCreditGrant,
+  handleSupportCreditRollback,
   handleSupportDiscount,
+  handleSupportExtraPosts,
   proxySupportAdjustments,
 } from './support-adjustments.js';
 import {
@@ -129,6 +131,19 @@ export async function handleAdmin(request, env, corsHeaders, _ctx) {
 
   if (path === '/admin/support-adjustments/discount' && request.method === 'POST') {
     const result = await handleSupportDiscount(request, env);
+    return jsonResponse(result.body, result.status, corsHeaders);
+  }
+
+  // #229 Remove credits and #222 Extra posts today: dry-run unless apply === true,
+  // and the same exact-Origin gate as the login email writes (both change what a
+  // dealer has: credits taken away, posts allowed today).
+  if (path === '/admin/support-adjustments/credits-rollback' && request.method === 'POST') {
+    const result = adminWriteOriginAllowed(request, env) ? await handleSupportCreditRollback(request, env, auth) : originRefused();
+    return jsonResponse(result.body, result.status, corsHeaders);
+  }
+
+  if (path === '/admin/support-adjustments/extra-posts' && request.method === 'POST') {
+    const result = adminWriteOriginAllowed(request, env) ? await handleSupportExtraPosts(request, env, auth) : originRefused();
     return jsonResponse(result.body, result.status, corsHeaders);
   }
 

@@ -662,6 +662,7 @@ Follow Meta’s current Terms and the eligibility and limits displayed in the ac
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [Facebook Marketplace inventory sync & feed](https://autolander.ai/facebook-marketplace-inventory-sync/)
 - [Facebook Marketplace auto poster pricing](https://autolander.ai/facebook-marketplace-auto-poster-pricing/)
+- [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -2176,6 +2177,7 @@ Yes. When a car is marked sold or drops out of the feed, AutoLander removes the 
 - [Selling RVs and campers on Facebook Marketplace](https://autolander.ai/guide/sell-rvs-on-facebook-marketplace/)
 - [How long it takes to sell a car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Should you boost a Facebook Marketplace car listing](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
+- [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 - [Q4 used car sales playbook for Facebook Marketplace](https://autolander.ai/blog/q4-used-car-sales-facebook-marketplace/)
 
 ---
@@ -2666,6 +2668,7 @@ We keep a working list of [27 dealership marketing ideas](https://autolander.ai/
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
 - [Dealership reviews and AI recommendations: volume, recency and what the words say](https://autolander.ai/aeo-geo/dealership-reviews-ai-recommendations/)
 - [AEO vs SEO for car dealers: what changes and what stays the same](https://autolander.ai/aeo-geo/aeo-vs-seo-for-car-dealers/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 - [What high gas prices mean for car dealers, new and used](https://autolander.ai/blog/high-gas-prices-car-dealers/)
 - [What a Fed rate hike means for car dealers, new and used](https://autolander.ai/blog/fed-rate-hike-car-dealers/)
 - [Q4 used car sales playbook for Facebook Marketplace](https://autolander.ai/blog/q4-used-car-sales-facebook-marketplace/)
@@ -2769,6 +2772,7 @@ Nearly all of them — Marketplace coverage, photo upgrades, response speed and 
 - [How to sell cars online as a small dealership](https://autolander.ai/guide/sell-cars-online-small-dealership/)
 - [Buy here pay here marketing plays that actually work](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -2838,7 +2842,7 @@ Free means no invoice. Each of these costs hours instead. Craigslist is left off
 - Your own website. Every vehicle page needs the price, the photos and one obvious way to text the store.
 - Past customers and referrals. A text at a trade-in or anniversary moment costs nothing and reaches people who already bought from you. Contact only those who agreed to hear from you.
 - The service drive. A customer facing a large repair bill on an older vehicle is a buyer with a trade.
-- More sources to add once these are running. Orphan owners, community groups and the rare free listing site are slower free car sales leads, and each needs its own weekly routine.
+- More sources to add once these are running. Orphan owners, community groups and the rare free listing site are slower [free car sales leads](https://autolander.ai/guide/free-car-sales-leads/), and each needs its own weekly routine.
 
 ## How do you generate leads as a car salesman?
 
@@ -2997,6 +3001,7 @@ Lead management belongs in your CRM. AutoLander is a desktop app for the listing
 - [Facebook Marketplace assistant](https://autolander.ai/facebook-marketplace-assistant/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [Meta Muse for car salesmen: the rep’s guide to using it well](https://autolander.ai/compare/meta-muse-for-car-salesmen/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -5155,7 +5160,7 @@ AI Visibility, the AEO and GEO service for car dealers, comes from AutoLander LL
 
 Source: https://autolander.ai/blog/  
 Author: The AutoLander team  
-Updated: December 7, 2026
+Updated: December 16, 2026
 
 Practical guidance for dealership teams that publish, merchandise, and market vehicle inventory. Start with the latest posts, or browse every published guide by topic.
 
@@ -5180,6 +5185,7 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [Selling RVs on Facebook Marketplace: A Dealer Guide](https://autolander.ai/guide/sell-rvs-on-facebook-marketplace/)
 - [How Long Does It Take to Sell a Car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Boost a Facebook Marketplace Listing? When It’s Worth It](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
+- [Can Car Dealers Post on Facebook Marketplace? 2027 Rules](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 
 ## Guides and playbooks: Photos & merchandising
 
@@ -5204,6 +5210,7 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [How to Sell Cars Online as a Small Dealership (2026)](https://autolander.ai/guide/sell-cars-online-small-dealership/)
 - [Buy Here Pay Here Marketing: What Actually Works](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [Aged Inventory at a Car Dealership: The 30/45/60 Playbook](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
+- [Free Car Sales Leads: 8 Sources for Dealers and Salespeople](https://autolander.ai/guide/free-car-sales-leads/)
 
 ## Guides and playbooks: Facebook’s new seller tools
 
@@ -6178,7 +6185,7 @@ The segments whose buyers never left: work trucks, cargo vans, and utility vehic
 - [Selling RVs and campers on Facebook Marketplace](https://autolander.ai/guide/sell-rvs-on-facebook-marketplace/)
 - [How long it takes to sell a car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Should you boost a Facebook Marketplace car listing](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
-- [How to post a car on Facebook Marketplace as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/)
+- [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -6264,8 +6271,8 @@ Demand builds through late winter, peaks through spring and early summer, and th
 - [Safest Facebook Marketplace auto poster](https://autolander.ai/safest-facebook-marketplace-auto-poster/)
 - [How long it takes to sell a car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Should you boost a Facebook Marketplace car listing](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
+- [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 - [How to post a car on Facebook Marketplace as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/)
-- [Best time to post cars on Facebook Marketplace (2026 data)](https://autolander.ai/guide/best-time-to-post-cars-on-facebook-marketplace/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -6363,9 +6370,9 @@ Dealers certainly bet on trucks: across 17,778 posts in [AutoLander’s 2026 Mar
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Safest Facebook Marketplace auto poster](https://autolander.ai/safest-facebook-marketplace-auto-poster/)
 - [Should you boost a Facebook Marketplace car listing](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
+- [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 - [How to post a car on Facebook Marketplace as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/)
 - [Best time to post cars on Facebook Marketplace (2026 data)](https://autolander.ai/guide/best-time-to-post-cars-on-facebook-marketplace/)
-- [Facebook Marketplace car listing limits for dealers](https://autolander.ai/guide/facebook-marketplace-car-listing-limits/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -6458,10 +6465,10 @@ Because reach was never your constraint — conversion was. A boost multiplies v
 - [How to sell cars on Facebook Marketplace](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Safest Facebook Marketplace auto poster](https://autolander.ai/safest-facebook-marketplace-auto-poster/)
+- [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
 - [How to post a car on Facebook Marketplace as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/)
 - [Best time to post cars on Facebook Marketplace (2026 data)](https://autolander.ai/guide/best-time-to-post-cars-on-facebook-marketplace/)
 - [Facebook Marketplace car listing limits for dealers](https://autolander.ai/guide/facebook-marketplace-car-listing-limits/)
-- [Why Facebook Marketplace removes car listings (and how to fix it)](https://autolander.ai/guide/facebook-marketplace-car-listing-removed/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -7622,8 +7629,8 @@ Facebook Marketplace, because it is free and full of local, in-market buyers. Th
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [Buy here pay here marketing plays that actually work](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 - [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
-- [Used car dealership advertising on a budget: the $0-first ladder](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -7723,9 +7730,9 @@ More important than in any other segment of car retail, because your customers a
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 - [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
 - [Used car dealership advertising on a budget: the $0-first ladder](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/)
-- [How to price used cars competitively (price-to-market)](https://autolander.ai/guide/how-to-price-used-cars-competitively/)
 - [What high gas prices mean for car dealers, new and used](https://autolander.ai/blog/high-gas-prices-car-dealers/)
 - [What a Fed rate hike means for car dealers, new and used](https://autolander.ai/blog/fed-rate-hike-car-dealers/)
 - [Q4 used car sales playbook for Facebook Marketplace](https://autolander.ai/blog/q4-used-car-sales-facebook-marketplace/)
@@ -7820,7 +7827,7 @@ One graceful exit after the cadence runs out: "Sounds like the timing isn’t ri
 - [How to sell cars online as a small dealership](https://autolander.ai/guide/sell-cars-online-small-dealership/)
 - [Buy here pay here marketing plays that actually work](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
-- [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 - [What a Fed rate hike means for car dealers, new and used](https://autolander.ai/blog/fed-rate-hike-car-dealers/)
 
 ---
@@ -8229,10 +8236,10 @@ Only as the last step. Paid attention on a mispriced or badly photographed listi
 - [Car dealership marketing ideas that sell cars](https://autolander.ai/guide/car-dealership-marketing-ideas/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 - [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
 - [Used car dealership advertising on a budget: the $0-first ladder](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/)
 - [How to price used cars competitively (price-to-market)](https://autolander.ai/guide/how-to-price-used-cars-competitively/)
-- [Google Business Profile setup for car dealerships, field by field](https://autolander.ai/guide/google-business-profile-for-car-dealers/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
@@ -15937,6 +15944,323 @@ It depends on the provider and the fix. A robots.txt edit is small, while a vehi
 
 ---
 AutoLander: AEO and GEO for car dealers. https://autolander.ai/aeo-geo-for-car-dealers/
+
+
+---
+
+# Free car sales leads: eight sources that cost time instead of money
+
+> Free car sales leads for dealers and salespeople: eight sources ranked by time, exclusivity and buyer readiness, with a first step for each this week.
+
+Source: https://autolander.ai/guide/free-car-sales-leads/  
+Author: Michael Garber, Co-founder, AutoLander  
+Published: December 16, 2026  
+Updated: December 16, 2026
+
+**Short answer:** Free car sales leads come from eight places that cost hours instead of dollars: your own inventory on Facebook Marketplace, past customers, referrals, service customers, orphan owners, your Google Business Profile, free listing sites and local community groups. The best ones are people who already picked one of your cars or already know you. Free does not mean effortless: each source takes steady weekly time, and none is guaranteed to produce a sale. Start with the listings, because a buyer who messages about a specific vehicle is the most ready buyer you can reach without paying for the introduction.
+
+## Where do free car sales leads come from?
+
+Free car sales leads come from two groups of people: shoppers who find one of your vehicles on a channel that costs nothing to list on, and people who already know you or your store. Facebook Marketplace is the main example of the first group. Past customers, service customers, referrals and orphan owners make up the second.
+
+This guide ranks eight sources for a US independent dealer or an individual salesperson. The ranking is our judgment, based on three things you can check for yourself: how exclusive the lead is (did anyone else get the same name), how ready the person is to buy (did they pick a specific car, or only raise a hand), and how many hours a week the source takes. Nothing here is a promise of results. A free source that nobody works produces nothing, and a well-worked one can still have a slow month.
+
+Your own website is a free source too. It is left out of the ranking because few buyers find it cold: the other sources send them there to check the car, the price and the store.
+
+The broad playbook is in our guide on [how to get car sales leads](https://autolander.ai/guide/car-sales-leads/). This page stays on one question: which leads cost time instead of money, and where the first hour should go.
+
+## Free car sales leads compared: time, exclusivity and readiness
+
+Ranked from the source we would work first to the one we would work last. “Exclusive” means nobody sold the same name to another store. Time figures are working estimates.
+
+| Rank and source | Weekly time | How exclusive | How ready to buy |
+| --- | --- | --- | --- |
+| 1. Your inventory on Facebook Marketplace | Daily: posting, price changes, sold removal and replies | Nobody resold the lead, but the buyer usually messages several sellers | High. They picked a specific vehicle at a stated price |
+| 2. Past customers | One to two hours of calls and texts | Yours, once the store agrees you may contact them | Mixed. Most are not shopping today |
+| 3. Referrals | Minutes per delivery, plus follow-up | Yours | High when one arrives. Someone they trust sent them |
+| 4. Service customers | Two or three short visits to the service lane | Shared with any salesperson who does the same | Mixed. A large repair estimate changes the math |
+| 5. Orphan owners | About an hour until the list is worked | Yours once the manager assigns them | Low to mixed. Often nobody has called since the sale |
+| 6. Google Business Profile | An afternoon to build, then 30 minutes | The store’s. Calls go to the store line | Medium. They chose a store before a car |
+| 7. Free listing sites | Setup per site, then daily upkeep | Depends on the site. Shoppers compare every store nearby | High on the vehicle, low on loyalty |
+| 8. Community groups | 15 minutes a day of being useful | Yours, and slow | Low most days |
+
+_Ratings are our judgment, not measured rates. Your market, inventory and follow-up will move every row._
+
+## The eight free lead sources, ranked
+
+For each one: what it is, what it takes, what kind of lead you get, and the first step to take this week.
+
+1. **Your own inventory on Facebook Marketplace** — Vehicle listings posted from a personal profile are free, and the people who reply have already filtered by price and distance and opened one specific car. That makes these the most buyer-ready leads on this list. No vendor resold the name, although the same shopper is usually messaging other sellers too. The time cost is daily: a unit takes ten to fifteen minutes to post well by hand, and prices and sold cars need upkeep. Meta also limits how many listings an account can create, and the limits an account shows can differ and change, as our guide to [Marketplace listing limits](https://autolander.ai/guide/facebook-marketplace-car-listing-limits/) explains. First step this week: check the limit your own account shows, list your freshest units inside it with real prices and full photos, then answer every message the same day.
+2. **Past customers** — Everyone who bought from you is a lead nobody else can buy. Most are not shopping today, and the call keeps you the first name they think of when they are. Plan one to two hours a week. A salesperson should confirm with the manager which sold customers they may contact and how to log it. Check the store’s do-not-contact list first, and text only customers who agreed to texts. First step this week: pull your last 25 deliveries and send each a short check-in that asks how the vehicle is doing. The delivery-anniversary text in our [follow-up templates](https://autolander.ai/guide/car-sales-follow-up-templates/) is a starting point. Change the opening line for recent buyers.
+3. **Referrals** — A referral comes to you alone, with trust already attached, which makes it the easiest first conversation on this list. It is also the least predictable, because nobody can schedule one. The work takes minutes per delivery: ask, and thank people when a name comes in. If your store pays a referral thank-you, offer it only where your state allows it. First step this week: ask for a referral at your next delivery and write down the answer.
+4. **Service customers** — If your store has a service department, people who already trust it with their car walk in every day. A customer looking at a large repair estimate on an older vehicle has a reason to hear what it is worth in trade. These leads are shared with any other salesperson who makes the same effort, and readiness swings from none to today. Plan two or three short visits to the service lane a week. First step this week: introduce yourself to each service advisor, so they know who to send a customer to.
+5. **Orphan owners** — Orphan owners are customers whose salesperson has left the store. They are in the system, and often nobody has contacted them since. The store owns those records, so this source starts with the manager: ask for a list and for permission to work it. Once assigned, the names are yours. Expect about an hour a week and low readiness. Check the store’s do-not-contact list first, and text only customers who agreed to texts. First step this week: ask for 30 orphan owners from two to four years back.
+6. **Google Business Profile** — A Google Business Profile is the free listing that appears when someone searches your store’s name or looks for a dealer nearby. It produces calls and direction requests from people who chose a store before they chose a car, and those leads belong to the store. Building it takes an afternoon, and reviews and photos take about 30 minutes a week after that. A salesperson cannot own the profile, but reviews that mention you by name send people to you. First step this week: follow the build in our [Google Business Profile guide](https://autolander.ai/guide/google-business-profile-for-car-dealers/), then ask every delivery for a review.
+7. **Free listing sites** — Free listing sites for dealers are scarce. Craigslist is not one of them: its [posting fee page](https://www.craigslist.org/about/help/posting_fees) lists $5 per dealer vehicle post in the US as of December 2026. NIADA [reported in November 2026](https://niada.com/dashboard/cars-com-launches-free-self-service-listing-package-for-independent-dealers/) that Cars.com launched Marketplace Starter, a free self-service plan for independent dealers that lists the whole inventory and includes up to 10 leads a month, with an option to upgrade for more leads. We have not confirmed those terms on Cars.com’s own pages, so check eligibility and limits with Cars.com. Leads from listing sites are about a specific car, from shoppers comparing every store nearby, and each site adds setup and daily upkeep. First step this week: read our rundown of [free places to advertise used cars](https://autolander.ai/guide/free-places-to-advertise-used-cars/), which predates the Cars.com plan, and add one channel.
+8. **Community groups** — Local Facebook groups, neighborhood apps and hobby groups for trucks or off-road vehicles are full of people who will need a car eventually. This is the slowest source here: the leads are yours, and few are ready today. Each group sets its own rules, and some do not allow dealer or commercial posts at all, so read the pinned rules and ask an admin before you post a vehicle. The work that pays is about 15 minutes a day of answering questions about prices, inspections and trades. First step this week: join two local groups under your real name, show where you work on your profile, and answer three questions without mentioning a car for sale.
+
+## Why does Facebook Marketplace come first?
+
+Three things put it at the top. Listing is free. The shopper selects a specific vehicle before contacting you, so the first message is about a car you can sell today. And the leads grow with coverage, because every listed unit can start its own conversations. The case for the channel is laid out in [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/).
+
+The work is what stops most stores. Every unit has to be posted, prices move after listings go live (22.6% of dealer listings posted through AutoLander changed price after going live, according to our [Facebook Marketplace Used-Car Report 2026](https://autolander.ai/facebook-marketplace-used-car-report-2026/)), and a sold car left live brings messages about a vehicle you no longer have. Every message then needs a fast, correct answer from a person, which our guides on [replying to Marketplace messages](https://autolander.ai/guide/respond-to-facebook-marketplace-messages-dealer/) and [response time](https://autolander.ai/guide/marketplace-response-time-for-car-dealers/) cover.
+
+One caution. The free vehicle listing flow belongs to personal profiles, so a dealer’s listings sit on a real person’s account, and that account has limits and can be restricted by Meta. A salesperson posting store inventory from a personal profile needs the store’s permission first, and Facebook Marketplace for car salespeople carries risks of its own.
+
+## What does “free” really cost?
+
+Every source on this list bills you in hours, so the honest way to compare them is to price your own time. Write down the hours you spent on a source in a month, multiply by what an hour of your selling time is worth to you, add any tools you paid for, and divide by the cars that source sold. The result is a cost per sale for a free channel, and it is rarely zero.
+
+Free sources also cost attention. A listing answered three hours late was free to post and still lost the buyer. A referral nobody thanked does not send a second one.
+
+The last cost is patience. Give a source about a month of steady work to see whether it is producing conversations, and a full quarter before you judge it by sales. The slow sources, such as a sold-customer list, a review habit and a place in community groups, need all of that time. Note where each sold customer came from so the verdict rests on your own numbers.
+
+## Do
+
+- Put the real price and real mileage on every listing
+- Ask the store before you contact its sold or service customers
+- Log every lead and its source
+- Answer messages within minutes during floor hours
+- Thank every referral, whether or not it buys
+
+## Don’t
+
+- Buy or scrape a list of names and call it free prospecting
+- Post dealer cars as a private seller on any site
+- Open extra Facebook accounts to get around a limit or a restriction
+- Drop vehicle ads into groups that do not allow them
+- Text people who never agreed to hear from you
+
+## Where AutoLander fits, and where it does not
+
+AutoLander works on the first source only. It is a desktop app for Windows, macOS and Linux that posts a dealer’s or salesperson’s inventory to Facebook Marketplace from your own Facebook profile, keeps prices matched to your feed, and removes sold units. It does not open, answer or forward buyer messages, so the leads land in your own inbox and a person at your store replies. No tool can raise the listing limits on your account, has Meta’s approval, or can promise that Meta will never restrict a profile. Posting dealer inventory from a personal profile is a policy gray area, and Meta’s Terms prohibit automated access without prior permission, as our [automation policy guide](https://autolander.ai/guide/facebook-marketplace-automation/) explains. The [Facebook Marketplace auto poster](https://autolander.ai/facebook-marketplace-auto-poster/) page shows how it works. [Plans start at $39 a month](https://autolander.ai/facebook-marketplace-auto-poster-pricing/) with 5 free posts and no credit card, which also means this source stops being strictly free once you automate it.
+
+## What are the best free car leads for a salesperson?
+
+For an individual salesperson, the best free car leads are the ones that follow the person: people who know you by name. In order, that means your own sold customers, the referrals they send, and reviews that mention you. A personal presence on Marketplace comes next, if your store allows it, because those messages come straight to you.
+
+Searches for free lead generation for a car salesman often hope for a list or an app. We have not seen a free list of ready buyers worth calling, and a site that offers one usually wants something in return. What does work is a routine: car leads for salespeople come from fixed daily time blocks, kept up for at least a month.
+
+## When are free leads not enough?
+
+Free sources have a ceiling, and hours set it. A store with four salespeople and sixty units may find the free sources fully worked and the floor still quiet on weekday afternoons. That is the point where paying for leads or advertising becomes a fair question.
+
+Before spending, check three things: every unit is listed and current, messages get answered within minutes, and you know which source sold last month’s cars. If any of the three is missing, money buys more of the same gaps. If all three are in place, the next question is whether dealers should buy car leads: what kinds exist and what each sale costs. Our piece on [advertising on a budget](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/) covers where the first paid dollars usually go.
+
+## Sources
+
+- [Craigslist: posting fees](https://www.craigslist.org/about/help/posting_fees)
+- [NIADA: report on the Cars.com free plan for independent dealers](https://niada.com/dashboard/cars-com-launches-free-self-service-listing-package-for-independent-dealers/)
+
+## Frequently asked questions
+
+### Are free car sales leads really free?
+
+They cost no media dollars, and they do cost hours. Price your hours, add any tools, and divide by the cars each source sold to see what a free channel costs you per sale.
+
+### What is the best source of free auto sales leads?
+
+For many used car lots it is their own inventory on Facebook Marketplace, because vehicle listings are free and the buyer contacts you about a specific car. Past customers and referrals come next. The method is in our guide to [selling cars on Facebook Marketplace](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/).
+
+### What are the best free car leads for a salesman?
+
+Your own sold customers, referrals and reviews that name you, followed by a personal Marketplace presence if your store permits it. They pay off through a routine: car leads for salespeople come from fixed daily time blocks, kept up for at least a month.
+
+### Is there free lead generation software for a car salesman?
+
+Most of the free work needs a phone and the store’s CRM, and Facebook Marketplace is free to list on. Most posting tools are paid: AutoLander, for one, starts at $39 a month after 5 free posts, as its [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/) shows.
+
+### Can a dealer get free leads from Cars.com?
+
+NIADA reported in November 2026 that Cars.com launched Marketplace Starter, a free self-service plan for independent dealers with up to 10 leads a month and an option to upgrade for more. We have not verified the terms on Cars.com’s own site, so ask Cars.com about eligibility and limits.
+
+### How long do free leads take to turn into sales?
+
+It varies by source, and nobody can promise a number. Listing-based leads can start conversations within days of posting. Past customers, referrals, reviews and community groups build over months. Allow about a month to see conversations, and a full quarter before you judge a source by sales.
+
+## Related
+
+- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing ideas that sell cars](https://autolander.ai/guide/car-dealership-marketing-ideas/)
+- [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
+- [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
+- [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
+- [Used car dealership advertising on a budget: the $0-first ladder](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/)
+- [How to price used cars competitively (price-to-market)](https://autolander.ai/guide/how-to-price-used-cars-competitively/)
+- [Google Business Profile setup for car dealerships, field by field](https://autolander.ai/guide/google-business-profile-for-car-dealers/)
+
+---
+AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
+
+
+---
+
+# Can car dealers post on Facebook Marketplace? The rules going into 2027
+
+> Can car dealers post on Facebook Marketplace? What Meta’s own pages say as of December 2026: profiles, Pages, paid ads, removals, the two-year rule and price rules.
+
+Source: https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/  
+Author: Michael Garber, Co-founder, AutoLander  
+Published: December 15, 2026  
+Updated: December 15, 2026
+
+**Short answer:** Yes, car dealers post on Facebook Marketplace, and as of December 2026 the free route is a real person’s own profile, because Meta stopped supporting vehicle listings from dealership Pages in January 2023. Meta’s Commerce Policies say Marketplace is intended for consumer-to-consumer sales and spell out business restrictions only for the European Economic Area, the Philippines and India. That leaves a US dealer posting from a personal profile in a gray area, and nobody can promise the access. The paid route is Automotive Inventory Ads. FTC staff price guidance covers social media ads, and state rules such as California’s CARS Act may reach a listing.
+
+Dealers argue about this constantly: are dealership cars on a personal Facebook profile allowed, banned, or something in between?
+
+This page sets out what Meta and regulators had published as of December 2026, with a link to each source, and lists the open questions at the end. The stakes are large: about 44 million vehicles are listed on Marketplace worldwide every month, according to a [July 2026 post by the head of Facebook](https://about.fb.com/news/2026/07/connecting-real-people-on-facebook/).
+
+## Can car dealers post on Facebook Marketplace in 2027?
+
+In practice, yes. Dealers and their salespeople list vehicles on Marketplace every day, and each listing is created from a real person’s Facebook profile: the owner, the internet manager or a salesperson. That has been the free route since January 30, 2023, when Meta stopped supporting vehicle listings created from business Pages. [KPRC Houston](https://www.click2houston.com/news/local/2022/12/28/facebook-marketplace-is-changing-meta-is-ending-vehicle-home-listings-from-facebook-business-pages/), relaying Meta’s notice in December 2022, listed the affected vehicle markets as the US, Canada, France, the UK, Mexico, Brazil, Indonesia, Germany and Australia. It reported Meta as saying free person-to-person listings would remain and could be created from a personal profile.
+
+On paper the answer is narrower. Meta’s [Commerce Policies](https://www.facebook.com/policies_center/commerce) say Marketplace is intended for consumer-to-consumer sales and give a US dealer neither a permission nor an explicit ban. That is the gray area: a practice in wide daily use that Meta’s published pages do not promise, and it had not changed as of December 2026. Our [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/) page covers the dealer side of the channel.
+
+## What does Meta’s Commerce Policies page say Marketplace is for?
+
+The page states that Facebook Marketplace is intended for consumer-to-consumer sales. The next sentence says businesses, and individuals acting commercially, in the European Economic Area, the Philippines and India may face restrictions if they try to sell there, including suspension of Marketplace access and removal of their listings. It names no such restriction for the United States. It also says that breaking the policies can lead to removed listings and suspended access to commerce features.
+
+What the page leaves out matters to a dealer. As of December 2026 it had no vehicle-specific listing rules beyond a clause on certain parts and accessories. It bars misleading offers in general terms and does not mention price accuracy or duplicate listings by name.
+
+## What happened to dealership Page listings and partner inventory feeds?
+
+Both are closed as free routes. Page-created vehicle listings ended on January 30, 2023, and no reversal had been announced as of December 2026. Meta’s original notice has since been taken offline.
+
+The older arrangement, where an inventory vendor fed a store’s cars into Marketplace as partner listings, is gone as well. Its end date is among the open questions below.
+
+Search engines still show snippets from old Meta Business Help pages about listing dealership inventory on Marketplace. Those pages returned Page Not Found in December 2026, so treat the snippets as history. Our guide to [posting a car as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/) covers the profile-based flow.
+
+## Which routes are open to a dealer today?
+
+As of December 2026. Open means a store can use the route this week, which is different from a route Meta has promised to keep open.
+
+| Route | Status | Cost | What it allows | What to know |
+| --- | --- | --- | --- | --- |
+| A real person’s own main profile | Open, and a gray area | Free to list | Vehicle listings created and managed by that person, with buyers messaging that profile | Intended for consumer-to-consumer sales, per Meta, with no explicit permission for US business sellers. Limits and access belong to the account. |
+| Automotive Inventory Ads | Open | Your ad budget | Paid ads built from a vehicle catalog and run through Meta’s ads tools | An advertising product with its own setup and rules. |
+| Dealership Page vehicle listings | Closed | Not available | Nothing today | Ended January 30, 2023 in the US and eight other markets. |
+| Partner inventory feed listings | Closed | Not available | Nothing today | Ended earlier. End date unconfirmed. |
+
+_Meta changes Marketplace products without notice. Check what your own account shows._
+
+## What do Automotive Inventory Ads allow that a free listing does not?
+
+A free listing is a post a shopper finds while browsing Marketplace, and the conversation lands in that person’s Messenger. Automotive Inventory Ads are paid placements built from a vehicle catalog and bought in Meta’s ads tools. As of December 2026, Meta’s Business Help Center lists Facebook Marketplace among their placements and describes four setup steps: build a vehicle catalog, install the Meta Pixel or mobile SDK, connect the two, and create the ad in Ads Manager. Those setup pages name no minimum budget.
+
+Our service for [Meta ads and AI commercials for car dealers](https://autolander.ai/meta-ads-for-car-dealers/) is separate from the posting app, and the posting app’s inventory sync is not an ads catalog.
+
+## Which listing rules get vehicle listings removed?
+
+Meta does not publish a full list for vehicles. These are the causes our guides document. The fix for each, and how to request a review of a listing removed by mistake, is in our guide to [why Facebook Marketplace removes car listings](https://autolander.ai/guide/facebook-marketplace-car-listing-removed/). When the whole account loses access the steps are different, and our guide to a restricted Marketplace account covers them.
+
+- A placeholder or unreal price, such as $1 or $1,234. Post the real advertised price.
+- Two live listings for one vehicle. Two salespeople posting the same stock number create a duplicate without meaning to.
+- The wrong category or vehicle type, such as an RV posted as a car.
+- Description language that reads as a scheme: guarantee claims, giveaway framing, contact details wedged into every line.
+- Photos that look like spam: promo frames, heavy text overlays, one image reused across listings.
+- Account-level signals, mostly a new or suddenly busy profile posting in bursts.
+
+## How many vehicles can one profile list?
+
+Meta publishes no number that a US dealer can plan around. Its Help Center has an article called [Facebook Marketplace listing limits](https://www.facebook.com/help/811082570742714), but opened from the US in December 2026 it says only that it does not apply to the visitor’s region. Figures quoted online, usually five new vehicle listings and 20 listings in total per calendar month, are attributed to that article and are not a published US rule. What an account can publish varies and changes without notice, so go by what your own account shows.
+
+No software changes whatever ceiling your account has. A posting tool still works inside what the account is allowed. Our guide to [Facebook Marketplace car listing limits](https://autolander.ai/guide/facebook-marketplace-car-listing-limits/) covers what hitting a limit looks like.
+
+## Is Facebook deleting old Marketplace listings? The two-year rule and the August 30 date
+
+The rule is confirmed and the date is not. Meta’s Help Center page on [how long Marketplace listings stay active](https://www.facebook.com/help/976748741431731) says that listings inactive for two years or more may be deleted, and that renewing a listing or editing any part of it resets the two-year clock. Deleted listing details cannot be recovered, and the page points sellers to Download Your Information if they want a copy first. It gives no start date and does not mention advance notice.
+
+The date came from somewhere else. A social media post in late July 2026 said deletions would begin on August 30, 2026, and vendor blogs repeated it. Meta’s Help Center does not give that date. Treat it as unverified.
+
+For a dealer the exposure is narrow: old listings on a long-serving profile. If that history matters, export it. If a very old listing is still a real car on the lot, [renew it](https://autolander.ai/guide/renew-facebook-marketplace-car-listings/) or edit it.
+
+## What changes for dealers in January 2027?
+
+One dated change lands in January 2027. As of December 2026, Meta’s Help Center says [additional Facebook profiles](https://www.facebook.com/help/967154637433480) can no longer be created and will be permanently deleted after January 15, 2027, and that the main profile is not affected. An additional profile is a second profile under the same login. Anyone posting inventory from one should move to their main profile before that date and should not count on its listings or conversations surviving.
+
+## Is Meta going to let dealerships list on Marketplace again?
+
+Meta has said one thing, and it is short. In the same July 24, 2026 post that gave the 44 million figure, the head of Facebook wrote: “we’re exploring the ability for small businesses to list on Marketplace.” That is the whole statement. The sentence gives no timeline and says nothing about whether vehicles or dealers would be included.
+
+As of December 2026 there is nothing in it to plan around: no date, no markets, no categories and no cost.
+
+## Which rules outside Facebook apply to a dealer’s Marketplace listing?
+
+Meta’s rules decide whether a listing stays up. Advertising law is separate. Two items were confirmed from agency pages as of December 2026. Neither summary is legal advice, so read the source and ask your own counsel.
+
+The first is federal. On September 15, 2026, FTC staff published [Automobile Industry Pricing Transparency FAQs](https://www.ftc.gov/business-guidance/resources/automobile-industry-pricing-transparency-faqs). They cover prices shown on dealership and third-party websites and social media, and in phone calls and text messages with a dealer’s staff. Marketplace is not named, and social media is. Staff say the advertised price must include any mandatory fee, including the full document fee any consumer would have to pay, and that only charges a government requires the consumer to pay may be left out. A price built around a rebate that only some buyers can get is out, advertising a car that is no longer available to draw shoppers in is prohibited, and for used cars staff say buyers reasonably expect the photo to show the exact car. The document gives the views of FTC staff and says it does not bind the public or the Commission.
+
+The second is California’s CARS Act (SB 766), in effect since October 1, 2026. The [California DMV’s summary](https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/registering-a-vehicle-purchased-from-a-dealer/california-combating-auto-retail-scams-act/) says it covers licensed dealers selling or leasing new and used light-duty vehicles, and that the total price must appear in any ad for a specific vehicle and in the first email, text, document or form that mentions the vehicle or financing. The summary does not mention Marketplace or Messenger. Ask your counsel whether a first Messenger reply about a specific car counts; the cautious practice is to put the total price in it.
+
+Other states have their own dealer advertising rules, so check with your state’s dealer board or motor vehicle commission. Price drift is the practical risk: in our [Facebook Marketplace Used-Car Report 2026](https://autolander.ai/facebook-marketplace-used-car-report-2026/), which covers dealer listings posted through AutoLander as of August 2026, 22.6% of listings changed price after going live.
+
+## Where AutoLander fits
+
+AutoLander is a desktop app for Windows, macOS and Linux that posts a store’s or a salesperson’s inventory to Facebook Marketplace from that person’s own profile, on their own computer. It builds each listing from your inventory feed, so the price and mileage come from that feed, updates price changes and removes sold units. It changes none of the rules on this page. Meta’s Terms prohibit automated access without prior permission, as our [automation policy guide](https://autolander.ai/guide/facebook-marketplace-automation/) sets out, so automating a personal profile carries risk with any tool, ours included. AutoLander is not a Meta program, it cannot raise a listing limit or restore access, and no tool can promise an account stays in good standing. See what the [Facebook Marketplace auto poster](https://autolander.ai/facebook-marketplace-auto-poster/) does, what it [costs](https://autolander.ai/facebook-marketplace-auto-poster-pricing/), and the [account safety page](https://autolander.ai/safest-facebook-marketplace-auto-poster/) before you decide.
+
+## What is still unknown
+
+As of December 2026, none of these has a confirmed answer from Meta or a regulator.
+
+- Whether and when small businesses will be allowed to list on Marketplace, and whether vehicles would be included.
+- Whether the August 30, 2026 start date for deleting two-year-old listings was real.
+- Where Meta draws the line for a US salesperson posting an employer’s inventory from a personal profile.
+- Which regions the listing limits article applies to, and whether Meta will publish a US number.
+- When the partner inventory feed ended. We could not open a Meta page that gives the date.
+- Whether the AI listing tools Meta announced during 2026 work in the vehicle listing flow. Our [Seller app guide](https://autolander.ai/guide/facebook-seller-app-for-car-dealers/) tracks that.
+- Whether any state has a rule written specifically for a salesperson’s personal-profile listing. We found none, which is different from there being none.
+
+## Sources
+
+- [Meta Commerce Policies](https://www.facebook.com/policies_center/commerce)
+- [Meta Help Center: Facebook Marketplace listing limits](https://www.facebook.com/help/811082570742714)
+- [Meta Help Center: About additional Facebook profiles](https://www.facebook.com/help/967154637433480)
+- [Meta Help Center: How long Facebook Marketplace listings stay active](https://www.facebook.com/help/976748741431731)
+- [Meta Newsroom: Connecting Real People on Facebook (July 24, 2026)](https://about.fb.com/news/2026/07/connecting-real-people-on-facebook/)
+- [FTC: Automobile Industry Pricing Transparency FAQs (September 15, 2026)](https://www.ftc.gov/business-guidance/resources/automobile-industry-pricing-transparency-faqs)
+- [California DMV: California Combating Auto Retail Scams (CARS) Act](https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/registering-a-vehicle-purchased-from-a-dealer/california-combating-auto-retail-scams-act/)
+- [KPRC Click2Houston: Meta is ending vehicle and home listings from business Pages (December 28, 2022)](https://www.click2houston.com/news/local/2022/12/28/facebook-marketplace-is-changing-meta-is-ending-vehicle-home-listings-from-facebook-business-pages/)
+
+## Frequently asked questions
+
+### Can a dealership post on Facebook Marketplace from its business Page?
+
+Not as a free vehicle listing. Meta stopped supporting vehicle listings created from business Pages on January 30, 2023, in the US and eight other markets, and no reversal had been announced as of December 2026. A dealership’s cars reach Marketplace today through a real person’s profile or through paid Automotive Inventory Ads.
+
+### Is it against Facebook’s rules for a dealer to post cars from a personal profile?
+
+Meta’s pages do not answer that in so many words. Its Commerce Policies say Marketplace is intended for consumer-to-consumer sales, and they spell out business restrictions only for the European Economic Area, the Philippines and India. For a US dealer it remains a gray area that no vendor can turn into an approval. The [safest auto poster](https://autolander.ai/safest-facebook-marketplace-auto-poster/) page explains what that means if you add software.
+
+### Did the Facebook Marketplace dealer rules change for 2027?
+
+One dated change: Meta says additional profiles can no longer be created and will be permanently deleted after January 15, 2027, so listings belong on your main profile. No change to vehicle listing rules, Page posting, partner feeds or fees had been announced as of December 2026. Other 2026 items include the Seller app, Meta’s statement that it is exploring listings for small businesses, and the free Facebook Verified badge; our guide for car salespeople covers who can get it.
+
+### How many cars can a dealer list on Facebook Marketplace?
+
+There is no published number for a US dealer. As of December 2026, Meta’s Help Center article on listing limits tells US visitors it does not apply to their region, and what an account can publish varies. Go by what your own account shows.
+
+### Do car dealers have to pay to list on Facebook Marketplace?
+
+As of December 2026, Meta does not publish a fee for creating an ordinary Marketplace listing from a profile. Ads, including Automotive Inventory Ads, are paid, and third-party tools have their own prices.
+
+### Will Facebook delete my old vehicle listings?
+
+It may, if they have been inactive for two years or more. That rule is on Meta’s Help Center, along with the note that renewing or editing a listing resets the clock. The August 30, 2026 start date repeated online is not on that page and remained unverified as of December 2026.
+
+## Related
+
+- [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
+- [How to sell cars on Facebook Marketplace](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/)
+- [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
+- [Safest Facebook Marketplace auto poster](https://autolander.ai/safest-facebook-marketplace-auto-poster/)
+- [How to post a car on Facebook Marketplace as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/)
+- [Best time to post cars on Facebook Marketplace (2026 data)](https://autolander.ai/guide/best-time-to-post-cars-on-facebook-marketplace/)
+- [Facebook Marketplace car listing limits for dealers](https://autolander.ai/guide/facebook-marketplace-car-listing-limits/)
+- [Why Facebook Marketplace removes car listings (and how to fix it)](https://autolander.ai/guide/facebook-marketplace-car-listing-removed/)
+- [The Facebook Seller app for car dealers: what it does and where it fits](https://autolander.ai/guide/facebook-seller-app-for-car-dealers/)
+
+---
+AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
 
 
 ---

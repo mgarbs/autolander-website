@@ -60,7 +60,7 @@ Free means no invoice. Each of these costs hours instead. Craigslist is left off
 - Your own website. Every vehicle page needs the price, the photos and one obvious way to text the store.
 - Past customers and referrals. A text at a trade-in or anniversary moment costs nothing and reaches people who already bought from you. Contact only those who agreed to hear from you.
 - The service drive. A customer facing a large repair bill on an older vehicle is a buyer with a trade.
-- More sources to add once these are running. Orphan owners, community groups and the rare free listing site are slower free car sales leads, and each needs its own weekly routine.
+- More sources to add once these are running. Orphan owners, community groups and the rare free listing site are slower [free car sales leads](https://autolander.ai/guide/free-car-sales-leads/), and each needs its own weekly routine.
 
 ## How do you generate leads as a car salesman?
 
@@ -219,6 +219,7 @@ Lead management belongs in your CRM. AutoLander is a desktop app for the listing
 - [Facebook Marketplace assistant](https://autolander.ai/facebook-marketplace-assistant/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [Meta Muse for car salesmen: the rep’s guide to using it well](https://autolander.ai/compare/meta-muse-for-car-salesmen/)
+- [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/

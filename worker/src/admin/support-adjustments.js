@@ -1,6 +1,13 @@
 // Admin-only proxy to AutoLander cloud support adjustment endpoints.
 // The browser never sees OPS_ADMIN_TOKEN; every call goes browser -> Worker
 // (admin session required in router.js) -> cloud with the server-side token.
+//
+// Remove credits (#229) and Extra posts today (#222) are dry-runs unless the
+// browser sends apply === true (the literal boolean). Both forward the typed
+// operator name as `by` and replace any browser `actor` with the Worker's own
+// (session uid, session id, IP). router.js also requires an exact admin Origin.
+
+import { buildActor } from './login-email.js';
 
 const DEFAULT_CLOUD_URL = 'https://autolander-cloud.onrender.com';
 
@@ -116,6 +123,64 @@ export async function handleSupportDiscount(request, env) {
       orgId,
       percentOff,
       ...(raw.note || raw.reason ? { note: normalizeText(raw.note || raw.reason, 500) } : {}),
+    },
+  });
+}
+
+// #229: remove what is left of one credit grant (an AI Studio invoice support
+// refunded, or a support grant). orgId alone asks the cloud for the removable list.
+export async function handleSupportCreditRollback(request, env, auth) {
+  const raw = await safeJson(request);
+  const orgId = normalizeText(raw.orgId);
+  if (!orgId) {
+    return { status: 400, body: { ok: false, reason: 'invalid_credit_rollback', message: 'orgId is required.' } };
+  }
+  const transactionId = normalizeText(raw.transactionId);
+  const refType = normalizeText(raw.refType, 80);
+  const refId = normalizeText(raw.refId);
+  const by = normalizeText(raw.by, 120);
+  const note = normalizeText(raw.note, 500);
+  return proxySupportAdjustments(env, '/credits-rollback', {
+    method: 'POST',
+    body: {
+      orgId,
+      ...(transactionId ? { transactionId } : {}),
+      ...(refType ? { refType } : {}),
+      ...(refId ? { refId } : {}),
+      ...(by ? { by } : {}),
+      ...(note ? { note } : {}),
+      actor: buildActor(request, auth),
+      ...(raw.apply === true ? { apply: true } : {}),
+    },
+  });
+}
+
+// #222: extra posts for one rep for the store's current posting day.
+export async function handleSupportExtraPosts(request, env, auth) {
+  const raw = await safeJson(request);
+  const orgId = normalizeText(raw.orgId);
+  const userId = normalizeText(raw.userId);
+  const extra = Number(raw.extra);
+  if (!orgId || !userId || !Number.isInteger(extra) || extra < 0 || extra > 1000) {
+    return {
+      status: 400,
+      body: { ok: false, reason: 'invalid_extra_posts', message: 'orgId, userId and a whole number of extra posts are required.' },
+    };
+  }
+  const by = normalizeText(raw.by, 120);
+  const note = normalizeText(raw.note, 300);
+  const date = normalizeText(raw.date, 32);
+  return proxySupportAdjustments(env, '/extra-posts', {
+    method: 'POST',
+    body: {
+      orgId,
+      userId,
+      extra,
+      ...(date ? { date } : {}),
+      ...(by ? { by } : {}),
+      ...(note ? { note } : {}),
+      actor: buildActor(request, auth),
+      ...(raw.apply === true ? { apply: true } : {}),
     },
   });
 }
