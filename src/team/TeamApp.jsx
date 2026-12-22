@@ -4,6 +4,7 @@ import { HEADLINE_SEGMENTS, MANAGER_VIEW_VARIANTS, SUBS, TEAM_META } from '../..
 import SiteFooter from '../components/SiteFooter.jsx';
 import SiteNav from '../components/SiteNav.jsx';
 import { track, trackCustom } from '../lib/tags.js';
+import { skipDemoPress } from '../lib/demo-form.js';
 import {
   Beam, DashboardSection, DemoSection, FaqSection, FeedStrip, FinalCta, FloorCheck, Grad, HowItWorks,
   PricingSection, ProblemSection, ProofSection, TeamHero, TeamMobileCtaBar,
@@ -96,12 +97,9 @@ export default function TeamApp({ prerendered = false, restHtml = '', variant: p
     loadDemoApplication().catch(() => {});
   }, []);
 
-  // Mirrors App.jsx openDemoBooking: pointerdown opens, one ApplicationOpened per session.
+  // Mirrors App.jsx openDemoBooking: a mouse press or a tap opens, one ApplicationOpened per session.
   const openDemoBooking = useCallback((event) => {
-    if (event?.type === 'pointerdown') {
-      if (event.button !== undefined && event.button !== 0) return;
-      event.preventDefault?.();
-    }
+    if (skipDemoPress(event)) return;
     applicationOpenedAtRef.current = Date.now();
     // The button to return focus to, and whether a key opened it (a key press fires click with detail 0).
     returnFocusRef.current = event?.currentTarget || document.activeElement;
