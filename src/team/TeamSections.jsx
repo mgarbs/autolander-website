@@ -91,7 +91,7 @@ const Eyebrow = ({ children, tone = 'blue' }) => (
   </span>
 );
 
-// Every demo button carries the homepage's trigger contract (pointerdown opens, focus/hover warms).
+// Every demo button carries the homepage's trigger contract (a mouse press or a tap opens, focus/hover warms).
 const DemoButton = ({ onBook, onWarm, className, children }) => (
   <button
     type="button"

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { newEventId, track, trackCustom } from './lib/tags.js';
+import { skipDemoPress } from './lib/demo-form.js';
 import { openSignupHandoff } from './lib/signup-handoff.js';
 import Hero from './sections/Hero.jsx';
 import TrustStrip from './sections/TrustStrip.jsx';
@@ -314,10 +315,7 @@ export default function App() {
   }, []);
 
   const openDemoBooking = useCallback((event) => {
-    if (event?.type === 'pointerdown') {
-      if (event.button !== undefined && event.button !== 0) return;
-      event.preventDefault?.();
-    }
+    if (skipDemoPress(event)) return;
     applicationOpenedAtRef.current = Date.now();
     warmDemoApplication();
     setIsApplicationOpen(true);

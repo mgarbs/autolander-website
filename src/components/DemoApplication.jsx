@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -15,6 +15,7 @@ import {
   submitApplication,
 } from '../lib/demo-application.js';
 import { formatPhoneInput, isValidEmail, isValidPhone } from '../lib/contact.js';
+import { clearDraft, hasTyped, keepDraft, readDraft } from '../lib/demo-form.js';
 
 const ROLES = ['Owner', 'Manager', 'Sales Rep'];
 // The /team form's wording for the same three roles. Only the labels change: the value sent stays
@@ -58,7 +59,7 @@ function normalizeWebsite(value) {
 export default function DemoApplication({ onClose, formContext = '', pageVariant = '' }) {
   const isTeam = formContext === 'team';
   const [phase, setPhase] = useState('capture');
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm] = useState(() => readDraft() || initialForm);
   const [formError, setFormError] = useState('');
   const [invalid, setInvalid] = useState({
     email: false,
@@ -69,6 +70,15 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
   const submissionId = useMemo(() => newSubmissionId(), []);
 
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+
+  useEffect(() => { keepDraft(form); }, [form]);
+
+  // A tap beside the form (often only to put the phone keyboard away) closes it while it is still empty. Once
+  // something is typed, only the X closes it.
+  const onBackdrop = () => {
+    if (phase !== 'success' && hasTyped(form)) return;
+    onClose();
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -116,6 +126,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
       });
 
       if (res.ok) {
+        clearDraft();
         setPhase('success');
         const dest = res.redirectPath || '/thank-you';
         const target = res.bt ? `${dest}?bt=${encodeURIComponent(res.bt)}` : dest;
@@ -151,7 +162,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
 
   return (
     <div
-      onClick={onClose}
+      onClick={onBackdrop}
       className="demo-application-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/80 px-4 py-8 backdrop-blur-md"
     >
       <div
