@@ -2,13 +2,18 @@
   'use strict';
   var params = new URLSearchParams(window.location.search);
   var downloads = { windows: ['AutoLander-Setup.exe', 'Windows'], mac: ['AutoLander-Mac.dmg', 'Mac'], linux: ['AutoLander-Linux.AppImage', 'Linux'] };
-  var platform = downloads[params.get('os')] || downloads.windows;
+  // No system in the address (autolander.ai/download): ask the browser. An iPad also says Macintosh, but it has a touch screen.
+  var isMac = /Macintosh/.test(navigator.userAgent || '') && !(navigator.maxTouchPoints > 1);
+  var platform = downloads[params.get('os')] || (isMac ? downloads.mac : downloads.windows);
   var download = document.getElementById('download');
   var url = new URL('https://github.com/mgarbs/autolander-releases/releases/latest/download/' + platform[0]);
   var eventId = params.get('fb_event_id') || '';
   if (/^[A-Za-z0-9_-]{1,100}$/.test(eventId)) url.searchParams.set('fb_event_id', eventId);
   download.href = url.href;
   download.textContent = 'Download for ' + platform[1];
+  // Not on a page a browser kept from before this line existed.
+  var macSteps = document.getElementById('mac-steps');
+  if (macSteps) macSteps.hidden = platform !== downloads.mac;
   var openApp = document.getElementById('open-app');
   var status = document.getElementById('status');
   var validToken = function (value) { return typeof value === 'string' && value.length <= 8192 && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value); };
