@@ -8,6 +8,7 @@ const PERIOD_START = Date.UTC(2026, 6, 31, 12, 30, 0) / 1000;
 const PERIOD_END = Date.UTC(2026, 7, 31, 12, 30, 0) / 1000;
 const FIXED_NOW = Date.UTC(2026, 7, 5, 16, 0, 0) / 1000;
 const CUSTOMER_URL = `https://api.stripe.com/v1/customers/${CUSTOMER_ID}?expand%5B%5D=invoice_credit_balance`;
+const FLEXIBLE_MODE = { type: 'flexible', flexible: { proration_discounts: 'included' } };
 
 function stripeResponse(body, status = 200) {
   return {
@@ -34,6 +35,7 @@ function simpleSubscription(overrides = {}) {
     id: SUBSCRIPTION_ID,
     customer: CUSTOMER_ID,
     status: 'active',
+    billing_mode: FLEXIBLE_MODE,
     collection_method: 'charge_automatically',
     items: { data: [item] },
     ...overrides,
@@ -122,6 +124,7 @@ test('an AutoLander-owned billing-date schedule is reported as already scheduled
     id: scheduleId,
     status: 'active',
     subscription: SUBSCRIPTION_ID,
+    billing_mode: FLEXIBLE_MODE,
     end_behavior: 'release',
     renewal_interval: null,
     current_phase: { start_date: PERIOD_START, end_date: PERIOD_END },
@@ -133,7 +136,9 @@ test('an AutoLander-owned billing-date schedule is reported as already scheduled
     default_settings: { collection_method: 'charge_automatically' },
     phases: [
       phase(PERIOD_START, PERIOD_END),
-      phase(PERIOD_END, target, { discounts: [{ coupon: 'FREE_MONTH_100' }] }),
+      phase(PERIOD_END, target, {
+        items: [{ ...item, quantity: 0 }],
+      }),
       phase(target, fullPeriodEnd, { billing_cycle_anchor: 'phase_start' }),
     ],
   };
@@ -201,6 +206,70 @@ test('an AutoLander-owned billing-date schedule is reported as already scheduled
   );
   assert.equal(afterMovedCharge.response.body.mode, 'unsupported');
   assert.match(afterMovedCharge.response.body.message, /already has a Stripe schedule/);
+});
+
+test('#232 an earlier billing-date schedule whose renewal phase keeps proration none is reported, not promised', async () => {
+  const target = Date.UTC(2026, 8, 10, 12, 30, 0) / 1000;
+  const fullPeriodEnd = Date.UTC(2026, 9, 10, 12, 30, 0) / 1000;
+  const scheduleId = 'sub_sched_status_legacy';
+  const item = { price: 'price_monthly79', quantity: 1, metadata: {} };
+  const phase = (start, end, overrides = {}) => ({
+    start_date: start,
+    end_date: end,
+    billing_cycle_anchor: 'automatic',
+    collection_method: 'charge_automatically',
+    proration_behavior: 'none',
+    items: [item],
+    metadata: {},
+    discounts: [],
+    ...overrides,
+  });
+  const legacySchedule = {
+    id: scheduleId,
+    status: 'active',
+    subscription: SUBSCRIPTION_ID,
+    billing_mode: FLEXIBLE_MODE,
+    end_behavior: 'release',
+    renewal_interval: null,
+    current_phase: { start_date: PERIOD_START, end_date: PERIOD_END },
+    metadata: {
+      autolander_billing_date_operation: 'op_status_legacy_01',
+      autolander_billing_date_target: String(target),
+      autolander_billing_date_coupon: 'FREE_MONTH_100',
+    },
+    default_settings: { collection_method: 'charge_automatically' },
+    phases: [
+      phase(PERIOD_START, PERIOD_END),
+      phase(PERIOD_END, target, { discounts: [{ coupon: 'FREE_MONTH_100' }] }),
+      // The pre-#232 renewal phase: anchor reset with proration none, which
+      // Stripe does not invoice on a flexible-mode subscription.
+      phase(target, fullPeriodEnd, { billing_cycle_anchor: 'phase_start' }),
+    ],
+  };
+  const { response, urls } = await readStatus(
+    simpleSubscription({ schedule: scheduleId }),
+    [],
+    legacySchedule,
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.mode, 'unsupported');
+  assert.match(response.body.message, /proration_behavior none/);
+  assert.match(response.body.message, /charge on 2026-09-10 is not assured/);
+  assert.match(response.body.message, new RegExp(scheduleId));
+  assert.deepEqual(urls, [
+    `https://api.stripe.com/v1/subscriptions/${SUBSCRIPTION_ID}`,
+    `https://api.stripe.com/v1/subscription_schedules/${scheduleId}`,
+  ]);
+});
+
+test('#232 a subscription without a reported billing mode is not schedulable', async () => {
+  const { response, urls } = await readStatus(simpleSubscription({ billing_mode: undefined }));
+
+  assert.equal(response.status, 200);
+  assert.equal(response.body.mode, 'unsupported');
+  assert.match(response.body.message, /billing mode/);
+  assert.deepEqual(urls, [`https://api.stripe.com/v1/subscriptions/${SUBSCRIPTION_ID}`]);
 });
 
 test('pending invoice items make an active subscription ineligible before confirmation', async () => {
