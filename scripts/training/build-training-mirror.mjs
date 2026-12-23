@@ -70,6 +70,13 @@ const COURSE_RENDER = 'AUTOLANDER_TRAINING_V13_ELEVENLABS_1080P';
 const COURSE_YOUTUBE_CHAPTERS = 'AUTOLANDER_TRAINING_V13_YOUTUBE_CHAPTERS.txt';
 const MANUAL_PDFS = ['AutoLander_Sales_Rep_Manual_and_Success_Guide_V04.pdf', 'AutoLander_Manager_Manual_and_Success_Guide_V04.pdf'];
 const WORKBOOK_PDFS = ['AutoLander_Learner_Workbook_V12.pdf', 'AutoLander_Manager_Coaching_Guide_V12.pdf'];
+// The installed app's Support page opens these two file names (app repo:
+// packages/desktop/src/renderer/src/config/terms.js), and a .pdf cannot redirect on GitHub Pages. So the
+// CURRENT manuals are published under them as well; test/app-links.test.js fails if one goes missing.
+const APP_LINKED_PDFS = {
+  'AutoLander_Sales_Rep_Manual_and_Success_Guide_V03.pdf': MANUAL_PDFS[0],
+  'AutoLander_Manager_Manual_and_Success_Guide_V03.pdf': MANUAL_PDFS[1],
+};
 const ALLOW_TBD = process.env.TRAINING_ALLOW_TBD === '1';
 const isPlaceholderId = (id) => /TBD/i.test(id);
 const EMBED_ATTRS = 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"';
@@ -431,7 +438,7 @@ function checkLinks(published) {
   }
   for (const must of ['index.html', 'START_HERE.html', 'site.css', 'library.css', 'favicon.svg', 'demo/index.html', 'demo/demo.js',
     'player/index.html', 'player/player.js', 'player/styles.css', 'player/chapter_index.html', 'manuals/index.html', 'manuals/manual.js', 'manuals/manual.css',
-    ...MANUAL_PDFS.map((f) => `manuals/${f}`), ...WORKBOOK_PDFS.map((f) => `workbooks/output/pdf/${f}`),
+    ...[...MANUAL_PDFS, ...Object.keys(APP_LINKED_PDFS)].map((f) => `manuals/${f}`), ...WORKBOOK_PDFS.map((f) => `workbooks/output/pdf/${f}`),
     `renders/${COURSE_YOUTUBE_CHAPTERS}`, 'demo/renders/AUTOLANDER_DEMO_V11_YOUTUBE_CHAPTERS.txt']) {
     if (!set.has(must)) problems.push(`required file missing from the mirror: ${must}`);
   }
@@ -503,6 +510,11 @@ function main() {
       copyFileSync(join(SRC, sourceRel), dest);
       report.copied += 1;
     }
+  }
+  for (const [appName, current] of Object.entries(APP_LINKED_PDFS)) {
+    if (!plan.has(`manuals/${current}`)) fail(`the app opens ${appName}, but its current edition ${current} is not in the package`);
+    copyFileSync(join(OUT, 'manuals', current), join(OUT, 'manuals', appName));
+    report.copied += 1;
   }
   for (const name of Object.keys(TRANSFORMS)) if (!plan.has(name)) fail(`expected source file for ${name} was not found in the package`);
 
