@@ -2,8 +2,9 @@
 // breaks a button on every dealer's computer until that dealer has a newer version. (The training update of
 // 2026-12-14 dropped the V03 manuals: both PDF buttons on the app's Support page led to a 404 for eight days.)
 //
-// App repo: packages/desktop/src/renderer/src/config/terms.js (terms, privacy, training, manuals) and
-// packages/cloud/src/services/{customer-attribution,training-kit,email}.js (download, training, onboarding).
+// App repo: packages/desktop/src/renderer/src/config/terms.js (terms, privacy, training, manuals),
+// packages/cloud/src/services/{customer-attribution,training-kit,email}.js (download, training, onboarding)
+// and packages/cloud/src/routes/billing.js (the pages Stripe returns to).
 
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,7 +16,8 @@ const manual = (name) => join(PUBLIC_DIR, 'training', 'manuals', name);
 
 test('every page the app opens is published', () => {
   for (const path of ['terms.html', 'privacy.html', 'training/index.html', 'training/player/index.html',
-    'training/manuals/index.html', 'onboarding/index.html', 'download/index.html', 'download/setup/index.html']) {
+    'training/manuals/index.html', 'onboarding/index.html', 'download/index.html', 'download/setup/index.html',
+    'billing/success/index.html', 'billing/cancel/index.html', 'billing/settings/index.html']) {
     assert.ok(existsSync(join(PUBLIC_DIR, path)), `the app opens autolander.ai/${path.replace('index.html', '')}`);
   }
 });
@@ -31,6 +33,17 @@ test('both manual names the app opens hold the edition the training page offers'
     const file = readFileSync(manual(appName));
     assert.equal(file.subarray(0, 5).toString('latin1'), '%PDF-');
     assert.ok(file.equals(readFileSync(manual(current))), `${appName} equals ${current}`);
+  }
+});
+
+test('the pages after a payment carry no script and stay out of search', () => {
+  for (const name of ['success', 'cancel', 'settings']) {
+    const html = readFileSync(join(PUBLIC_DIR, 'billing', name, 'index.html'), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive" \/>/, name);
+    // The address can hold a payment reference, so the page loads nothing and sends no referrer.
+    assert.match(html, /<meta name="referrer" content="no-referrer" \/>/, name);
+    assert.doesNotMatch(html, /<script|<img|<iframe|https?:\/\//, name);
+    assert.match(html, /go back to the AutoLander app/, name);
   }
 });
 
