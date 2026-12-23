@@ -174,7 +174,7 @@ Source: https://autolander.ai/facebook-marketplace-auto-poster-pricing/
 Author: The AutoLander team  
 Updated: September 3, 2026
 
-**Short answer:** AutoLander has four published monthly options: Starter is $39 for 5 posts/day, Growth is $59 for 10 posts/day, Pro is $79 for 15 posts/day, and the Dealer Plan starts at $117 for a three-seat team. Start with 5 free posts and no credit card; annual billing is optional at a lower monthly equivalent.
+**Short answer:** AutoLander has four published monthly options: Starter is $39 for 5 posts/day, Growth is $59 for 10 posts/day, Pro is $79 for 15 posts/day, and the Dealer Plan starts at $117 for a three-seat team. AutoPilot is included in every plan and posts your cars for you. Start with 5 free posts and no credit card; annual billing is optional at a lower monthly equivalent.
 
 _Included from $39/mo: AutoLander turns a raw 2022 Chevrolet Malibu lot photo (left) into a showroom-grade Marketplace listing (right)._
 
@@ -314,7 +314,7 @@ Divide your units by the daily allowance of your seats: Starter posts 5 a day, G
 
 ### What is included in each plan?
 
-Starter ($39/mo) supports 5 posts/day, Growth ($59/mo) supports 10, and Pro ($79/mo) supports 15, with increasing AI and support allowances. The Dealer Plan starts at three seats, allows any tier mix, and adds the live manager dashboard, team presence and attribution analytics.
+Every plan includes AutoPilot, which posts your cars to Facebook Marketplace for you, day and night. Starter ($39/mo) supports 5 posts/day, Growth ($59/mo) supports 10, and Pro ($79/mo) supports 15, with increasing AI and support allowances. The Dealer Plan starts at three seats, allows any tier mix, and adds the live manager dashboard, team presence and attribution analytics.
 
 ## Related
 

@@ -41,6 +41,7 @@ const PRICING = [
       annual: 29,
       posts: "5 Posts / Day",
       features: [
+        "AutoPilot included",
         "Instant Inventory Sync",
         "Auto Queue",
         "Standard AI Descriptions",
@@ -54,6 +55,7 @@ const PRICING = [
       annual: 44,
       posts: "10 Posts / Day",
       features: [
+        "AutoPilot included",
         "Everything in Starter",
         "Pro AI Descriptions",
         "Priority Syncing",
@@ -67,6 +69,7 @@ const PRICING = [
       posts: "15 Posts / Day",
       popular: true,
       features: [
+        "AutoPilot included",
         "Everything in Growth",
         "Unlimited Marketplace Support",
         "Concierge Setup",
@@ -82,6 +85,7 @@ const PRICING = [
       posts: "Build Your Team — Any Mix of Seats",
       team: true,
       features: [
+        "AutoPilot included",
         "Each rep’s own plan, plus the team tools below",
         "Minimum 3 Seats — Any Tier Mix",
         "Starter $39 • Growth $59 • Pro $79 per seat",

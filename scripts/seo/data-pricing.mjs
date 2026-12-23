@@ -28,6 +28,7 @@ export const PAGES = [
     tldr:
       'AutoLander has four published monthly options: Starter is $39 for 5 posts/day, Growth is $59 for '
       + '10 posts/day, Pro is $79 for 15 posts/day, and the Dealer Plan starts at $117 for a three-seat team. '
+      + 'AutoPilot is included in every plan and posts your cars for you. '
       + 'Start with 5 free posts and no credit card; annual billing is optional at a lower monthly equivalent.',
     softwareDesc: SOFTWARE_DESC,
     breadcrumbs: [
@@ -230,7 +231,8 @@ export const PAGES = [
         + '2 days on three Pro seats. Meta’s own listing limits apply on top and can slow that pace; after first '
         + 'coverage the same daily budget maintains new arrivals, price changes and re-posts.'],
       ['What is included in each plan?',
-        'Starter ($39/mo) supports 5 posts/day, Growth ($59/mo) supports 10, and Pro ($79/mo) supports 15, '
+        'Every plan includes AutoPilot, which posts your cars to Facebook Marketplace for you, day and night. '
+        + 'Starter ($39/mo) supports 5 posts/day, Growth ($59/mo) supports 10, and Pro ($79/mo) supports 15, '
         + 'with increasing AI and support allowances. The Dealer Plan starts at three seats, allows any tier mix, '
         + 'and adds the live manager dashboard, team presence and attribution analytics.'],
     ],
