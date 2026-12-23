@@ -21,15 +21,29 @@ const starterMessages = [
   {
     role: 'assistant',
     content:
-      'Ask me about AutoLander setup, pricing, inventory feeds, AI Studio, posting limits, or the free trial.',
+      'Hi! Pick a question below or type your own. If I cannot answer it, our team will.',
   },
 ];
 
-const quickPrompts = [
-  'How does AutoLander work?',
-  'Which inventory feeds are supported?',
-  'Help me set up my feed',
-  'My posts are failing',
+// Instant answers for the questions visitors ask most. No AI call, so they always work.
+// Prices follow the PRICING cards in src/sections/DeferredLandingSections.jsx.
+const quickAnswers = [
+  {
+    q: 'How does it work?',
+    a: 'Connect your cars once: your dealership website, CarGurus, Cars.com or a file from your DMS. AutoLander writes the listings and AutoPilot posts them to Facebook Marketplace for you, day and night. Prices get updated and sold cars come down. Your first 5 posts are free, no card needed.',
+  },
+  {
+    q: 'Does it read my website?',
+    a: 'Yes, most dealer websites work. Paste your address and AutoLander pulls in your cars with photos, prices and details. CarGurus, Cars.com and files from your DMS (vAuto, HomeNet, DealerCenter and more) work too. We check yours with you on the demo.',
+  },
+  {
+    q: 'Which plan do I need?',
+    a: 'Every plan includes AutoPilot. The difference is how many cars it posts a day: Pro is $79 a month for 15, Growth $59 for 10, Starter $39 for 5. Three or more reps? The Dealer Plan starts at $117 a month and adds a manager dashboard.',
+  },
+  {
+    q: 'Can one salesperson use it?',
+    a: 'Yes, salespeople use it on their own every day. Your cars go live from your own Facebook profile, so buyers message you directly. Starter is $39 a month, and your first 5 posts are free.',
+  },
 ];
 
 const supportDefaults = {
@@ -55,6 +69,7 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
   const [error, setError] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [showSupportForm, setShowSupportForm] = useState(false);
+  const [askedTeam, setAskedTeam] = useState(false);
   const [supportForm, setSupportForm] = useState(supportDefaults);
   const [supportStatus, setSupportStatus] = useState('');
   const [supportFallbackUrl, setSupportFallbackUrl] = useState('');
@@ -125,6 +140,20 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
     setMessages((current) => [...current, { role: 'assistant', content, ...meta }]);
   };
 
+  const answerQuick = ({ q, a }) => {
+    setError('');
+    setMessages((current) => [...current, { role: 'user', content: q }, { role: 'assistant', content: a, demo: true }]);
+  };
+
+  // The AI answer can be down. Never leave a visitor on an error: open the contact
+  // form with the question already typed in, so a person can answer it.
+  const askTeam = (question) => {
+    addAssistantMessage('Our team will take this one.', { handoff: true });
+    setSupportForm((current) => ({ ...current, details: current.details || question }));
+    setAskedTeam(true);
+    setShowSupportForm(true);
+  };
+
   const sendMessage = async (messageText = draft) => {
     const message = messageText.trim();
     if (!message || isSending) return;
@@ -153,6 +182,10 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
       });
 
       const data = await response.json().catch(() => ({}));
+      if (response.status >= 500) {
+        askTeam(message);
+        return;
+      }
       if (!response.ok) {
         const fallback =
           data?.answer ||
@@ -170,10 +203,7 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
       });
       resetTurnstile();
     } catch {
-      addAssistantMessage(
-        `I could not reach chat support right now. Email ${supportEmail} or book a live demo and we will help directly.`,
-        { handoff: true }
-      );
+      askTeam(message);
     } finally {
       setIsSending(false);
     }
@@ -240,6 +270,12 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
     setIsOpen((current) => !current);
   };
 
+  // The suggested questions stay until the visitor types one of their own.
+  const askedQuestions = messages.filter((item) => item.role === 'user').map((item) => item.content);
+  const openQuestions = askedQuestions.every((text) => quickAnswers.some((item) => item.q === text))
+    ? quickAnswers.filter((item) => !askedQuestions.includes(item.q))
+    : [];
+
   // Launcher shows once the page is scrolled (mobile) or the chat is open;
   // desktop shows it regardless via the md: classes on the button.
   const launcherVisible = scrolled || isOpen;
@@ -259,7 +295,7 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
                 </p>
                 <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                   <ShieldCheck className="h-3 w-3 text-emerald-400" />
-                  Rate limited
+                  Quick answers
                 </p>
               </div>
             </div>
@@ -303,6 +339,11 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
                     <AlertCircle className="h-4 w-4" />
                     Human Support
                   </div>
+                  {askedTeam && (
+                    <p className="mb-3 text-sm font-medium leading-relaxed text-slate-200">
+                      Leave your email and phone and our team will get back to you.
+                    </p>
+                  )}
                   <div className="grid gap-2">
                     <input
                       value={supportForm.name}
@@ -405,16 +446,18 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
                     }`}
                   >
                     <p>{message.content}</p>
-                    {message.handoff && (
+                    {(message.handoff || message.demo) && (
                       <div className="mt-4 flex flex-col gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setShowSupportForm(true)}
-                          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-2 text-xs font-black uppercase italic text-black transition hover:bg-blue-100"
-                        >
-                          <Mail className="h-4 w-4" />
-                          Contact Support
-                        </button>
+                        {message.handoff && (
+                          <button
+                            type="button"
+                            onClick={() => setShowSupportForm(true)}
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-2 text-xs font-black uppercase italic text-black transition hover:bg-blue-100"
+                          >
+                            <Mail className="h-4 w-4" />
+                            Contact Support
+                          </button>
+                        )}
                         <button
                           type="button"
                           data-demo-application-trigger="true"
@@ -423,7 +466,11 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
                           onFocus={onWarmDemo}
                           onTouchStart={onWarmDemo}
                           onClick={onBookDemo}
-                          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 px-4 py-2 text-xs font-black uppercase italic text-white transition hover:bg-white/10"
+                          className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-xs font-black uppercase italic transition ${
+                            message.demo
+                              ? 'bg-white text-black hover:bg-blue-100'
+                              : 'border border-white/10 text-white hover:bg-white/10'
+                          }`}
                         >
                           <ClipboardCheck className="h-4 w-4" />
                           Book Demo
@@ -453,19 +500,19 @@ export default function ChatAssistant({ supportEmail = 'sales@autolander.ai', on
 
           {!showSupportForm && (
           <div className="shrink-0 border-t border-white/10 p-4">
-            {/* Suggested questions only guide the empty state — once the visitor has
-                asked something, they step aside so the answer gets the whole panel. */}
-            {messages.length <= 1 && (
+            {/* Once the visitor types an own question, the suggestions step aside so the
+                answer gets the whole panel. */}
+            {openQuestions.length > 0 && (
               <div className="mb-3 flex flex-wrap gap-2">
-                {quickPrompts.map((prompt) => (
+                {openQuestions.map((item) => (
                   <button
-                    key={prompt}
+                    key={item.q}
                     type="button"
-                    onClick={() => sendMessage(prompt)}
+                    onClick={() => answerQuick(item)}
                     disabled={isSending}
                     className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400 transition hover:border-blue-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {prompt}
+                    {item.q}
                   </button>
                 ))}
               </div>
