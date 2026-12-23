@@ -9,7 +9,7 @@ const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
 
-async function openPage(search, navigator) {
+async function openPage(search, navigator, missing = '') {
   const script = await readFile(new URL('../public/al-download-setup.js', import.meta.url), 'utf8');
   const elements = new Map(); const clicks = [];
   const element = (id) => {
@@ -17,7 +17,7 @@ async function openPage(search, navigator) {
     return elements.get(id);
   };
   vm.runInNewContext(script, { URL, URLSearchParams, Date, AbortController, setTimeout, clearTimeout, navigator,
-    document: { cookie: '', getElementById: element },
+    document: { cookie: '', getElementById: (id) => (id === missing ? null : element(id)) },
     window: { location: { search, origin: 'https://autolander.ai' }, localStorage: { getItem: () => null, setItem() {} } },
     fetch: async () => { throw new Error('offline'); },
   });
@@ -51,4 +51,10 @@ test('only the Mac file comes with the Applications step', async () => {
   const step = html.match(/<p id="mac-steps" hidden>([\s\S]*?)<\/p>/);
   assert.ok(step, 'the step is in the page and hidden until the Mac file is offered');
   assert.match(step[1].replace(/<[^>]+>/g, ''), /drag AutoLander onto the Applications folder/);
+});
+
+test('a browser that still holds the page without the Mac line starts the download all the same', async () => {
+  const page = await openPage('?os=mac', { userAgent: MAC, maxTouchPoints: 0 }, 'mac-steps');
+  assert.equal(page.clicks.length, 1);
+  assert.match(page.clicks[0], /AutoLander-Mac\.dmg$/);
 });

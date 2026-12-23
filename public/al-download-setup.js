@@ -11,7 +11,9 @@
   if (/^[A-Za-z0-9_-]{1,100}$/.test(eventId)) url.searchParams.set('fb_event_id', eventId);
   download.href = url.href;
   download.textContent = 'Download for ' + platform[1];
-  document.getElementById('mac-steps').hidden = platform !== downloads.mac;
+  // Not on a page a browser kept from before this line existed.
+  var macSteps = document.getElementById('mac-steps');
+  if (macSteps) macSteps.hidden = platform !== downloads.mac;
   var openApp = document.getElementById('open-app');
   var status = document.getElementById('status');
   var validToken = function (value) { return typeof value === 'string' && value.length <= 8192 && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value); };
