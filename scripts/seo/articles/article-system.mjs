@@ -293,6 +293,8 @@ export const SUGGESTED_ORDER = [
   'facebook-marketplace-for-car-salespeople',
   'should-dealers-buy-car-leads',
   'autolander-reviews-pricing-alternatives',
+  'shiftly-auto-reviews-cost',
+  'connect-dealer-website-to-facebook-marketplace',
 ];
 
 export function loadPublishState() {

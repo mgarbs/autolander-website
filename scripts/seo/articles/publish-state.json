@@ -390,5 +390,13 @@
   "autolander-reviews-pricing-alternatives": {
     "status": "draft",
     "publishedAt": null
+  },
+  "shiftly-auto-reviews-cost": {
+    "status": "published",
+    "publishedAt": "2026-12-23"
+  },
+  "connect-dealer-website-to-facebook-marketplace": {
+    "status": "published",
+    "publishedAt": "2026-12-23"
   }
 }

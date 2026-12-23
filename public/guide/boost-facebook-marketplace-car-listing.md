@@ -84,9 +84,9 @@ Because reach was never your constraint — conversion was. A boost multiplies v
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Safest Facebook Marketplace auto poster](https://autolander.ai/safest-facebook-marketplace-auto-poster/)
 - [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
+- [Connect your dealer website to Facebook Marketplace, no feed needed](https://autolander.ai/guide/connect-dealer-website-to-facebook-marketplace/)
 - [How to post a car on Facebook Marketplace as a dealer](https://autolander.ai/guide/post-a-car-on-facebook-marketplace-dealer/)
 - [Best time to post cars on Facebook Marketplace (2026 data)](https://autolander.ai/guide/best-time-to-post-cars-on-facebook-marketplace/)
-- [Facebook Marketplace car listing limits for dealers](https://autolander.ai/guide/facebook-marketplace-car-listing-limits/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/

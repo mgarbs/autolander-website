@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-23",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2429,6 +2429,58 @@
       "status": "draft",
       "publishedAt": null,
       "siloOrder": 1,
+      "cluster": null,
+      "clusterLabel": null,
+      "clusterOrder": null,
+      "publishNumber": null
+    },
+    {
+      "slug": "shiftly-auto-reviews-cost",
+      "kind": "drip",
+      "path": "/compare/shiftly-auto-reviews-cost/",
+      "url": "https://autolander.ai/compare/shiftly-auto-reviews-cost/",
+      "title": "Shiftly Auto Reviews and Cost: What People Report",
+      "h1": "Shiftly Auto reviews and cost: what people report",
+      "silo": "compare",
+      "siloLabel": "Comparisons & alternatives",
+      "primaryKeyword": "shiftly auto reviews",
+      "secondaryKeywords": [
+        "shiftly auto cost",
+        "shiftly auto pricing",
+        "is shiftly auto legit",
+        "shiftly auto refund"
+      ],
+      "description": "Shiftly Auto reviews and cost on one page: reported prices, what users praise and criticize, and how refunds work. By AutoLander, a competing tool.",
+      "suggestedOrder": 95,
+      "status": "published",
+      "publishedAt": "2026-12-23",
+      "siloOrder": 1,
+      "cluster": null,
+      "clusterLabel": null,
+      "clusterOrder": null,
+      "publishNumber": null
+    },
+    {
+      "slug": "connect-dealer-website-to-facebook-marketplace",
+      "kind": "drip",
+      "path": "/guide/connect-dealer-website-to-facebook-marketplace/",
+      "url": "https://autolander.ai/guide/connect-dealer-website-to-facebook-marketplace/",
+      "title": "Connect Your Dealer Website to Facebook Marketplace, No Feed Needed",
+      "h1": "Connect your dealer website to Facebook Marketplace, no feed needed",
+      "silo": "marketplace",
+      "siloLabel": "Marketplace operations",
+      "primaryKeyword": "connect dealer website to facebook marketplace",
+      "secondaryKeywords": [
+        "dealer website to facebook marketplace",
+        "facebook marketplace without inventory feed",
+        "dealer.com facebook marketplace",
+        "dealeron facebook marketplace"
+      ],
+      "description": "Connect your dealer website to Facebook Marketplace without a feed: paste the link to your inventory page, check the cars, post. Which websites work today.",
+      "suggestedOrder": 96,
+      "status": "published",
+      "publishedAt": "2026-12-23",
+      "siloOrder": 3,
       "cluster": null,
       "clusterLabel": null,
       "clusterOrder": null,
