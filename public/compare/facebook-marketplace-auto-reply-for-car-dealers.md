@@ -123,9 +123,9 @@ Meta’s own reply feature and Meta’s own agent are Meta products. Third-party
 - [Why AutoLander does not answer your buyers for you](https://autolander.ai/why-we-dont-answer-your-buyers/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace auto poster pricing](https://autolander.ai/facebook-marketplace-auto-poster-pricing/)
+- [Shiftly Auto reviews and cost: what people report](https://autolander.ai/compare/shiftly-auto-reviews-cost/)
 - [Meta Muse vs AutoLander vs CARVID: which one a car dealer actually needs](https://autolander.ai/compare/meta-muse-vs-autolander-vs-carvid/)
 - [Meta Muse for car dealerships: what to hand it and what to keep](https://autolander.ai/compare/meta-muse-for-car-dealerships/)
-- [Meta Muse for car salesmen: the rep’s guide to using it well](https://autolander.ai/compare/meta-muse-for-car-salesmen/)
 - [Meta Muse for car dealers: getting your listings ready for an AI that shops](https://autolander.ai/guide/meta-muse-ai-agent-for-car-dealers/)
 - [Pros and cons of AI agents for car dealers, and where AutoLander fits](https://autolander.ai/blog/ai-agents-for-car-dealers-pros-and-cons/)
 

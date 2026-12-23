@@ -224,6 +224,7 @@ The free scan is requested by the dealer on the page itself: https://autolander.
 - [Meta Muse: what happens to your listings when the buyer sends an AI](https://autolander.ai/guide/meta-muse-ai-agent-for-car-dealers.md): Meta Muse explained for car dealers: what the AI agent Meta announced on September 8, 2026 does, whether it can shop Facebook Marketplace, and how to get listings ready.
 - [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads.md): Free car sales leads for dealers and salespeople: eight sources ranked by time, exclusivity and buyer readiness, with a first step for each this week.
 - [Can car dealers post on Facebook Marketplace? The rules going into 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers.md): Can car dealers post on Facebook Marketplace? What Meta’s own pages say as of December 2026: profiles, Pages, paid ads, removals, the two-year rule and price rules.
+- [Connect your dealer website to Facebook Marketplace, no feed needed](https://autolander.ai/guide/connect-dealer-website-to-facebook-marketplace.md): Connect your dealer website to Facebook Marketplace without a feed: paste the link to your inventory page, check the cars, post. Which websites work today.
 
 ## Blog
 
@@ -260,6 +261,7 @@ The free scan is requested by the dealer on the page itself: https://autolander.
 - [Meta Muse at a car dealership: what to hand it, and what to keep off its plate](https://autolander.ai/compare/meta-muse-for-car-dealerships.md): How a car dealership should use Meta Muse in 2026: the jobs it runs well, the lot and team work it cannot, and where a feed-driven poster fits in.
 - [Meta Muse for car salesmen: let it sell with you, and let something else post](https://autolander.ai/compare/meta-muse-for-car-salesmen.md): A car salesman’s guide to Meta Muse: 12 ways it helps you sell, why posting your cars through it wastes it, and why a $39 feed-driven poster does that job better.
 - [Facebook Marketplace auto-reply for car dealers: every option, and the one thing they all depend on](https://autolander.ai/compare/facebook-marketplace-auto-reply-for-car-dealers.md): Facebook Marketplace auto-reply for car dealers compared: Meta’s built-in availability reply, Meta Muse, CARVID’s AI Inbox and RelayAuto, and what each one depends on.
+- [Shiftly Auto reviews and cost: what people report](https://autolander.ai/compare/shiftly-auto-reviews-cost.md): Shiftly Auto reviews and cost on one page: reported prices, what users praise and criticize, and how refunds work. By AutoLander, a competing tool.
 
 ## Buyer guides
 

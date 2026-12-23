@@ -45,7 +45,7 @@ test('publish-state.json covers exactly the drip and blog slugs', () => {
   const st = loadPublishState();
   const expected = [...SUGGESTED_ORDER, ...loadBlogPosts().map((post) => post.slug)];
   assert.deepEqual(Object.keys(st).sort(), expected.sort());
-  assert.equal(SUGGESTED_ORDER.length, 94);
+  assert.equal(SUGGESTED_ORDER.length, 96);
 });
 
 // ---- 2026-09-30 aeoGeo silo: clusters, publish-aware (@slug) tokens, silo CTA, admin rows ----

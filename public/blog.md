@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/blog/  
 Author: The AutoLander team  
-Updated: December 16, 2026
+Updated: December 23, 2026
 
 Practical guidance for dealership teams that publish, merchandise, and market vehicle inventory. Start with the latest posts, or browse every published guide by topic.
 
@@ -30,6 +30,7 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [How Long Does It Take to Sell a Car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Boost a Facebook Marketplace Listing? When It’s Worth It](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
 - [Can Car Dealers Post on Facebook Marketplace? 2027 Rules](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
+- [Connect Your Dealer Website to Facebook Marketplace, No Feed Needed](https://autolander.ai/guide/connect-dealer-website-to-facebook-marketplace/)
 
 ## Guides and playbooks: Photos & merchandising
 
@@ -67,6 +68,7 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [Meta Muse for Car Dealerships: What It Runs, Where It Stops](https://autolander.ai/compare/meta-muse-for-car-dealerships/)
 - [Meta Muse for Car Salesmen: How Reps Should Use It (2026)](https://autolander.ai/compare/meta-muse-for-car-salesmen/)
 - [Facebook Marketplace Auto-Reply for Car Dealers (2026 Guide)](https://autolander.ai/compare/facebook-marketplace-auto-reply-for-car-dealers/)
+- [Shiftly Auto Reviews and Cost: What People Report](https://autolander.ai/compare/shiftly-auto-reviews-cost/)
 
 ## Guides and playbooks: AEO and GEO for car dealers
 

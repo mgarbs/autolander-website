@@ -171,6 +171,7 @@ Yes. When a car is marked sold or drops out of the feed, AutoLander removes the 
 - [How long it takes to sell a car on Facebook Marketplace](https://autolander.ai/guide/how-long-to-sell-a-car-on-facebook-marketplace/)
 - [Should you boost a Facebook Marketplace car listing](https://autolander.ai/guide/boost-facebook-marketplace-car-listing/)
 - [Facebook Marketplace rules for car dealers: who can post vehicles in 2027](https://autolander.ai/guide/facebook-marketplace-rules-for-car-dealers/)
+- [Connect your dealer website to Facebook Marketplace, no feed needed](https://autolander.ai/guide/connect-dealer-website-to-facebook-marketplace/)
 - [Q4 used car sales playbook for Facebook Marketplace](https://autolander.ai/blog/q4-used-car-sales-facebook-marketplace/)
 
 ---

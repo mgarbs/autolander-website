@@ -38,8 +38,8 @@ const WHITELIST = new Set([
   ...['#scan-form', '#plans', '#faq', '#what-is-aeo-geo'].map((hash) => NAV.aiVisibility.path + hash),
 ]);
 
-test('all 94 articles exist, slugs match the drip order exactly', () => {
-  assert.equal(ALL.length, 94);
+test('all 96 articles exist, slugs match the drip order exactly', () => {
+  assert.equal(ALL.length, 96);
   assert.deepEqual(ALL.map((a) => a.slug).sort(), [...SUGGESTED_ORDER].sort());
   assert.deepEqual(DRIP_ARTICLES.map((a) => a.slug).sort(), ALL.map((a) => a.slug).sort(),
     'drip-articles.mjs aggregates every content module');
