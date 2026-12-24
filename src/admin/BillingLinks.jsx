@@ -20,6 +20,8 @@ import {
 import {
   BILLING_LINKS_SETUP_NOTE,
   PLAN_CHOICES,
+  TEAM_FIRST_MONTH_CHOICE,
+  TEAM_FIRST_MONTH_DAYS,
   TRIAL_CODE,
   TRIAL_DAYS,
   TRIAL_PLAN_CHOICE,
@@ -37,6 +39,7 @@ import {
   isAccountMatchUnavailable,
   isBillingLinksNotConfigured,
   isCoreLinkChoice,
+  isTeamFirstMonthChoice,
   isTrialPlanChoice,
   listBillingLinks,
   normalizeAccountMatchStamp,
@@ -48,6 +51,7 @@ import {
 import {
   TEAM_MIN_SEATS,
   buildBillingLinkPayload,
+  offerNotApplied,
   teamSeatTotal,
 } from './lib/billing-link-form.js';
 import { isGhlLookupNotConfigured, searchGhlOpportunities } from './lib/ghl.js';
@@ -70,6 +74,7 @@ const PLAN_LABELS = {
   PRO: 'Pro',
   PRO_TEAM: 'Dealer Plan (Team)',
   [TRIAL_PLAN_CHOICE]: `Starter · ${TRIAL_DAYS}-day trial (card required)`,
+  [TEAM_FIRST_MONTH_CHOICE]: `Dealer Plan (Team) · first month free, ${TEAM_FIRST_MONTH_DAYS} days`,
 };
 
 // "TRIAL" chip for list rows, the created-link summary and the detail panel —
@@ -82,6 +87,19 @@ function TrialChip({ planMeta, className = '' }) {
       className={`shrink-0 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-amber-200 ${className}`}
     >
       Trial
+    </span>
+  );
+}
+
+// "First month free" chip, same places as the TRIAL chip (planMeta.offerCode).
+function OfferChip({ planMeta }) {
+  if (!planMeta?.offerCode) return null;
+  return (
+    <span
+      title={`First ${planMeta.offerDays || TEAM_FIRST_MONTH_DAYS} days free, card required (${planMeta.offerCode})`}
+      className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-emerald-200"
+    >
+      First month free
     </span>
   );
 }
@@ -123,6 +141,9 @@ function statusTone(status) {
 export default function BillingLinks({ embedded = false }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const trialSelected = isTrialPlanChoice(form.planCode);
+  const offerSelected = isTeamFirstMonthChoice(form.planCode);
+  // Both are monthly by definition and take no coupon and no setup fee.
+  const fixedTerms = trialSelected || offerSelected;
   const [createResult, setCreateResult] = useState(null);
   const [createMessage, setCreateMessage] = useState(null);
   const [createPending, setCreatePending] = useState(false);
@@ -272,6 +293,14 @@ export default function BillingLinks({ embedded = false }) {
 
     try {
       const response = await createBillingLink(built.payload);
+      if (offerNotApplied(built.payload, response)) {
+        setCreateMessage({ type: 'error', text: 'The free month was NOT applied. Do not send this link.' });
+        // Nobody may pay on it by accident: switched off at once, best effort.
+        const wrongId = response?.request?.id || response?.checkoutRequest?.id || response?.id;
+        if (wrongId) await disableBillingLink(wrongId).catch(() => {});
+        loadLinks();
+        return;
+      }
       setCreateResult({
         ...response,
         // Remembered only to name the account in the created-link summary.
@@ -423,8 +452,8 @@ export default function BillingLinks({ embedded = false }) {
             <label className="space-y-2">
               <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Interval</span>
               <select
-                value={trialSelected ? 'monthly' : form.billingInterval}
-                disabled={trialSelected}
+                value={fixedTerms ? 'monthly' : form.billingInterval}
+                disabled={fixedTerms}
                 onChange={(event) => updateForm({ billingInterval: event.target.value })}
                 className="h-11 w-full rounded-xl border border-white/10 bg-black/40 px-3 text-sm font-bold text-white outline-none focus:border-blue-500/60 disabled:cursor-not-allowed disabled:opacity-60"
               >
@@ -448,7 +477,21 @@ export default function BillingLinks({ embedded = false }) {
             </div>
           )}
 
-          {form.planCode === 'PRO_TEAM' && (
+          {offerSelected && (
+            <div className="space-y-1 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4">
+              <p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-emerald-200">
+                Dealer Plan · first month free · card required
+              </p>
+              <p className="text-xs text-slate-400">
+                $0 today, then the normal team price every month from day {TEAM_FIRST_MONTH_DAYS + 1} on, unless the
+                customer cancels. Monthly only, at least {TEAM_MIN_SEATS} seats, no coupon, no setup fee. The customer must
+                be new to AutoLander: pick their GoHighLevel opportunity (with an email) or attach an existing account so
+                that can be checked.
+              </p>
+            </div>
+          )}
+
+          {(form.planCode === 'PRO_TEAM' || offerSelected) && (
             <div className="space-y-3 rounded-xl border border-blue-500/20 bg-blue-500/[0.04] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -488,7 +531,7 @@ export default function BillingLinks({ embedded = false }) {
             </div>
           )}
 
-          {!trialSelected && (
+          {!fixedTerms && (
             <details className="rounded-xl border border-white/10 bg-white/[0.02]">
               <summary className="cursor-pointer px-4 py-3 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-300">
                 Advanced billing options
@@ -652,6 +695,7 @@ export default function BillingLinks({ embedded = false }) {
                         {link.livemode ? 'Live' : 'Test'}
                       </span>
                       <TrialChip planMeta={link.planMeta} />
+                      <OfferChip planMeta={link.planMeta} />
                       <AccountMatchChip accountMatch={link.accountMatch} />
                       {link.crmLinked && (
                         <BadgeCheck size={13} className="shrink-0 text-emerald-400" aria-label="CRM linked" />
@@ -704,11 +748,17 @@ function CreatedBillingSummary({ result }) {
       <p className="flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-emerald-300">
         Catalog charge confirmed
         <TrialChip planMeta={planMeta} />
+        <OfferChip planMeta={planMeta} />
       </p>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {planMeta.trialCode && (
           <span className="text-xs font-bold text-amber-200">
             $0 today · {planMeta.trialDays}-day trial · then
+          </span>
+        )}
+        {planMeta.offerCode && (
+          <span className="text-xs font-bold text-emerald-200">
+            $0 today · first {planMeta.offerDays} days free · then
           </span>
         )}
         {recurring !== null && (
@@ -1226,6 +1276,7 @@ function BillingLinkDetailPanel({
         <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-blue-200">
           Payment link detail — {id}
           <TrialChip planMeta={planMeta} />
+          <OfferChip planMeta={planMeta} />
         </h3>
         <div className="flex flex-wrap items-center gap-2">
           {canDisable && (
@@ -1277,6 +1328,9 @@ function BillingLinkDetailPanel({
               label="Trial"
               value={planMeta.trialCode ? `${planMeta.trialDays}-day · card required · ${planMeta.trialCode}` : '—'}
             />
+            {planMeta.offerCode && (
+              <SummaryField label="Offer" value={`First ${planMeta.offerDays} days free · card required · ${planMeta.offerCode}`} />
+            )}
             <SummaryField label="Seat count" value={record.seatCount ?? '—'} />
             <SummaryField label="CRM linked" value={record.crmLinked ? 'Yes' : 'No'} />
             <SummaryField label="Expected recurring" value={formatCents(record.expectedRecurringCents, record.currency)} />

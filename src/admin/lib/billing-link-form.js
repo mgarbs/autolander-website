@@ -16,6 +16,17 @@ export function isTrialPlanChoice(code) {
   return String(code || '').trim().toUpperCase() === TRIAL_PLAN_CHOICE;
 }
 
+// "Team, first month free" (Notion Issues #303): a UI-only choice like the trial. It
+// becomes `planCode:'PRO_TEAM', billingInterval:'monthly', offerCode:'team_first_month_v1'`
+// with the chosen seats, no setup fee and no coupon. New customers only: the cloud checks.
+export const TEAM_FIRST_MONTH_CHOICE = 'TEAM_FIRST_MONTH_FREE';
+export const TEAM_FIRST_MONTH_CODE = 'team_first_month_v1';
+export const TEAM_FIRST_MONTH_DAYS = 30;
+
+export function isTeamFirstMonthChoice(code) {
+  return String(code || '').trim().toUpperCase() === TEAM_FIRST_MONTH_CHOICE;
+}
+
 const PLAN_CODES = new Set(['STARTER', 'GROWTH', 'PRO', 'PRO_TEAM']);
 const BILLING_INTERVALS = new Set(['monthly', 'annual']);
 const CRM_SNAPSHOT_FIELDS = ['email', 'phone', 'firstName', 'lastName', 'businessName', 'website'];
@@ -93,12 +104,14 @@ function normalizeSelectedCrm(selectedCrm) {
 export function buildBillingLinkPayload({ form = {}, selectedOrg, selectedCrm, accountAttach } = {}) {
   const planChoice = text(form.planCode, 40).toUpperCase();
   const isTrial = isTrialPlanChoice(planChoice);
-  const planCode = isTrial ? TRIAL_BASE_PLAN : planChoice;
+  const isOffer = isTeamFirstMonthChoice(planChoice);
+  const planCode = isTrial ? TRIAL_BASE_PLAN : isOffer ? 'PRO_TEAM' : planChoice;
   if (!PLAN_CODES.has(planCode)) return { ok: false, error: 'Choose a supported plan.' };
 
   // A trial is monthly by catalog definition — the interval control is hidden
-  // for it in the UI, so whatever the form still holds is ignored here.
-  const billingInterval = isTrial ? TRIAL_INTERVAL : text(form.billingInterval, 20).toLowerCase();
+  // for it in the UI, so whatever the form still holds is ignored here. The
+  // free first month is monthly too.
+  const billingInterval = isTrial || isOffer ? TRIAL_INTERVAL : text(form.billingInterval, 20).toLowerCase();
   if (!BILLING_INTERVALS.has(billingInterval)) {
     return { ok: false, error: 'Choose monthly or annual billing.' };
   }
@@ -119,16 +132,24 @@ export function buildBillingLinkPayload({ form = {}, selectedOrg, selectedCrm, a
     };
   }
 
+  if (isOffer && !orgId && !crm?.crmSnapshot?.email) {
+    return {
+      ok: false,
+      error: 'The free first month is for new customers only: pick a GoHighLevel opportunity with an email, or attach an AutoLander account, so that can be checked.',
+    };
+  }
+
   const payload = {
     planCode,
     billingInterval,
-    withSetupFee: isTrial ? false : form.setupFee === true,
+    withSetupFee: isTrial || isOffer ? false : form.setupFee === true,
     ...(orgId ? { orgId } : {}),
   };
 
   if (!orgId && !isTrial && accountAttach === 'none') payload.accountAttach = 'none';
 
   if (isTrial) payload.trialCode = TRIAL_CODE;
+  if (isOffer) payload.offerCode = TEAM_FIRST_MONTH_CODE;
 
   if (planCode === 'PRO_TEAM') {
     const seatSelection = normalizeTeamSeats(form);
@@ -136,7 +157,7 @@ export function buildBillingLinkPayload({ form = {}, selectedOrg, selectedCrm, a
     payload.seats = seatSelection.seats;
   }
 
-  const couponId = isTrial ? '' : text(form.couponId, 200);
+  const couponId = isTrial || isOffer ? '' : text(form.couponId, 200);
   if (couponId) payload.couponId = couponId;
 
   if (crm) {
@@ -150,4 +171,13 @@ export function buildBillingLinkPayload({ form = {}, selectedOrg, selectedCrm, a
   }
 
   return { ok: true, payload };
+}
+
+// A cloud that does not know the free first month (an older version after a roll-back)
+// ignores offerCode and answers with a normal team link: full price on day one. The
+// cloud's own planMeta on the new link is the only proof that the offer is in it.
+export function offerNotApplied(payload, response) {
+  if (!payload?.offerCode) return false;
+  const link = response?.request || response?.checkoutRequest || response;
+  return link?.planMeta?.offerCode !== payload.offerCode;
 }
