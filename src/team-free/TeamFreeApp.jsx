@@ -1,6 +1,6 @@
 import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
-import { CONTACT, FORM_OPEN, META, TEAM_FREE_VARIANT } from '../../shared/team-free-content.js';
+import { CONTACT, FORM_OPEN, FORM_ROUTE, META, TEAM_FREE_VARIANT } from '../../shared/team-free-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
 import SiteNav from '../components/SiteNav.jsx';
 import StaticIsland from '../components/StaticIsland.jsx';
@@ -15,19 +15,26 @@ import './team-free.css';
  * /team-first-month-free/: team plans with the first month free, for dealerships that are new to AutoLander.
  *
  * Unlisted: noindex, nofollow (in the shell from scripts/spa-fallback.mjs; this component re-asserts it on mount), in no
- * sitemap and linked from no page. Same demo form and same tracking contract as /team/: one PageView (main.jsx, or Root
- * when it mounts this app), one ViewContent for the page, ApplicationOpened when the form opens, the form's own events
- * after that. Applications carry form_context 'team' and page_variant TEAM_FREE_VARIANT. While FORM_OPEN is false there
- * is no button that opens the form: its code is never loaded, and the page sends its PageView and its ViewContent only.
+ * sitemap and linked from no page. Same tracking contract as /team/: one PageView (main.jsx, or Root when it mounts this
+ * app), one ViewContent for the page, ApplicationOpened when the form opens, the form's own events after that. FORM_ROUTE
+ * decides which form that is: the page's own, or the shared demo form with form_context 'team' and page_variant
+ * TEAM_FREE_VARIANT. While FORM_OPEN is false there is no button that opens a form: its code is never loaded, and the page
+ * sends its PageView and its ViewContent only.
  */
 
-// Same lazy module as App.jsx and TeamApp.jsx, so the demo form is one shared chunk.
-let demoApplicationPromise = null;
-const loadDemoApplication = () => {
-  if (!demoApplicationPromise) demoApplicationPromise = import('../components/DemoApplication.jsx');
-  return demoApplicationPromise;
+// The form of the chosen route, loaded when somebody is about to open it. The shared one is the same lazy module as in
+// App.jsx and TeamApp.jsx, so it stays one chunk.
+const FORMS = {
+  webhook: { load: () => import('./TeamFreeForm.jsx'), props: { contact: CONTACT } },
+  worker: { load: () => import('../components/DemoApplication.jsx'), props: { formContext: 'team', pageVariant: TEAM_FREE_VARIANT } },
 };
-const DemoApplication = lazy(loadDemoApplication);
+const FORM = FORMS[FORM_ROUTE];
+let formPromise = null;
+const loadForm = () => {
+  if (!formPromise) formPromise = FORM.load();
+  return formPromise;
+};
+const RequestForm = lazy(loadForm);
 
 // 'auto' follows index.css, which turns smooth scrolling off under prefers-reduced-motion.
 const scrollBehavior = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
@@ -75,7 +82,7 @@ export default function TeamFreeApp({ prerendered = false, restHtml = '' } = {})
   }, []);
 
   const warmDemoApplication = useCallback(() => {
-    loadDemoApplication().catch(() => {});
+    loadForm().catch(() => {});
   }, []);
 
   // As in App.jsx and TeamApp.jsx: a mouse press or a tap opens, one ApplicationOpened per session.
@@ -99,7 +106,7 @@ export default function TeamFreeApp({ prerendered = false, restHtml = '' } = {})
     setIsApplicationOpen(false);
   }, []);
 
-  // The shared demo form as a modal dialog, exactly as on /team/: the page behind is inert, focus moves into the form (its
+  // The form as a modal dialog, exactly as on /team/: the page behind is inert, focus moves into the form (its
   // first field when a key opened it; the dialog itself for a tap or click, so no phone keyboard pops up), Escape closes
   // it, and focus goes back to the button that opened it.
   useEffect(() => {
@@ -197,7 +204,7 @@ export default function TeamFreeApp({ prerendered = false, restHtml = '' } = {})
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Book your free demo" tabIndex={-1} className="outline-none">
           <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <DemoApplication onClose={closeDemoApplication} formContext="team" pageVariant={TEAM_FREE_VARIANT} />
+            <RequestForm onClose={closeDemoApplication} {...FORM.props} />
           </Suspense>
         </div>
       )}

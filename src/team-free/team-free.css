@@ -2,8 +2,8 @@
  * /team-first-month-free/ only. Loaded by the lazy TeamFreeApp chunk, never by the homepage or /team/.
  *
  * Same isolation contract as src/team/team.css: src/index.css carries `@source not "./team-free"`, so nothing in this
- * folder adds a rule to the homepage stylesheet. The utilities this page and the shared demo form need are built here, in
- * a later cascade layer than the homepage's `utilities`, so a re-appended homepage stylesheet cannot outrank them.
+ * folder adds a rule to the homepage stylesheet. The utilities this page and its form need are built here, in a later
+ * cascade layer than the homepage's `utilities`, so a re-appended homepage stylesheet cannot outrank them.
  */
 @layer theme, base, components, utilities, teamfree;
 @import "tailwindcss/theme.css" layer(theme);
