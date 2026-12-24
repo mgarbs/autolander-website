@@ -22,6 +22,8 @@ test('route shells carry covered inline CSS and preserve full CSS on the shared 
   // [dist dir, hydrate id]: the AEO and GEO page lives at AI_VISIBILITY_DIR but keeps its internal id.
   const liveRender = { team: renderTeam, 'team-free': renderTeamFree, reps: renderReps, 'ai-visibility': renderAiVisibility, 'paid-ads': renderPaidAds, 'dealer-websites': renderDealerWebsites };
   const entryName = { team: 'TeamApp', 'team-free': 'TeamFreeApp', reps: 'RepsApp', 'ai-visibility': 'AiVisibilityApp', 'paid-ads': 'PaidAdsApp', 'dealer-websites': 'DealerWebsitesApp' };
+  // The entry file by its real name: the build also makes a tiny helper that is called index-*.js.
+  const entryChunk = read('dist/index.html').match(/\/assets\/index-[\w-]+\.js/)[0];
   for (const [dir, route] of [['team', 'team'], [TEAM_FREE_DIR, 'team-free'], [REPS_DIR, 'reps'], [AI_VISIBILITY_DIR, 'ai-visibility'], [PAID_ADS_DIR, 'paid-ads'], [WEBSITE_DIR, 'dealer-websites']]) {
     const html = read(`dist/${dir}/index.html`);
     const styles = [...html.matchAll(/<style data-inline-route-css>([\s\S]*?)<\/style>/g)];
@@ -37,7 +39,7 @@ test('route shells carry covered inline CSS and preserve full CSS on the shared 
     assert.match(preloads[0], new RegExp(`^/assets/${entryName[route]}-[\\w-]+\\.js$`));
     // The page our ads for salespeople lead to has a one-line footer of its own.
     assert.equal(preloads.some((href) => /\/assets\/SiteFooter-/.test(href)), route !== 'reps', `${route}: SiteFooter chunk preloaded`);
-    assert.ok(!preloads.some((href) => /\/assets\/index-/.test(href)), `${route}: entry chunk is not preloaded twice`);
+    assert.ok(!preloads.includes(entryChunk), `${route}: entry chunk is not preloaded twice`);
     for (const href of preloads) assert.ok(existsSync(`dist${href}`), `${route}: ${href} exists`);
     const root = html.match(/<!--AL_STATIC_PAGE_START-->([\s\S]*?)<!--AL_STATIC_PAGE_END-->/)[1];
     assertClassCoverage(root, styles[0][1], allowlist);
