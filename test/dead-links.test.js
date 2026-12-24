@@ -157,6 +157,13 @@ const aeoDraftBaseline = () => {
       state[a.slug] = { status: 'published', publishedAt: '2026-10-01' };
     }
   }
+  // A Blog Studio post can link to an AEO article (one does since 2026-11-09). While the simulation
+  // keeps that article a draft, the post's link is held by design and is not a forward link inside
+  // the AEO order either, so such a post stays a draft here.
+  for (const post of loadBlogPosts()) {
+    const text = JSON.stringify(post);
+    if (AEO.some((a) => text.includes(`${articlePath(a)})`))) state[post.slug] = { status: 'draft', publishedAt: null };
+  }
   return state;
 };
 

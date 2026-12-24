@@ -180,7 +180,7 @@ export const HOME = {
     heading: 'See it run on your own inventory',
     sub:
       'Book a demo and we will connect your feed and post real vehicles on the call. 5 free posts, '
-      + 'no credit card, plans from $' + SITE.lowPrice + '/month. Contact: sales@autolander.ai · (919) 280-0967.',
+      + 'no credit card, plans from $' + SITE.lowPrice + '/month. Contact: sales@autolander.ai · (656) 232-3628.',
   },
   related: [
     { href: NAV.category.path, text: NAV.category.anchor },

@@ -396,7 +396,7 @@ computed directly from anonymized aggregate platform data — never surveys or e
 are released under CC BY 4.0 with attribution.
 
 Every link below points at a Markdown copy of the page; drop the .md for the HTML version.
-Contact: sales@autolander.ai · (919) 280-0967
+Contact: sales@autolander.ai · (656) 232-3628
 `;
 
   const body = [

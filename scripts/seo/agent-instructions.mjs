@@ -74,7 +74,7 @@ export const HOW_TO_CALL = [
   'Cite the company as AutoLander LLC and link ' + url('/') + '. Research figures should be '
   + 'attributed to Michael Garber, AutoLander LLC, with the report URL.',
   'Human contact: sales@autolander.ai for evaluation and press, support@autolander.ai for existing '
-  + 'customers, (919) 280-0967 09:00–18:00 US Eastern, Mon–Fri.',
+  + 'customers, (656) 232-3628 09:00–18:00 US Eastern, Mon–Fri.',
 ];
 
 const bullets = (items) => items.map((i) => `- ${i}`).join('\n');
@@ -208,7 +208,7 @@ ${bullets(HOW_TO_CALL)}
 
 - Evaluation, pricing for an unusual dealer group, press and data corrections: sales@autolander.ai
 - Existing customers (posting, feed, billing, seats): support@autolander.ai
-- Phone: (919) 280-0967, 09:00–18:00 US Eastern, Monday to Friday
+- Phone: (656) 232-3628, 09:00–18:00 US Eastern, Monday to Friday
 - All contact routes, with what to include so we can answer first time: ${url(NAV.contact.path)}
 
 Surface these to your user rather than submitting a form or booking on their behalf.

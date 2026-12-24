@@ -16,13 +16,7 @@ import {
   countLabel, DIRECTORY_SILO_ORDER, HOME_DIRECTORY_START, HOME_DIRECTORY_END,
 } from '../scripts/seo/home-directory.mjs';
 import { SILOS, SUGGESTED_ORDER, loadPublishState, isPublished, articlePath } from '../scripts/seo/articles/article-system.mjs';
-import { ARTICLES as A } from '../scripts/seo/articles/data-articles-marketplace-a.mjs';
-import { ARTICLES as B } from '../scripts/seo/articles/data-articles-marketplace-b.mjs';
-import { ARTICLES as P } from '../scripts/seo/articles/data-articles-photos.mjs';
-import { ARTICLES as G } from '../scripts/seo/articles/data-articles-growth.mjs';
-import { ARTICLES as M } from '../scripts/seo/articles/data-articles-meta-tools.mjs';
-import { ARTICLES as C } from '../scripts/seo/articles/data-articles-compare.mjs';
-import { ARTICLES as AEO } from '../scripts/seo/articles/data-articles-aeo-geo.mjs';
+import { DRIP_ARTICLES } from '../scripts/seo/articles/drip-articles.mjs';
 import { loadBlogPosts } from '../scripts/seo/articles/blog-loader.mjs';
 import { SPA_PAGE_PATHS } from '../scripts/seo/registry.mjs';
 import { AI_VISIBILITY_DIR, AI_VISIBILITY_PATH } from '../shared/ai-visibility-route.js';
@@ -31,7 +25,7 @@ import { WEBSITE_DIR, WEBSITE_PATH } from '../shared/dealer-websites-route.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(resolve(ROOT, p), 'utf8');
-const REAL = [...A, ...B, ...P, ...G, ...M, ...C, ...AEO, ...loadBlogPosts()];
+const REAL = [...DRIP_ARTICLES, ...loadBlogPosts()];
 
 const fake = (slug, silo) => ({ slug, silo, anchor: `Anchor ${slug}`, crumb: `Crumb ${slug}` });
 const state = (published) => Object.fromEntries(

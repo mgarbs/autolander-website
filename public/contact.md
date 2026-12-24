@@ -6,7 +6,7 @@ Source: https://autolander.ai/contact/
 Author: The AutoLander team  
 Updated: September 3, 2026
 
-**Short answer:** AutoLander is built and operated by AutoLander LLC, 5830 Memorial Hwy, Apt 1322, Tampa, FL 33615, United States. Sales and demo requests: sales@autolander.ai. Existing customers with a posting, feed or billing problem: support@autolander.ai. Phone (919) 280-0967, 9am–6pm US Eastern, Monday to Friday. We answer email within one business day.
+**Short answer:** AutoLander is built and operated by AutoLander LLC, 5830 Memorial Hwy, Apt 1322, Tampa, FL 33615, United States. Sales and demo requests: sales@autolander.ai. Existing customers with a posting, feed or billing problem: support@autolander.ai. Phone (656) 232-3628, 9am–6pm US Eastern, Monday to Friday. We answer email within one business day.
 
 AutoLander is Facebook Marketplace software for car dealerships and independent sales reps in the United States, Canada and Spanish-speaking Latin America, built and operated by AutoLander LLC. Whether you are evaluating the platform, already running it on your lot, writing about the used-car market, or building an agent that needs to reach a human here, the routes below all reach the same small team.
 
@@ -36,7 +36,7 @@ Journalists and analysts citing the Facebook Marketplace Used-Car Report 2026, o
 
 AutoLander LLC is a United States company. Phone is answered during US Eastern business hours; outside those hours email is faster than voicemail.
 
-- Phone: (919) 280-0967 — 9am to 6pm US Eastern, Monday to Friday.
+- Phone: (656) 232-3628 — 9am to 6pm US Eastern, Monday to Friday.
 - Sales email: sales@autolander.ai — replies within one business day.
 - Support email: support@autolander.ai — replies within one business day; posting outages sooner.
 - Postal address: AutoLander LLC, 5830 Memorial Hwy, Apt 1322, Tampa, FL 33615, United States.
@@ -56,7 +56,7 @@ Support questions about a live lot almost always come down to one vehicle, one f
 
 Email is answered within one business day, and usually the same day during US Eastern business hours. A posting outage affecting a whole lot is treated as urgent and jumps the queue — send it to support@autolander.ai or raise it from the Support button in the desktop app, which attaches the diagnostic logs we need.
 
-Phone ((919) 280-0967) is answered 9am–6pm US Eastern, Monday to Friday. We do not run a 24/7 phone line, and we would rather say so than let it ring.
+Phone ((656) 232-3628) is answered 9am–6pm US Eastern, Monday to Friday. We do not run a 24/7 phone line, and we would rather say so than let it ring.
 
 ## Do you offer a demo before we pay?
 
@@ -82,7 +82,7 @@ AutoLander LLC, 5830 Memorial Hwy, Apt 1322, Tampa, FL 33615, United States.
 
 ### What is AutoLander’s phone number?
 
-(919) 280-0967. The line is answered 9am to 6pm US Eastern, Monday to Friday. Outside those hours email sales@autolander.ai or support@autolander.ai — it is answered faster than voicemail.
+(656) 232-3628. The line is answered 9am to 6pm US Eastern, Monday to Friday. Outside those hours email sales@autolander.ai or support@autolander.ai — it is answered faster than voicemail.
 
 ### How do I contact AutoLander support?
 

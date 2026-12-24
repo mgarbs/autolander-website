@@ -54,7 +54,7 @@ export const PAGES = [
           + 'it day to day, which is the whole of the claim to authority here — the numbers are not '
           + 'reported second-hand from an industry survey, they are computed from the production system '
           + 'he operates.',
-          'For data questions, corrections or media enquiries: sales@autolander.ai, or (919) 280-0967.',
+          'For data questions, corrections or media enquiries: sales@autolander.ai, or (656) 232-3628.',
         ],
       },
       {
@@ -113,7 +113,7 @@ export const PAGES = [
       [
         'Who is behind AutoLander?',
         'AutoLander is built and operated by AutoLander LLC. Its co-founder, Michael Garber, writes the '
-        + 'company’s published research and can be reached at sales@autolander.ai or (919) 280-0967.',
+        + 'company’s published research and can be reached at sales@autolander.ai or (656) 232-3628.',
       ],
       [
         'Where do AutoLander’s statistics come from?',
