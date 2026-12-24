@@ -271,9 +271,10 @@ export default function TeamFreeForm({ onClose, contact }) {
               <span>Text me about my demo.</span>
             </label>
 
+            {/* Left empty by people. Not named "company": Chrome fills that from a saved address, and the application is refused. */}
             <input
               type="text"
-              name="company"
+              name="al_hp_q"
               tabIndex="-1"
               autoComplete="off"
               value={form.company}
