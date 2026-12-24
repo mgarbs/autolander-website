@@ -31,6 +31,8 @@ test('legacy queues one config, drains queued events once, loads only on a trigg
   assert.match(h.scripts[0].src, /^https:\/\/www.googletagmanager.com\/gtag\/js\?id=G-30H80LZMCH$/);
   assert.equal(h.scripts[0].async, true);
   assert.equal(h.timers.size, 0);
+  assert.equal(h.window.listeners.get('load').length, 1, 'only the late loader of al-ads-v1.js stays');
+  h.window.listeners.delete('load');
   assert.equal([...h.window.listeners.values(), ...h.document.listeners.values()].flat().length, 0);
 });
 
@@ -38,7 +40,8 @@ test('legacy timer starts 8000ms after load; eager and hidden tabs load immediat
   const h = browser({ ready: 'loading' }); h.run();
   assert.equal(h.timers.size, 0); h.window.emit('load');
   assert.deepEqual([...h.timers.values()].map((t) => t.delay), [8000]);
-  [...h.timers.values()][0].fn(); assert.equal(h.scripts.length, 1);
+  [...h.timers.values()][0].fn();
+  assert.deepEqual(h.scripts.map((s) => s.src), ['/al-ads-v1.js', 'https://www.googletagmanager.com/gtag/js?id=G-30H80LZMCH']);
   for (const options of [{ eager: true }, {}]) {
     const v = browser(options); v.run();
     v.document.visibilityState = 'hidden'; v.document.emit('visibilitychange');
@@ -78,7 +81,8 @@ test('existing API, tag load/error and early data-al-state resolve without a tim
   const calls = [], stale = browser({ gtag: (...args) => calls.push(args) }); stale.run(); stale.run();
   stale.window.alTags.ga('chat_opened', {}); stale.window.emit('pointerdown');
   assert.equal(calls.length, 1); assert.equal(calls[0][0], 'event');
-  assert.equal(stale.scripts.length + stale.timers.size + stale.window.listeners.size, 0);
+  assert.deepEqual([...stale.window.listeners.keys()], ['load'], 'only the late loader of al-ads-v1.js');
+  assert.equal(stale.scripts.length + stale.timers.size, 0);
 });
 
 test('GA cookie bridge preserves returning client IDs and uses the apex Domain only for _ga', () => {

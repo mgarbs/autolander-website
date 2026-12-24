@@ -37,7 +37,7 @@ export function browser({ url = 'https://autolander.ai/', cookies = {}, tag = nu
   const context = vm.createContext({ window, document, location: window.location, crypto: webcrypto, URL, URLSearchParams, Uint32Array });
   return { window, document, context, jar, writes, scripts, timers, node, session,
     read: (k) => decodeURIComponent(jar.get(k) || ''),
-    run: () => vm.runInContext(tagsSource, context),
+    run: (source = tagsSource) => vm.runInContext(source, context),
   };
 }
 
