@@ -53,3 +53,16 @@ test('every page with the form opens it through the shared rule, and every demo 
     for (const button of buttons) assert.match(button, /onClick=/, `${file}: ${button.slice(0, 160)}`);
   }
 });
+
+test('the hidden robot field has no name a browser would fill in', () => {
+  // A saved address fills every field it knows, the hidden one too, and an application with a value there is refused.
+  for (const file of ['../src/components/DemoApplication.jsx', '../src/team-free/TeamFreeForm.jsx']) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    const hidden = [...source.matchAll(/<input\b(?:[^>]|=>)*?\/>/g)].map(([tag]) => tag).filter((tag) => tag.includes('aria-hidden="true"'));
+    assert.equal(hidden.length, 1, file);
+    const names = [...hidden[0].matchAll(/\b(?:name|id|placeholder|aria-label)="([^"]*)"/g)].map(([, value]) => value);
+    assert.ok(names.length > 0, file);
+    for (const name of names) assert.doesNotMatch(name, /company|organi[sz]ation|business|dealer|name|mail|phone|tel|address|city|state|zip|country|url|web/i, file);
+    assert.ok(hidden[0].includes("update('company', event.target.value)"), `${file}: a filled field must still reach the check`);
+  }
+});
