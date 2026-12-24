@@ -3,6 +3,8 @@
 //                      send the verified server Lead event, mint thank-you token. The /team page's form
 //                      sends form_context 'team' + page_variant (?v=): tag team-demo-request, a note line
 //                      and form_context in the Lead custom_data; content_name stays demo_application_submitted.
+//                      The page 'first month free' (?v= starts with 'free') adds the tag team-free-month-request and
+//                      sends its Lead as team_free_month_requested.
 //   POST /api/ai-scan -> store a scan request, then best-effort CRM + AIScanRequest.
 //   POST /api/ads-apply -> the paid ads page's application: the same pipeline (store, CRM, Meta) under its own
 //                         profile (PAID_ADS_PROFILE): KV prefix ads_apply, tag paid-ads-request, PaidAdsApplication.
@@ -57,6 +59,14 @@ import { WEBSITE_API_PATH, WEBSITE_ERROR_ID, WEBSITE_PATH, WEBSITE_SUCCESS_ID } 
 const ROLE_CHOICES = ['Owner', 'Manager', 'Sales Rep'];
 const TEAM_FORM_CONTEXT = 'team';
 const TEAM_APPLY_TAG = 'team-demo-request';
+// The unlisted page 'first month free' sends the same team form with a page_variant that starts with 'free'.
+const TEAM_FREE_MONTH_TAG = 'team-free-month-request';
+const TEAM_FREE_VARIANT = /^free/;
+// Its Lead carries its own content_name: the custom conversions and audiences built on demo_application_submitted
+// (the other pages' applications) never count a request for this offer.
+const DEMO_LEAD_NAME = 'demo_application_submitted';
+const TEAM_FREE_LEAD_NAME = 'team_free_month_requested';
+const isTeamFreeMonth = (lead) => lead.formContext === TEAM_FORM_CONTEXT && TEAM_FREE_VARIANT.test(lead.pageVariant || '');
 const VEHICLE_COUNT_CHOICES = ['1-50', '51-150', '151+'];
 const APPLY_IP_HOURLY = 12;
 const APPLY_IP_DAILY = 30;
@@ -878,7 +888,10 @@ async function handleApply(request, env, corsHeaders, ctx) {
 
   // Added before the workflow enrolment, so the workflow can already see it. Best effort, like the note.
   if (lead.formContext === TEAM_FORM_CONTEXT && !applyState?.teamTagAdded) {
-    const tagged = await addGhlContactTags(env, config, contactId, [TEAM_APPLY_TAG]);
+    const tagged = await addGhlContactTags(env, config, contactId, [
+      TEAM_APPLY_TAG,
+      ...(isTeamFreeMonth(lead) ? [TEAM_FREE_MONTH_TAG] : []),
+    ]);
     if (!tagged.ok) {
       console.error('[api/apply] GHL team tag failed', tagged.status, tagged.detail);
     } else {
@@ -1397,7 +1410,7 @@ async function recordLeadEvent({
     actionSource: ACTION_SOURCE.website,
     userData,
     customData: {
-      content_name: 'demo_application_submitted',
+      content_name: isTeamFreeMonth(lead) ? TEAM_FREE_LEAD_NAME : DEMO_LEAD_NAME,
       content_category: 'demo',
       lead_type: 'website_application',
       dealership_name: lead.dealershipName,
