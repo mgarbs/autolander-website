@@ -54,6 +54,15 @@ export function normalizeTrial(raw) {
   };
 }
 
+// "Team, first month free" (Notion Issues #303): `offer: { code, days, priceCents,
+// endsAt? }`, only on that link. $0 today, a card on file, the normal monthly price
+// after `days`. Never a `trial`: that block belongs to the Starter card trial.
+export function normalizeOffer(raw) {
+  const offer = normalizeTrial(raw);
+  if (!offer) return null;
+  return { code: offer.code, days: offer.days, priceCents: offer.priceCents, endsAt: offer.endsAt };
+}
+
 // The cloud's durable pay-link contract separates subscription and one-time
 // totals. `cents`/`amountCents` are retained only as backwards-compatible
 // fallbacks for links created before that contract shipped. `payerEmail` only
@@ -77,6 +86,7 @@ export function normalizeSummary(payload) {
     status: payload?.status || 'created',
     livemode: Boolean(payload?.livemode),
     trial: normalizeTrial(payload?.trial),
+    offer: normalizeOffer(payload?.offer),
     payerEmail: normalizePayerEmail(payload?.payerEmail),
   };
 }
@@ -139,5 +149,30 @@ export function trialPresentation(summary) {
     afterTrial,
     terms: `${zero} today · ${days}-day free trial · ${afterTrial}`,
     endsAt: trial.endsAt,
+  };
+}
+
+const DEFAULT_OFFER_DAYS = 30;
+
+// Copy for a "Team, first month free" link. The price is the link's own (the cloud
+// catalog's seat mix); without one the page names no number instead of guessing. The day of
+// the first charge and the way to cancel stand on the page before the card is typed.
+export function offerPresentation(summary, now = new Date()) {
+  const offer = summary?.offer;
+  if (!offer) return null;
+  const days = offer.days || DEFAULT_OFFER_DAYS;
+  const firstCharge = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, now.getHours())
+    .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const monthly = formatMoney(offer.priceCents ?? summary.amountCents ?? Number.NaN, summary.currency);
+  const zero = formatMoney(0, summary.currency);
+  const price = monthly ? `${monthly}/month` : 'your monthly team price';
+  const afterFree = `then ${price} (plus any applicable tax) unless you cancel`;
+  return {
+    todayLabel: `${zero} today`,
+    afterFree,
+    terms: `${zero} today · first ${days} days free · ${afterFree}`,
+    firstCharge: `Start today and your first charge is on ${firstCharge}.`,
+    cancel: 'Cancel before that day under Configuration → Billing in AutoLander and nothing is charged.',
+    endsAt: offer.endsAt,
   };
 }
