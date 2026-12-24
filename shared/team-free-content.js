@@ -6,16 +6,23 @@
  */
 export const TEAM_FREE_DIR = 'team-first-month-free';
 export const TEAM_FREE_PATH = `/${TEAM_FREE_DIR}/`;
-// Goes along with every application sent from this page (page_variant of the demo form) and with its ViewContent.
+// Goes along with this page's ViewContent, and with every application the shared demo form sends from this page.
 export const TEAM_FREE_VARIANT = 'free30';
 
 /**
- * The page opens in two steps. First without its demo form: every main button calls or texts us, and the page sends no
- * application at all. With `true` the same places open the demo form of /team/ (page_variant above).
+ * With `true` every main button opens the form. With `false` the same places call or text us, and the page sends no
+ * request at all.
  */
-export const FORM_OPEN = false;
+export const FORM_OPEN = true;
 
-// The two ways to reach us while the form is closed.
+/**
+ * How a request is sent. Both forms look the same and ask and say the same (test/team-free-request.test.js).
+ * 'webhook': the page's own form (src/team-free/TeamFreeForm.jsx), straight to the CRM.
+ * 'worker': the demo form of /team/ (src/components/DemoApplication.jsx), through /api/apply, with the page_variant above.
+ */
+export const FORM_ROUTE = 'webhook';
+
+// The two ways to reach us while the form is closed, and beside the message when a request could not be sent.
 export const CONTACT = {
   tel: 'tel:+16562323628',
   sms: 'sms:+16562323628?&body=First%20month%20free%20for%20my%20team',

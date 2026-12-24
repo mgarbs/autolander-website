@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { TEAM_IMAGES } from '../shared/page-images.js';
 import {
-  BAR, CLOSE, CONTACT, FORM_OPEN, HERO, META, PRICE, PROOF, QUESTIONS, STEPS, SYSTEM, TEAM_FREE_DIR, TEAM_FREE_PATH, TEAM_FREE_VARIANT,
+  BAR, CLOSE, CONTACT, FORM_OPEN, FORM_ROUTE, HERO, META, PRICE, PROOF, QUESTIONS, STEPS, SYSTEM, TEAM_FREE_DIR, TEAM_FREE_PATH, TEAM_FREE_VARIANT,
 } from '../shared/team-free-content.js';
 import { teamFreeHead } from '../scripts/seo/data-team-free.mjs';
 import { SPA_PAGE_PATHS } from '../scripts/seo/registry.mjs';
@@ -17,8 +17,8 @@ import { renderTeamFree } from './helpers/route-render.js';
 import { HTMLParser } from './helpers/html-text.js';
 
 // /team-first-month-free/: team plans with the first month free. The page is unlisted, says exactly what its content
-// module says, and sends its applications like /team/ does, with a page_variant of its own. FORM_OPEN (content module)
-// decides whether its main buttons open the demo form or call and text us; these tests hold for both.
+// module says, and opens a form that looks and asks like the one on /team/. FORM_OPEN (content module) decides whether its
+// main buttons open that form or call and text us, FORM_ROUTE which way it sends; these tests hold for all of it.
 
 const read = (path) => readFileSync(path, 'utf8');
 const textOf = (html) => new HTMLParser().textOf(html);
@@ -28,6 +28,7 @@ const wordsOf = (value) => {
 };
 const APP = 'src/team-free/TeamFreeApp.jsx';
 const SECTIONS = 'src/team-free/TeamFreeSections.jsx';
+const OWN_FORM = ['src/team-free/TeamFreeForm.jsx', 'src/team-free/request.js'];
 const SHELL = `dist/${TEAM_FREE_DIR}/index.html`;
 
 // The page as the build writes it into the shell: what a visitor or a robot gets without JavaScript.
@@ -65,7 +66,7 @@ test('the live page and the static page say the same thing', () => {
 
 test('no long dashes, in the copy or in the page', () => {
   for (const word of wordsOf([META, HERO, SYSTEM, STEPS, PROOF, PRICE, QUESTIONS, CLOSE, BAR, CONTACT])) assert.doesNotMatch(word, /[\u2012-\u2015]/, word);
-  for (const file of [APP, SECTIONS, 'src/team-free/team-free.css', 'shared/team-free-content.js', 'scripts/seo/data-team-free.mjs']) {
+  for (const file of [APP, SECTIONS, ...OWN_FORM, 'src/team-free/team-free.css', 'shared/team-free-content.js', 'scripts/seo/data-team-free.mjs']) {
     assert.doesNotMatch(read(file), /[\u2012-\u2015]/, file);
   }
 });
@@ -158,7 +159,7 @@ test('the address is spelled the same everywhere it is written out', () => {
 });
 
 test('it takes nothing from the /team/ page, so neither page can change the other', () => {
-  for (const file of [APP, SECTIONS, 'shared/team-free-content.js']) {
+  for (const file of [APP, SECTIONS, ...OWN_FORM, 'shared/team-free-content.js']) {
     assert.doesNotMatch(read(file), /(?:from|import\()\s*['"][^'"]*(?:\/team\/|team-content)/, file);
   }
 });
@@ -173,9 +174,19 @@ test('tracking: one ViewContent of its own, ApplicationOpened once per session, 
   assert.doesNotMatch(read(SECTIONS), /\btrack(?:Custom)?\(/);
 });
 
-test('its applications reach the Worker as team applications marked free30', async (t) => {
+test('FORM_ROUTE names one of the two forms, and its code is not loaded with the page', () => {
+  const app = read(APP);
+  assert.match(app, /webhook: \{ load: \(\) => import\('\.\/TeamFreeForm\.jsx'\), props: \{ contact: CONTACT \} \}/);
+  assert.match(app, /worker: \{ load: \(\) => import\('\.\.\/components\/DemoApplication\.jsx'\), props: \{ formContext: 'team', pageVariant: TEAM_FREE_VARIANT \} \}/);
+  assert.match(app, /<RequestForm onClose=\{closeDemoApplication\} \{\.\.\.FORM\.props\} \/>/);
+  assert.ok(['webhook', 'worker'].includes(FORM_ROUTE), FORM_ROUTE);
+  // Top, price and end; the nav and the bar at the bottom of a phone have no such mark in the static page.
+  assert.equal((main.match(/data-demo-application-trigger="true"/g) || []).length, FORM_OPEN ? 3 : 0);
+  for (const html of [page, ...(existsSync(SHELL) ? [read(SHELL)] : [])]) assert.doesNotMatch(html, /TeamFreeForm-|DemoApplication-|webhook-trigger/);
+});
+
+test('the shared form\'s applications from this page reach the Worker as team applications marked free30', async (t) => {
   assert.equal(TEAM_FREE_VARIANT, 'free30');
-  assert.match(read(APP), /<DemoApplication onClose=\{closeDemoApplication\} formContext="team" pageVariant=\{TEAM_FREE_VARIANT\} \/>/);
 
   const requests = [];
   t.mock.method(globalThis, 'fetch', async (url, init = {}) => {
