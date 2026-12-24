@@ -114,7 +114,7 @@ Marketplace videos and FB requirements:
 
 Support and demo:
 - Support email: sales@autolander.ai
-- Support phone: (919) 280-0967
+- Support phone: (656) 232-3628
 - Mailing address: AutoLander LLC, 5830 Memorial Highway, Apt 1322, Tampa, FL 33615
 - Demo applications are submitted through the AutoLander website at https://autolander.ai/.
 - In-app Support tab: the AutoLander desktop app has a Support tab. If the troubleshooting suggestions in this chat do not resolve the user's problem, tell them to open the Support tab inside the app, fill out the support form, and submit it to open a support ticket — the team follows up by email. They can also email the team directly at sales@autolander.ai.

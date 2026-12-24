@@ -172,7 +172,7 @@ export const orgLd = {
   logo: SITE.origin + '/autolander-logo.png',
   image: SITE.origin + '/og-image.jpg',
   email: 'sales@autolander.ai',
-  telephone: '+1-919-280-0967',
+  telephone: '+1-656-232-3628',
   description: 'Facebook Marketplace software for car dealerships. AutoLander syncs dealer '
     + 'inventory feeds, posts vehicles to Facebook Marketplace, keeps prices current, removes '
     + 'sold units and runs AI photo editing on listing images.',
@@ -210,7 +210,7 @@ export const orgLd = {
       '@type': 'ContactPoint',
       contactType: 'sales',
       email: 'sales@autolander.ai',
-      telephone: '+1-919-280-0967',
+      telephone: '+1-656-232-3628',
       areaServed: ['US', 'CA', 'Latin America'],
       availableLanguage: ['English', 'Spanish', 'French'],
       url: SITE.origin + '/contact/',
@@ -219,7 +219,7 @@ export const orgLd = {
       '@type': 'ContactPoint',
       contactType: 'customer support',
       email: 'support@autolander.ai',
-      telephone: '+1-919-280-0967',
+      telephone: '+1-656-232-3628',
       areaServed: ['US', 'CA', 'Latin America'],
       availableLanguage: ['English', 'Spanish', 'French'],
       url: SITE.origin + '/contact/',

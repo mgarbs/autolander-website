@@ -112,7 +112,7 @@ test('about, contact and privacy each publish 500+ characters', () => {
 test('the contact page states the postal address, phone and both inboxes', () => {
   const html = read(pub('contact/index.html'));
   for (const needle of [
-    '5830 Memorial Hwy', 'Tampa', '33615', '(919) 280-0967',
+    '5830 Memorial Hwy', 'Tampa', '33615', '(656) 232-3628',
     'sales@autolander.ai', 'support@autolander.ai', 'AutoLander LLC',
   ]) {
     assert.ok(html.includes(needle), `contact page must state "${needle}"`);

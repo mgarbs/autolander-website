@@ -16,7 +16,7 @@ We publish original research about the dealer side of Facebook Marketplace becau
 
 Michael Garber, co-founder of AutoLander LLC. He built the platform the data comes from and runs it day to day, which is the whole of the claim to authority here — the numbers are not reported second-hand from an industry survey, they are computed from the production system he operates.
 
-For data questions, corrections or media enquiries: sales@autolander.ai, or (919) 280-0967.
+For data questions, corrections or media enquiries: sales@autolander.ai, or (656) 232-3628.
 
 ## How is the data in your reports produced?
 
@@ -48,7 +48,7 @@ None. AutoLander is an independent product and is not affiliated with, endorsed 
 
 ### Who is behind AutoLander?
 
-AutoLander is built and operated by AutoLander LLC. Its co-founder, Michael Garber, writes the company’s published research and can be reached at sales@autolander.ai or (919) 280-0967.
+AutoLander is built and operated by AutoLander LLC. Its co-founder, Michael Garber, writes the company’s published research and can be reached at sales@autolander.ai or (656) 232-3628.
 
 ### Where do AutoLander’s statistics come from?
 
