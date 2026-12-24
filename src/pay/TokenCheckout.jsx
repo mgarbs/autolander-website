@@ -2,13 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { CalendarClock, CheckCircle2, Loader2, Lock, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { getPaySummary, openPaySession, PayApiError, redirectToCheckout } from './lib/pay-api.js';
 import { buildAttributionSnapshot } from './lib/attribution.js';
-import { amountPresentation, normalizeSummary, trialPresentation } from './lib/summary.js';
+import { amountPresentation, normalizeSummary, offerPresentation, trialPresentation } from './lib/summary.js';
 import { formatTrialEnd } from './lib/trial.js';
 import { downloadSetupHref, nextStepsSegments, trialNextStepsSegments } from './lib/next-steps.js';
 
 // On the success view the cloud only learns some display copy once the Stripe
 // webhook lands, which is usually seconds after the customer is returned here:
-// a card-required trial's `trial.endsAt`, and (for a return that carried a
+// a card-required trial's `trial.endsAt` (or the free first month's
+// `offer.endsAt`), and (for a return that carried a
 // Stripe session id) the payer e-mail on links whose checkout session is not
 // complete at Stripe yet. Re-fetch the summary a handful of times (never more)
 // until it arrives; the copy degrades gracefully if it does not.
@@ -97,7 +98,7 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
     // customer off the success view — it only refreshes display copy. Same
     // deferred idiom as above.
     if (!isSuccessReturn || !summary) return undefined;
-    const needsTrialEnd = Boolean(summary.trial && !summary.trial.endsAt);
+    const needsTrialEnd = Boolean((summary.trial && !summary.trial.endsAt) || (summary.offer && !summary.offer.endsAt));
     const needsPayerEmail = Boolean(sessionId) && !summary.payerEmail;
     if (!needsTrialEnd && !needsPayerEmail) return undefined;
     if (trialPollAttempts >= TRIAL_END_POLL_MAX) return undefined;
@@ -178,16 +179,35 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
         </CenteredCard>
       );
     }
+    const offer = offerPresentation(summary);
+    const firstChargeLabel = formatTrialEnd(offer?.endsAt);
     return (
       <CenteredCard>
         <IconBadge tone="emerald"><CheckCircle2 size={28} /></IconBadge>
         <h1 className="mt-6 text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl">
-          Payment received
+          {offer ? 'Your free month has started' : 'Payment received'}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-400">
-          Check your email for your receipt and next steps. Your AutoLander team will follow up shortly to get you
-          set up.
+          {offer
+            ? 'Nothing was charged today. Your AutoLander team will follow up shortly to get you set up.'
+            : 'Check your email for your receipt and next steps. Your AutoLander team will follow up shortly to get you set up.'}
         </p>
+        {offer && (
+          <div className="mt-6 w-full rounded-2xl border border-white/10 bg-black/40 p-5 text-left">
+            <p className="flex items-start gap-2 text-sm font-bold text-white">
+              <CalendarClock size={18} className="mt-0.5 shrink-0 text-emerald-300" aria-hidden="true" />
+              <span>
+                {firstChargeLabel
+                  ? `Free until ${firstChargeLabel}`
+                  : `Your first ${summary.offer.days || 30} days are free`}
+              </span>
+            </p>
+            <p className="mt-2 pl-7 text-sm leading-relaxed text-slate-400">{offer.afterFree}</p>
+            <p className="mt-2 pl-7 text-xs font-bold uppercase tracking-widest text-slate-500">
+              Cancel any time under Configuration → Billing in AutoLander
+            </p>
+          </div>
+        )}
         <NextSteps payerEmail={summary?.payerEmail} />
         {summary?.businessName && (
           <p className="mt-4 text-xs font-bold uppercase tracking-widest text-slate-500">{summary.businessName}</p>
@@ -201,7 +221,7 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
       <CenteredCard>
         <IconBadge tone="emerald"><CheckCircle2 size={28} /></IconBadge>
         <h1 className="mt-6 text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl">
-          Already paid
+          {summary?.offer ? 'Already started' : 'Already paid'}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-400">
           This payment link has already been used. If you have questions about your subscription, email{' '}
@@ -251,6 +271,7 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
   // cancel just re-shows this exact same checkout button per the design doc).
   const price = amountPresentation(summary);
   const trial = trialPresentation(summary);
+  const offer = offerPresentation(summary);
   return (
     <CenteredCard>
       {state === 'cancel' && (
@@ -262,7 +283,7 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
 
       <IconBadge tone="blue"><Lock size={26} /></IconBadge>
       <h1 className="mt-6 text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl">
-        {trial ? 'Start your free trial' : 'Complete your payment'}
+        {trial ? 'Start your free trial' : offer ? 'Start your free month' : 'Complete your payment'}
       </h1>
       {summary?.businessName && (
         <p className="mt-1 text-sm font-bold text-slate-400">{summary.businessName}</p>
@@ -277,13 +298,21 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
               {trial.days}-day trial
             </span>
           )}
+          {offer && (
+            <span className="ml-2 inline-block whitespace-nowrap align-middle rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] not-italic tracking-widest text-emerald-300">
+              First month free
+            </span>
+          )}
         </p>
-        {trial ? (
+        {trial || offer ? (
           <>
             <p className="mt-3 text-3xl font-black italic tracking-tight text-white">
-              {trial.todayLabel}
+              {(trial || offer).todayLabel}
             </p>
-            <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-300">{trial.terms}</p>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-slate-300">{(trial || offer).terms}</p>
+            {offer && (
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">{offer.firstCharge} {offer.cancel}</p>
+            )}
           </>
         ) : price && (
           <>
@@ -321,10 +350,12 @@ export default function TokenCheckout({ token, state, sessionId = '' }) {
           ? 'Redirecting to secure checkout…'
           : trial
             ? 'Start my free trial'
-            : 'Continue to secure checkout'}
+            : offer
+              ? 'Start my free month'
+              : 'Continue to secure checkout'}
       </button>
       <p className="mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-600">
-        {trial
+        {trial || offer
           ? 'You will be redirected to Stripe to add your card securely. $0 today.'
           : 'You will be redirected to Stripe to complete your payment securely.'}
       </p>
