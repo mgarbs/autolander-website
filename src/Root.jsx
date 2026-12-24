@@ -8,6 +8,7 @@ import { WEBSITE_PATH } from '../shared/dealer-websites-route.js'
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'))
 const PayApp = lazy(() => import('./pay/PayApp.jsx'))
 const TeamApp = lazy(() => import('./team/TeamApp.jsx'))
+const TeamFreeApp = lazy(() => import('./team-free/TeamFreeApp.jsx'))
 const AiVisibilityApp = lazy(() => import('./ai/AiVisibilityApp.jsx'))
 const PaidAdsApp = lazy(() => import('./ads/PaidAdsApp.jsx'))
 const DealerWebsitesApp = lazy(() => import('./websites/DealerWebsitesApp.jsx'))
@@ -27,6 +28,13 @@ function isTeamPath() {
   if (typeof window === 'undefined') return false
   const path = window.location.pathname
   return path === '/team' || path === '/team/'
+}
+
+// Exact /team-first-month-free only (team plans with the first month free), never a nested or similarly named path.
+function isTeamFreePath() {
+  if (typeof window === 'undefined') return false
+  const path = window.location.pathname
+  return path === '/team-first-month-free' || path === '/team-first-month-free/'
 }
 
 // Exact AI_VISIBILITY_PATH only (the AEO and GEO page with the free AI Visibility Scan), for the same reason.
@@ -77,6 +85,14 @@ export default function Root() {
     return (
       <Suspense fallback={null}>
         <TeamApp />
+      </Suspense>
+    )
+  }
+
+  if (isTeamFreePath()) {
+    return (
+      <Suspense fallback={null}>
+        <TeamFreeApp />
       </Suspense>
     )
   }

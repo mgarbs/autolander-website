@@ -12,6 +12,11 @@ test('pickBoot hydrates only the prerendered page it was built for', () => {
   assert.equal(pickBoot('ai-visibility', '/aeo-geo-for-car-dealers'), 'ai-visibility');
   assert.equal(pickBoot('team', '/team/'), 'team');
   assert.equal(pickBoot('team', '/team'), 'team');
+  assert.equal(pickBoot('team-free', '/team-first-month-free/'), 'team-free');
+  assert.equal(pickBoot('team-free', '/team-first-month-free'), 'team-free');
+  assert.equal(pickBoot('team-free', '/team-first-month-free/extra'), 'spa');
+  assert.equal(pickBoot('team-free', '/team/'), 'spa');
+  assert.equal(pickBoot('team', '/team-first-month-free/'), 'spa');
   assert.equal(pickBoot('paid-ads', '/meta-ads-for-car-dealers/'), 'paid-ads');
   assert.equal(pickBoot('paid-ads', '/meta-ads-for-car-dealers'), 'paid-ads');
   assert.equal(pickBoot('paid-ads', '/team/'), 'spa');

@@ -40,6 +40,7 @@ export default function SiteNav({
   onDownload,
   onPrimaryAction,
   onPrimaryWarm,
+  primaryLink,
 }) {
   const [desktopServicesHovered, setDesktopServicesHovered] = useState(false);
   const [desktopServicesPinned, setDesktopServicesPinned] = useState(false);
@@ -58,7 +59,8 @@ export default function SiteNav({
   const isPaidAds = page === 'paid-ads';
   const isDealerWebsites = page === 'dealer-websites';
   // Pages whose primary action is an in-page form: a real link, so it works before hydration and without JS.
-  const primaryHref = isAiVisibility ? '#scan-form' : isPaidAds ? '#apply-form' : isDealerWebsites ? '#website-request-form' : '';
+  // `primaryLink` ({ href, label }): a page that names its own link for this place.
+  const primaryHref = primaryLink ? primaryLink.href : isAiVisibility ? '#scan-form' : isPaidAds ? '#apply-form' : isDealerWebsites ? '#website-request-form' : '';
   const desktopServicesOpen = desktopServicesHovered || desktopServicesPinned;
 
   const closeMenus = () => {
@@ -92,7 +94,9 @@ export default function SiteNav({
     };
   }, [desktopServicesOpen, mobileMenuOpen, mobileServicesOpen]);
 
-  const primaryLabel = isAiVisibility
+  const primaryLabel = primaryLink
+    ? primaryLink.label
+    : isAiVisibility
     ? 'Get my free scan'
     : isPaidAds
       ? 'Apply now'
