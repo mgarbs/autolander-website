@@ -3,6 +3,7 @@ import test from 'node:test';
 import { handleBooking } from '../worker/src/booking/router.js';
 import { sha256Hex } from '../worker/src/capi/hash.js';
 import { readCounter } from '../worker/src/capi/storage.js';
+import { TEAM_VARIANTS } from '../src/team/variant.js';
 
 // Same as the Worker's own day key (booking/router.js isoDay).
 const isoDay = (date) => date.toISOString().slice(0, 10);
@@ -119,6 +120,48 @@ test('team form: team-demo-request tag, note line and Lead form_context; Lead na
   assert.equal(event.custom_data.lead_type, 'website_application');
   assert.equal(event.custom_data.role, 'Manager');
   assert.equal(event.custom_data.form_context, 'team');
+});
+
+test('the page with the first month free: one more tag in the same call and its own Lead name, the rest as the team form', async (t) => {
+  const requests = installNetworkMock(t);
+  await handleBooking(applyRequest('sub_team_free_month_1234', { form_context: 'team', page_variant: 'free30' }), applyEnv(), {}, {});
+  const tags = tagCalls(requests);
+  assert.equal(tags.length, 1);
+  assert.deepEqual(JSON.parse(tags[0].init.body), { tags: ['team-demo-request', 'team-free-month-request'] });
+  assert.match(noteBody(requests), /\nTeam page application \(v=free30\)\n/);
+  const event = JSON.parse(graphCalls(requests)[0].init.body).data[0];
+  assert.equal(event.event_name, 'Lead');
+  assert.equal(event.custom_data.content_name, 'team_free_month_requested');
+  assert.equal(event.custom_data.form_context, 'team');
+});
+
+test('only the team form can be the free-month page: the homepage form with a free variant stays a normal application', async (t) => {
+  const requests = installNetworkMock(t);
+  await handleBooking(applyRequest('sub_home_free_variant_12', { page_variant: 'free30' }), applyEnv(), {}, {});
+  assert.equal(tagCalls(requests).length, 0);
+  const event = JSON.parse(graphCalls(requests)[0].init.body).data[0];
+  assert.equal(event.custom_data.content_name, 'demo_application_submitted');
+});
+
+test('every application the site sends today stays as it is: the team form with no variant and with each one of /team/, and the home form', async (t) => {
+  assert.equal(TEAM_VARIANTS.some((variant) => variant.startsWith('free')), false);
+  const today = [
+    { form_context: 'team' },
+    ...TEAM_VARIANTS.map((variant) => ({ form_context: 'team', page_variant: variant })),
+    {},
+  ];
+  for (const [index, extra] of today.entries()) {
+    await t.test(JSON.stringify(extra), async (sub) => {
+      const requests = installNetworkMock(sub);
+      const submissionId = `sub_today_unchanged_${index}_123`;
+      await handleBooking(applyRequest(submissionId, extra), applyEnv(), {}, {});
+      assert.deepEqual(tagCalls(requests).map(({ init }) => JSON.parse(init.body).tags), extra.form_context ? [['team-demo-request']] : []);
+      const events = graphCalls(requests).flatMap(({ init }) => JSON.parse(init.body).data);
+      assert.deepEqual(events.map((event) => [event.event_name, event.event_id, event.custom_data.content_name]), [
+        ['Lead', await leadEventId(submissionId), 'demo_application_submitted'],
+      ]);
+    });
+  }
 });
 
 test('homepage form (no form_context): no tag call, no team note line, no form_context in the Lead', async (t) => {

@@ -169,7 +169,9 @@ test('the Worker applies it end to end on the homepage and nowhere else, keeping
 
 test('the built no-transform pages are exactly the pages that load Web Analytics themselves', { skip: !existsSync('dist/index.html') }, () => {
   const files = { '/': 'dist/index.html', '/index.html': 'dist/index.html', [AI_VISIBILITY_PATH]: `dist/${AI_VISIBILITY_DIR}/index.html`, '/team/': 'dist/team/index.html', [PAID_ADS_PATH]: `dist/${PAID_ADS_DIR}/index.html`, [WEBSITE_PATH]: `dist/${WEBSITE_DIR}/index.html` };
-  assert.deepEqual([...NO_TRANSFORM_PATHS].sort(), Object.keys(files).sort());
+  // The server already knows /team-first-month-free/; the page comes with a pull request of its own and is listed above then.
+  const later = existsSync('dist/team-first-month-free/index.html') ? [] : ['/team-first-month-free/'];
+  assert.deepEqual([...NO_TRANSFORM_PATHS].sort(), [...Object.keys(files), ...later].sort());
   for (const [path, file] of Object.entries(files)) {
     const built = readFileSync(file, 'utf8');
     assert.equal((built.match(/data-al-cf-beacon-loader/g) || []).length, 1, path);
