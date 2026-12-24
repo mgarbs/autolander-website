@@ -34,7 +34,7 @@ export const CONTACT = {
 
 export const META = {
   title: 'First month free for your whole team | AutoLander',
-  description: 'Put your whole sales floor on Facebook Marketplace for 30 days, free. For new dealerships with 3 or more salespeople. Then from $39 per salesperson a month, managers free.',
+  description: 'Put your whole sales floor on Facebook Marketplace for 30 days, free. For new team plans with 3 or more salespeople. Then from $39 per salesperson a month, managers free.',
 };
 
 export const HERO = {
@@ -45,7 +45,7 @@ export const HERO = {
   sub: "Your salespeople stopped posting. AutoPilot does it for them. It puts your inventory on Facebook Marketplace through every salesperson's own profile and changes the price when you change it. Your Manager Dashboard shows you who posted. Put your whole floor on it for 30 days and pay nothing.",
   button: 'Apply for a demo',
   watch: 'Watch AutoPilot post',
-  conditions: 'New dealerships with 3 or more salespeople. Your card starts the free month. You pay $0 for 30 days and get a reminder by email 7 days before the first charge. Then from $39 per salesperson a month, month to month. Cancel before day 30 and you pay nothing.',
+  conditions: 'For dealerships starting their first team plan with 3 or more salespeople, also when one of them already uses AutoLander. Your card starts the free month. You pay $0 for 30 days and get a reminder by email 7 days before the first charge. Then from $39 per salesperson a month, month to month. Cancel before day 30 and you pay nothing.',
   points: ['30 days free', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
 };
 
@@ -113,7 +113,7 @@ export const QUESTIONS = {
   items: [
     {
       q: 'Who gets the free month?',
-      a: 'Dealerships that are new to AutoLander and start with 3 or more salespeople. One free month per dealership.',
+      a: 'Dealerships that start their first team plan with 3 or more salespeople, also when one of them already uses AutoLander. One free month per dealership.',
     },
     {
       q: 'Why do you need a card?',
@@ -147,7 +147,7 @@ export const CLOSE = {
   headingAccent: '$0.',
   text: 'Your buyers are scrolling Marketplace tonight. Put your whole floor in front of them.',
   button: 'Apply for a demo',
-  conditions: 'New dealerships with 3 or more salespeople. Then from $39 per salesperson a month. Cancel before day 30 and you pay nothing.',
+  conditions: 'For dealerships starting their first team plan with 3 or more salespeople. Then from $39 per salesperson a month. Cancel before day 30 and you pay nothing.',
 };
 
 // The bar at the bottom of a phone.

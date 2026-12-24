@@ -12,7 +12,7 @@ import { TeamFreeHero, TeamFreeMobileCtaBar, TeamFreeRest } from './TeamFreeSect
 import './team-free.css';
 
 /**
- * /team-first-month-free/: team plans with the first month free, for dealerships that are new to AutoLander.
+ * /team-first-month-free/: team plans with the first month free, for dealerships that start their first team plan.
  *
  * Unlisted: noindex, nofollow (in the shell from scripts/spa-fallback.mjs; this component re-asserts it on mount), in no
  * sitemap and linked from no page. Same tracking contract as /team/: one PageView (main.jsx, or Root when it mounts this
