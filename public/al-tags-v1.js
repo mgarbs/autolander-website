@@ -8,6 +8,8 @@
   if (!(location.protocol === 'https:' && (location.hostname === 'autolander.ai' || location.hostname === 'www.autolander.ai')) || new RegExp(NO_TRACK_PATH_SOURCE).test(location.pathname)) {
     mode = 'off'; queue.length = 0; return;
   }
+  // Google's ads tag: own file, which waits by itself.
+  window.addEventListener('load', function () { var s = document.createElement('script'); s.src = '/al-ads-v1.js'; document.head.appendChild(s); });
   function redact(s) { return String(s || '').replace(/\/pay\/[^/?#\s]+/g, '/pay/:token'); }
   function read(n) {
     try { var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
