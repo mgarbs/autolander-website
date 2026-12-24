@@ -1,0 +1,60 @@
+/*
+ * /team-first-month-free/ only. Loaded by the lazy TeamFreeApp chunk, never by the homepage or /team/.
+ *
+ * Same isolation contract as src/team/team.css: src/index.css carries `@source not "./team-free"`, so nothing in this
+ * folder adds a rule to the homepage stylesheet. The utilities this page and the shared demo form need are built here, in
+ * a later cascade layer than the homepage's `utilities`, so a re-appended homepage stylesheet cannot outrank them.
+ */
+@layer theme, base, components, utilities, teamfree;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(teamfree) source(none);
+@source "./";
+@source "../components/ResponsiveImage.jsx";
+@source "../components/StaticIsland.jsx";
+@source "../lib/";
+@source "../../shared/responsive-images.js";
+@source "../../shared/page-images.js";
+@source "../../shared/responsive-image-manifest.json";
+@source "../../shared/tracking-scope.js";
+@source "../../shared/meta-signal.js";
+@source "../../shared/team-free-content.js";
+@source "../../shared/ai-visibility-route.js";
+@source "../../shared/paid-ads-route.js";
+@source "../../shared/dealer-websites-route.js";
+@source "../components/DemoApplication.jsx";
+@source "../components/SiteNav.jsx";
+@source "../components/SiteFooter.jsx";
+
+/* Same tokens as index.css, so font-display / font-mono resolve identically. */
+@theme {
+  --font-sans: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo', 'Archivo Fallback', 'Archivo Fallback Roboto', 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/* Keyboard focus is always plain to see on the dark page (the demo form keeps its own field styles). */
+.tmf-page :is(main, nav, footer) :is(a, button, summary):focus-visible,
+.tmf-page > div > div button:focus-visible {
+  outline: 3px solid #8bbaff;
+  outline-offset: 3px;
+}
+
+/* The clip's poster button fills a box that clips its edges, so there the ring goes around the box. */
+#autopilot > :has(button:focus-visible) {
+  outline: 3px solid #8bbaff;
+  outline-offset: 3px;
+}
+
+/* The static island below the hero, until the page goes live: each section is laid out only as it nears the screen, so
+   the first paint lays out the nav and the hero alone. */
+[data-al-island] > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Phones: a focused control is never hidden under the bar at the bottom. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 7rem;
+  }
+}

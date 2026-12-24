@@ -1,0 +1,147 @@
+/**
+ * Every word of /team-first-month-free/ (src/team-free/): team plans with the first month free.
+ *
+ * The page is unlisted: noindex, in no sitemap, in no navigation and linked from no page. /team/ keeps its own copy
+ * module (shared/team-content.js); the two share nothing, so a change to one page never touches the other.
+ */
+export const TEAM_FREE_DIR = 'team-first-month-free';
+export const TEAM_FREE_PATH = `/${TEAM_FREE_DIR}/`;
+// Goes along with every application sent from this page (page_variant of the demo form) and with its ViewContent.
+export const TEAM_FREE_VARIANT = 'free30';
+
+/**
+ * The page opens in two steps. First without its demo form: every main button calls or texts us, and the page sends no
+ * application at all. With `true` the same places open the demo form of /team/ (page_variant above).
+ */
+export const FORM_OPEN = false;
+
+// The two ways to reach us while the form is closed.
+export const CONTACT = {
+  tel: 'tel:+16562323628',
+  sms: 'sms:+16562323628?&body=First%20month%20free%20for%20my%20team',
+  call: 'Call (656) 232-3628',
+  text: 'Text us',
+  nav: 'Call us',
+  bar: 'Call',
+};
+
+export const META = {
+  title: 'First month free for your whole team | AutoLander',
+  description: 'Put your whole sales floor on Facebook Marketplace for 30 days, free. For new dealerships with 3 or more salespeople. Then from $39 per salesperson a month, managers free.',
+};
+
+export const HERO = {
+  // Set in capitals on purpose, so it is shown as written ("GMs" keeps its small s).
+  eyebrow: 'FOR DEALER OWNERS, GMs AND SALES MANAGERS · 3 SALESPEOPLE OR MORE',
+  h1Lead: 'First month free.',
+  h1Accent: 'For your whole team.',
+  sub: "Your salespeople stopped posting. AutoPilot does it for them. It puts your inventory on Facebook Marketplace through every salesperson's own profile and changes the price when you change it. Your Manager Dashboard shows you who posted. Put your whole floor on it for 30 days and pay nothing.",
+  button: 'Apply for a demo',
+  watch: 'Watch AutoPilot post',
+  conditions: 'New dealerships with 3 or more salespeople. Your card starts the free month. You pay $0 for 30 days and get a reminder by email 7 days before the first charge. Then from $39 per salesperson a month, month to month. Cancel before day 30 and you pay nothing.',
+  points: ['30 days free', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
+};
+
+export const SYSTEM = {
+  headingLead: 'Thirty days.',
+  headingAccent: 'The full system.',
+  items: [
+    {
+      title: 'Everybody posts. Nobody has to.',
+      body: "One switch. AutoPilot puts the cars from your inventory feed on Marketplace through each salesperson's own profile, 5, 10 or 15 a day per seat.",
+    },
+    {
+      title: 'Your price drops reach the buyer.',
+      body: 'Change a price in your inventory and AutoPilot changes it on the live listing. In one month that was 33,735 price changes for our dealers. Nobody typed one.',
+    },
+    {
+      title: 'You see who posted.',
+      body: "The Manager Dashboard counts every salesperson's cars for today, this week and this month. No more asking. No more \"I posted.\"",
+    },
+    {
+      title: 'The seat stays when they quit.',
+      body: 'Somebody walks out? Hand the seat to your next hire. Your cars go up from the new profile.',
+    },
+  ],
+};
+
+export const STEPS = {
+  heading: 'How the free month works',
+  items: [
+    FORM_OPEN
+      ? { when: 'Today:', title: 'Apply', body: 'Six quick questions. Pick your 15-minute time from the link we send you, or we call you and set it.' }
+      : { when: 'Today:', title: 'Call or text us', body: 'Tell us your store and how many salespeople you have. We set your 15-minute demo with you right there.' },
+    { when: 'The demo:', title: 'Watch your own cars go up', body: 'We post 5 of your own cars while you watch, and we price your team.' },
+    { when: 'Day 1:', title: 'Start your team', body: 'Pick your seats, 3 or more. Your card opens the free month. $0 today. We set your salespeople up with you.' },
+    { when: 'Day 30:', title: 'Keep it or leave it', body: 'A reminder by email comes 7 days earlier. Keep it from $39 per salesperson a month, or cancel before day 30 and pay nothing.' },
+  ],
+};
+
+export const PROOF = {
+  headingLead: 'What happens when',
+  headingAccent: 'nobody has to remember',
+  items: [
+    { figure: '56 cars', body: 'That is what the typical AutoPilot seat on our team plans put up in one month. The typical seat posting by hand put up none.' },
+    { figure: '24 hours', body: 'Half of the seats added to a running team had a car on Marketplace inside a day.' },
+    { figure: '200+', body: 'More than 200 dealerships are on AutoLander today.' },
+  ],
+  // The words that stand beside this picture on /team/ (src/team/static-mirror.js).
+  dashboardCaption: 'Posts, live listings, sold units and who’s online, rep by rep, in the Manager Dashboard. Sold units show up as alerts, so nothing slips.',
+};
+
+export const PRICE = {
+  heading: 'After the free month',
+  tiers: [
+    { name: 'Starter', price: '$39', posts: '5 cars a day' },
+    { name: 'Growth', price: '$59', posts: '10 cars a day' },
+    { name: 'Pro', price: '$79', posts: '15 cars a day' },
+  ],
+  unit: 'per salesperson a month',
+  text: '3 seats or more, any mix. Managers free. Month to month, no contract. Three Starter seats are $117 a month. The first charge comes when the 30 days are over, for the seats you have that day.',
+  button: 'Apply for a demo',
+};
+
+export const QUESTIONS = {
+  heading: 'Questions',
+  items: [
+    {
+      q: 'Who gets the free month?',
+      a: 'Dealerships that are new to AutoLander and start with 3 or more salespeople. One free month per dealership.',
+    },
+    {
+      q: 'Why do you need a card?',
+      a: 'It starts the free month. Before you confirm you see $0 today and your monthly price. You get a reminder by email 7 days before the first charge. Cancel before day 30 and nothing is charged.',
+    },
+    {
+      q: 'How do I cancel?',
+      a: 'In AutoLander under Configuration > Billing. Cancel before day 30 and you pay nothing. Your team keeps posting until the 30 days are over.',
+    },
+    {
+      q: 'What do my salespeople have to do?',
+      a: 'Install AutoLander on their computer, sign in, connect their own Facebook, switch AutoPilot on and leave the app open. The listings come from your inventory feed.',
+    },
+    {
+      q: 'Does it work with our inventory?',
+      a: 'CarGurus and Cars.com connect directly, and many dealer websites load directly too. Inventory systems such as vAuto, HomeNet or DealerCenter can send us a file: you approve it, your provider sets it up, usually within a few business days. We confirm yours before you start.',
+    },
+    {
+      q: 'Do I pay for my managers?',
+      a: 'No. Only salespeople who post take a seat. Managers watch the dashboard free.',
+    },
+    {
+      q: 'Who answers the buyers?',
+      a: "Your salespeople, in Messenger. That's the part that sells cars.",
+    },
+  ],
+};
+
+export const CLOSE = {
+  headingLead: 'Thirty days. Your whole floor.',
+  headingAccent: '$0.',
+  text: 'Your buyers are scrolling Marketplace tonight. Put your whole floor in front of them.',
+  button: 'Apply for a demo',
+  conditions: 'New dealerships with 3 or more salespeople. Then from $39 per salesperson a month. Cancel before day 30 and you pay nothing.',
+};
+
+// The bar at the bottom of a phone.
+export const BAR = { text: 'First month free for your team', button: 'Apply' };
