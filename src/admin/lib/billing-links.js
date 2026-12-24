@@ -1,5 +1,12 @@
 import { ApiError, apiGet, apiPost } from './api.js';
-import { TRIAL_DAYS, TRIAL_PLAN_CHOICE, isTrialPlanChoice } from './billing-link-form.js';
+import {
+  TEAM_FIRST_MONTH_CHOICE,
+  TEAM_FIRST_MONTH_DAYS,
+  TRIAL_DAYS,
+  TRIAL_PLAN_CHOICE,
+  isTeamFirstMonthChoice,
+  isTrialPlanChoice,
+} from './billing-link-form.js';
 import { normalizeCandidates } from './ops.js';
 
 // Helpers for the admin "Payment Links" surface (worker /admin-api/billing-links*
@@ -15,12 +22,21 @@ export const BILLING_LINKS_SETUP_NOTE =
   'Payment links are not configured yet. Set the OPS_ADMIN_TOKEN secret on the Cloudflare Worker '
   + '(wrangler secret put OPS_ADMIN_TOKEN) and the matching OPS_ADMIN_TOKEN on the AutoLander cloud, then redeploy the Worker.';
 
-// Catalog plan codes the cloud accepts verbatim, plus one UI-only choice:
-// STARTER_TRIAL_3D is never sent as a planCode — buildBillingLinkPayload maps
-// it to `planCode:'STARTER', billingInterval:'monthly', trialCode:'starter_3d_v1'`
-// (design doc §3). Kept last so the four real codes keep their positions.
-export { TRIAL_CODE, TRIAL_DAYS, TRIAL_PLAN_CHOICE, isTrialPlanChoice } from './billing-link-form.js';
-export const PLAN_CHOICES = ['STARTER', 'GROWTH', 'PRO', 'PRO_TEAM', TRIAL_PLAN_CHOICE];
+// Catalog plan codes the cloud accepts verbatim, plus two UI-only choices that
+// are never sent as a planCode — buildBillingLinkPayload maps STARTER_TRIAL_3D to
+// `planCode:'STARTER', billingInterval:'monthly', trialCode:'starter_3d_v1'`
+// (design doc §3) and TEAM_FIRST_MONTH_FREE to `planCode:'PRO_TEAM', …,
+// offerCode:'team_first_month_v1'`. Kept last so the four real codes keep their positions.
+export {
+  TEAM_FIRST_MONTH_CHOICE,
+  TEAM_FIRST_MONTH_DAYS,
+  TRIAL_CODE,
+  TRIAL_DAYS,
+  TRIAL_PLAN_CHOICE,
+  isTeamFirstMonthChoice,
+  isTrialPlanChoice,
+} from './billing-link-form.js';
+export const PLAN_CHOICES = ['STARTER', 'GROWTH', 'PRO', 'PRO_TEAM', TRIAL_PLAN_CHOICE, TEAM_FIRST_MONTH_CHOICE];
 
 // "Core" posting plans — the only links the cloud auto-attaches by e-mail and
 // guards against a second live plan (CORE_PLAN_CODES on the cloud). A trial is
@@ -32,6 +48,8 @@ const CORE_PLAN_NAMES = { STARTER: 'Starter', GROWTH: 'Growth', PRO: 'Pro', PRO_
 
 export function isCoreLinkChoice(planChoice) {
   const code = text(planChoice).toUpperCase();
+  // The free first month sells the normal team plan, so it is a core link too.
+  if (isTeamFirstMonthChoice(code)) return true;
   return CORE_PLAN_SET.has(code) && !isTrialPlanChoice(code);
 }
 
@@ -41,14 +59,20 @@ export function corePlanDisplayName(plan) {
 }
 
 // `planMeta` on list/detail rows carries `{ trialCode, trialDays }` for a
-// card-required trial link (Json on CheckoutRequest, no schema change).
+// card-required trial link, `{ offerCode, offerDays }` for a team link with a free
+// first month (Json on CheckoutRequest, no schema change).
 export function normalizePlanMeta(raw) {
   const meta = raw && typeof raw === 'object' ? raw : {};
   const trialCode = text(meta.trialCode);
   const days = Number(meta.trialDays);
+  const offerCode = text(meta.offerCode);
+  const offerDays = Number(meta.offerDays);
   return {
     trialCode,
     trialDays: Number.isSafeInteger(days) && days > 0 ? days : (trialCode ? TRIAL_DAYS : null),
+    ...(offerCode
+      ? { offerCode, offerDays: Number.isSafeInteger(offerDays) && offerDays > 0 ? offerDays : TEAM_FIRST_MONTH_DAYS }
+      : {}),
   };
 }
 
