@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/blog/  
 Author: The AutoLander team  
-Updated: December 23, 2026
+Updated: December 25, 2026
 
 Practical guidance for dealership teams that publish, merchandise, and market vehicle inventory. Start with the latest posts, or browse every published guide by topic.
 
@@ -56,6 +56,8 @@ Practical guidance for dealership teams that publish, merchandise, and market ve
 - [Buy Here Pay Here Marketing: What Actually Works](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [Aged Inventory at a Car Dealership: The 30/45/60 Playbook](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
 - [Free Car Sales Leads: 8 Sources for Dealers and Salespeople](https://autolander.ai/guide/free-car-sales-leads/)
+- [Car Leads for Salesmen: How Salespeople Build a Pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
+- [Should a Dealer Buy Car Leads? A Cost-Per-Sale Worksheet](https://autolander.ai/guide/should-dealers-buy-car-leads/)
 
 ## Guides and playbooks: Facebook’s new seller tools
 

@@ -89,13 +89,13 @@ AutoLander works on the first source only. It is a desktop app for Windows, macO
 
 For an individual salesperson, the best free car leads are the ones that follow the person: people who know you by name. In order, that means your own sold customers, the referrals they send, and reviews that mention you. A personal presence on Marketplace comes next, if your store allows it, because those messages come straight to you.
 
-Searches for free lead generation for a car salesman often hope for a list or an app. We have not seen a free list of ready buyers worth calling, and a site that offers one usually wants something in return. What does work is a routine: car leads for salespeople come from fixed daily time blocks, kept up for at least a month.
+Searches for free lead generation for a car salesman often hope for a list or an app. We have not seen a free list of ready buyers worth calling, and a site that offers one usually wants something in return. What does work is a routine: [car leads for salespeople](https://autolander.ai/guide/car-leads-for-salespeople/) come from fixed daily time blocks, kept up for at least a month.
 
 ## When are free leads not enough?
 
 Free sources have a ceiling, and hours set it. A store with four salespeople and sixty units may find the free sources fully worked and the floor still quiet on weekday afternoons. That is the point where paying for leads or advertising becomes a fair question.
 
-Before spending, check three things: every unit is listed and current, messages get answered within minutes, and you know which source sold last month’s cars. If any of the three is missing, money buys more of the same gaps. If all three are in place, the next question is whether dealers should buy car leads: what kinds exist and what each sale costs. Our piece on [advertising on a budget](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/) covers where the first paid dollars usually go.
+Before spending, check three things: every unit is listed and current, messages get answered within minutes, and you know which source sold last month’s cars. If any of the three is missing, money buys more of the same gaps. If all three are in place, the next question is [whether dealers should buy car leads](https://autolander.ai/guide/should-dealers-buy-car-leads/): what kinds exist and what each sale costs. Our piece on [advertising on a budget](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/) covers where the first paid dollars usually go.
 
 ## Three or more of you posting?
 
@@ -118,7 +118,7 @@ For many used car lots it is their own inventory on Facebook Marketplace, becaus
 
 ### What are the best free car leads for a salesman?
 
-Your own sold customers, referrals and reviews that name you, followed by a personal Marketplace presence if your store permits it. They pay off through a routine: car leads for salespeople come from fixed daily time blocks, kept up for at least a month.
+Your own sold customers, referrals and reviews that name you, followed by a personal Marketplace presence if your store permits it. They pay off through a routine: [car leads for salespeople](https://autolander.ai/guide/car-leads-for-salespeople/) come from fixed daily time blocks, kept up for at least a month.
 
 ### Is there free lead generation software for a car salesman?
 
@@ -138,10 +138,10 @@ It varies by source, and nobody can promise a number. Listing-based leads can st
 - [Car dealership marketing ideas that sell cars](https://autolander.ai/guide/car-dealership-marketing-ideas/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
+- [Car leads for salespeople: how to build your own pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
+- [Should dealers buy car leads? Lead types, vendor questions and cost per sale](https://autolander.ai/guide/should-dealers-buy-car-leads/)
 - [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
 - [Used car dealership advertising on a budget: the $0-first ladder](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/)
-- [How to price used cars competitively (price-to-market)](https://autolander.ai/guide/how-to-price-used-cars-competitively/)
-- [Google Business Profile setup for car dealerships, field by field](https://autolander.ai/guide/google-business-profile-for-car-dealers/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/
