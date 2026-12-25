@@ -64,7 +64,7 @@ Free means no invoice. Each of these costs hours instead. Craigslist is left off
 
 ## How do you generate leads as a car salesman?
 
-Start with what you control: a phone, a personal Facebook profile, a customer book and the speed of your reply. The inventory feed, the website, the CRM setup and the ad budget belong to the store. Good car leads for salespeople come from working the first list hard and asking the store for what only it can supply.
+Start with what you control: a phone, a personal Facebook profile, a customer book and the speed of your reply. The inventory feed, the website, the CRM setup and the ad budget belong to the store. Good [car leads for salespeople](https://autolander.ai/guide/car-leads-for-salespeople/) come from working the first list hard and asking the store for what only it can supply.
 
 For most reps the fastest start is Marketplace: list the store’s vehicles from your own profile, with the store’s permission and its real prices, and answer every message yourself. Facebook Marketplace for car salespeople raises its own questions, such as who keeps the conversations if you leave and what a restriction on your personal account would cost you. Settle them with your manager first.
 
@@ -90,7 +90,7 @@ Show your manager the team plan. The store pays for the seats, everyone keeps th
 
 ## Should you buy car leads?
 
-Sometimes. Leads are bought in two ways: from listing sites, where a package or a posting fee brings inquiries on your own vehicles, and from lead vendors, who sell records of people who filled in a form somewhere else. The first puts your inventory in front of more buyers. The second hands you a name. Those two split further into four kinds (listing-site leads, third-party aggregator leads, credit-application leads and pay-per-listing classifieds), and the question of whether dealers should buy car leads starts with knowing which kind is on the invoice. Paid ads are a different purchase: you pay to send shoppers to your own listings and forms.
+Sometimes. Leads are bought in two ways: from listing sites, where a package or a posting fee brings inquiries on your own vehicles, and from lead vendors, who sell records of people who filled in a form somewhere else. The first puts your inventory in front of more buyers. The second hands you a name. Those two split further into four kinds (listing-site leads, third-party aggregator leads, credit-application leads and pay-per-listing classifieds), and the question of [whether dealers should buy car leads](https://autolander.ai/guide/should-dealers-buy-car-leads/) starts with knowing which kind is on the invoice. Paid ads are a different purchase: you pay to send shoppers to your own listings and forms.
 
 Buying makes sense when three things are true: your free sources are covered, every inquiry you get today is answered within minutes and followed up, and you can trace a sale back to its source. If one is missing, fix it first.
 
@@ -224,6 +224,8 @@ Lead management belongs in your CRM. AutoLander is a desktop app for the listing
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [Meta Muse for car salesmen: the rep’s guide to using it well](https://autolander.ai/compare/meta-muse-for-car-salesmen/)
 - [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
+- [Car leads for salespeople: how to build your own pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
+- [Should dealers buy car leads? Lead types, vendor questions and cost per sale](https://autolander.ai/guide/should-dealers-buy-car-leads/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/

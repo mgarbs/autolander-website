@@ -89,7 +89,7 @@ Facebook Marketplace, because it is free and full of local, in-market buyers. Th
 - [Buy here pay here marketing plays that actually work](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
 - [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
-- [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
+- [Car leads for salespeople: how to build your own pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/

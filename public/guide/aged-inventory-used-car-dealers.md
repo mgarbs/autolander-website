@@ -87,9 +87,9 @@ Only as the last step. Paid attention on a mispriced or badly photographed listi
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
+- [Car leads for salespeople: how to build your own pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
+- [Should dealers buy car leads? Lead types, vendor questions and cost per sale](https://autolander.ai/guide/should-dealers-buy-car-leads/)
 - [Free places to advertise used cars (and the free-ish ones)](https://autolander.ai/guide/free-places-to-advertise-used-cars/)
-- [Used car dealership advertising on a budget: the $0-first ladder](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/)
-- [How to price used cars competitively (price-to-market)](https://autolander.ai/guide/how-to-price-used-cars-competitively/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/

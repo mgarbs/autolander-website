@@ -92,6 +92,8 @@ Nearly all of them — Marketplace coverage, photo upgrades, response speed and 
 - [Buy here pay here marketing plays that actually work](https://autolander.ai/guide/buy-here-pay-here-marketing/)
 - [The 30/45/60-day aged inventory playbook for used car dealers](https://autolander.ai/guide/aged-inventory-used-car-dealers/)
 - [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
+- [Car leads for salespeople: how to build your own pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
+- [Should dealers buy car leads? Lead types, vendor questions and cost per sale](https://autolander.ai/guide/should-dealers-buy-car-leads/)
 
 ---
 AutoLander — Facebook Marketplace software for car dealers. https://autolander.ai/

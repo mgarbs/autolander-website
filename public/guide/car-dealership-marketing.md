@@ -108,6 +108,8 @@ We keep a working list of [27 dealership marketing ideas](https://autolander.ai/
 - [Dealership reviews and AI recommendations: volume, recency and what the words say](https://autolander.ai/aeo-geo/dealership-reviews-ai-recommendations/)
 - [AEO vs SEO for car dealers: what changes and what stays the same](https://autolander.ai/aeo-geo/aeo-vs-seo-for-car-dealers/)
 - [Free car sales leads: eight sources that cost time instead of money](https://autolander.ai/guide/free-car-sales-leads/)
+- [Car leads for salespeople: how to build your own pipeline](https://autolander.ai/guide/car-leads-for-salespeople/)
+- [Should dealers buy car leads? Lead types, vendor questions and cost per sale](https://autolander.ai/guide/should-dealers-buy-car-leads/)
 - [What high gas prices mean for car dealers, new and used](https://autolander.ai/blog/high-gas-prices-car-dealers/)
 - [What a Fed rate hike means for car dealers, new and used](https://autolander.ai/blog/fed-rate-hike-car-dealers/)
 - [Q4 used car sales playbook for Facebook Marketplace](https://autolander.ai/blog/q4-used-car-sales-facebook-marketplace/)

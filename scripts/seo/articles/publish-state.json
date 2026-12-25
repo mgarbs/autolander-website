@@ -376,16 +376,16 @@
     "publishedAt": null
   },
   "car-leads-for-salespeople": {
-    "status": "draft",
-    "publishedAt": null
+    "status": "published",
+    "publishedAt": "2026-12-25"
   },
   "facebook-marketplace-for-car-salespeople": {
     "status": "draft",
     "publishedAt": null
   },
   "should-dealers-buy-car-leads": {
-    "status": "draft",
-    "publishedAt": null
+    "status": "published",
+    "publishedAt": "2026-12-25"
   },
   "autolander-reviews-pricing-alternatives": {
     "status": "draft",
