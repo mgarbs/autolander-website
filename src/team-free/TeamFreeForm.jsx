@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, Loader2, ShieldCheck, UserRound, X, createLucideIcon } from 'lucide-react';
+import { Check, Loader2, ShieldCheck, UserRound, X, createLucideIcon } from 'lucide-react';
 import { clearDraft, hasTyped, keepDraft, readDraft } from '../lib/demo-form.js';
 import {
   formatPhoneInput,
@@ -12,8 +12,8 @@ import {
 } from './request.js';
 
 /**
- * The request form of /team-first-month-free/: the look, the questions and the words of the /team/ demo form
- * (components/DemoApplication.jsx), sent by request.js. It opens in the page's own dialog and says so there when the
+ * The request form of /team-first-month-free/: the look and the questions of the /team/ demo form
+ * (components/DemoApplication.jsx) with this offer's words around them, sent by request.js. It opens in the page's own dialog and says so there when the
  * request has arrived. If it could not be sent, the phone number stands right beside the message; the page hands it in
  * (`contact`), because importing the page's copy here would tie the two chunks together.
  */
@@ -31,6 +31,20 @@ const Warehouse = createLucideIcon('warehouse', [
   ['path', { d: 'M6 13h12', key: 'upper' }],
   ['path', { d: 'M6 17h12', key: 'lower' }],
 ]);
+
+// What stands around the questions: the offer stays in sight from the ad to the confirmation.
+const FORM = {
+  badge: 'New teams of 3 or more',
+  heading: 'Get your first month free',
+  text: 'It starts with a 15-minute demo on your own cars. Send this, then pick your time from the link we send you.',
+  button: 'Get my free month',
+  foot: "You don't need a card for the demo.",
+  sentHeading: "You're in. Now pick your 15 minutes.",
+  sent: (way) => `We just sent you the link by ${way}. Open it now and grab a time that fits your day.`,
+  sentComputer: "Pick a time when you'll be at a computer. AutoLander runs on Windows or Mac, so that's where the demo happens. We go through your free month on the same call.",
+  sentLost: "Can't find it?",
+  sentLostEnd: "and we'll set it up with you.",
+};
 
 // The value sent and the wording shown for it.
 const ROLES = [['Owner', 'Owner / Dealer principal'], ['Manager', 'GM / Sales manager'], ['Sales Rep', 'Salesperson']];
@@ -57,7 +71,7 @@ const REACH_US = 'flex min-h-[2.75rem] flex-1 items-center justify-center whites
 // What stops the form from being sent: the message and the field it belongs to.
 function problemWith(form) {
   if (!hasFirstAndLastName(form.fullName)) return ['Enter your first and last name.'];
-  if (!isValidEmail(form.email)) return ['Enter a valid work email, like you@dealership.com.', 'email'];
+  if (!isValidEmail(form.email)) return ['Enter a valid email, like you@dealership.com.', 'email'];
   if (!phoneE164(form.phone)) return ['Enter a valid mobile number, e.g. (212) 555-0123.', 'phone'];
   if (!form.role) return ['Tell us your role at the dealership.'];
   if (!form.vehicleCount) return ['Select how many vehicles are in your inventory.', 'vehicleCount'];
@@ -134,16 +148,16 @@ export default function TeamFreeForm({ onClose, contact }) {
           <X className="h-4 w-4" />
         </button>
 
-        <div className="mb-5 pr-10">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Reviewed by our team
+        {phase !== 'success' && (
+          <div className="mb-5 pr-10">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-300">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              {FORM.badge}
+            </div>
+            <h2 className="text-2xl font-black uppercase italic tracking-tight text-white">{FORM.heading}</h2>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-slate-300">{FORM.text}</p>
           </div>
-          <h2 className="text-2xl font-black uppercase italic tracking-tight text-white">Book your free demo</h2>
-          <p className="mt-2 text-sm font-medium leading-relaxed text-slate-400">
-            Send this, then pick your time from the link we send you.
-          </p>
-        </div>
+        )}
 
         {phase === 'capture' && (
           <form onSubmit={submit} noValidate className="space-y-4">
@@ -162,8 +176,8 @@ export default function TeamFreeForm({ onClose, contact }) {
               required
               type="email"
               inputMode="email"
-              placeholder="Work email"
-              aria-label="Work email"
+              placeholder="Email"
+              aria-label="Email"
               autoComplete="email"
               value={form.email}
               onChange={(event) => update('email', event.target.value)}
@@ -299,7 +313,7 @@ export default function TeamFreeForm({ onClose, contact }) {
               type="submit"
               className="w-full rounded-xl bg-green-600 p-4 text-sm font-black uppercase italic tracking-wider text-white shadow-lg shadow-green-900/30 transition-all hover:bg-green-500 active:scale-[0.99]"
             >
-              Apply for demo
+              {FORM.button}
             </button>
           </form>
         )}
@@ -316,18 +330,21 @@ export default function TeamFreeForm({ onClose, contact }) {
             <div className="grid h-16 w-16 place-items-center rounded-full bg-green-500/20 text-green-400">
               <Check className="h-8 w-8" />
             </div>
-            <h3 className="text-2xl font-black uppercase italic text-white">Application received</h3>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-400">Watch for the link we send you to pick your time.</p>
-            <p className="max-w-sm text-sm font-semibold leading-relaxed text-amber-100">
-              Pick a time you’ll be at a computer. AutoLander runs on Windows or Mac, not on a phone, and the demo happens on your screen.
-            </p>
+            <h2 className="text-2xl font-black uppercase italic text-white">{FORM.sentHeading}</h2>
+            <p className="max-w-sm text-base font-semibold leading-relaxed text-white">{FORM.sent(form.smsConsent ? 'text and email' : 'email')}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-amber-100">{FORM.sentComputer}</p>
+            {contact && (
+              <p className="max-w-sm text-sm leading-relaxed text-slate-400">
+                {FORM.sentLost} <a href={contact.tel} className="font-bold text-blue-400 underline">{contact.call}</a> {FORM.sentLostEnd}
+              </p>
+            )}
           </div>
         )}
 
         {phase === 'capture' && (
           <div className="mt-5 flex items-center justify-center gap-2 border-t border-white/5 pt-4 text-[10px] font-bold uppercase tracking-tight text-slate-500">
-            <ArrowLeft className="h-3 w-3" />
-            Reviewed before a live demo is opened
+            <Check className="h-3 w-3" />
+            {FORM.foot}
           </div>
         )}
       </div>

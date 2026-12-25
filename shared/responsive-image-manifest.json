@@ -221,5 +221,15 @@
       1280,
       1600
     ]
+  },
+  "team-performance": {
+    "base": "/team-free/team-performance",
+    "src": "/team-free/team-performance-1600.webp",
+    "width": 1246,
+    "height": 1458,
+    "widths": [
+      640,
+      960
+    ]
   }
 }
