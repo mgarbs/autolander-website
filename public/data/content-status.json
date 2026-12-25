@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-25",
   "note": "Avalanche article drip. status flips via scripts/publish-article.mjs (admin Content Publisher → publish-article workflow).",
   "articles": [
     {
@@ -2480,6 +2480,32 @@
       "suggestedOrder": 96,
       "status": "published",
       "publishedAt": "2026-12-23",
+      "siloOrder": 3,
+      "cluster": null,
+      "clusterLabel": null,
+      "clusterOrder": null,
+      "publishNumber": null
+    },
+    {
+      "slug": "get-salespeople-to-post-on-facebook-marketplace",
+      "kind": "drip",
+      "path": "/guide/get-salespeople-to-post-on-facebook-marketplace/",
+      "url": "https://autolander.ai/guide/get-salespeople-to-post-on-facebook-marketplace/",
+      "title": "How to Get Salespeople Posting on Facebook Marketplace",
+      "h1": "How to get your salespeople posting on Facebook Marketplace, and keep them posting",
+      "silo": "marketplace",
+      "siloLabel": "Marketplace operations",
+      "primaryKeyword": "how to get salespeople to post on facebook marketplace",
+      "secondaryKeywords": [
+        "facebook marketplace for dealership sales team",
+        "track salespeople facebook marketplace posts",
+        "facebook marketplace policy for car salespeople",
+        "manage salespeople marketplace listings"
+      ],
+      "description": "How to get salespeople posting on Facebook Marketplace: who posts which cars, the rules to write down, a weekly check, and what happens when a rep leaves.",
+      "suggestedOrder": 97,
+      "status": "draft",
+      "publishedAt": null,
       "siloOrder": 3,
       "cluster": null,
       "clusterLabel": null,

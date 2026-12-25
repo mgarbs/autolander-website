@@ -27,7 +27,7 @@ export const PAGES = [
     eyebrow: 'For car dealers & sales reps',
     h1: 'Facebook Marketplace auto poster for car dealers',
     bylineUpdated: true,
-    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
+    updated: '2026-12-25', // team plan answer added
     tldr:
       'A Facebook Marketplace auto poster is the execution layer for dealership posting: it takes eligible '
       + 'vehicles from your inventory, puts them into a controlled queue and works through that queue without '
@@ -116,6 +116,16 @@ export const PAGES = [
         ],
       },
       {
+        type: 'qa',
+        q: 'Can a whole sales team use the auto poster?',
+        a: [
+          'Yes. Each salesperson posts from their own Facebook profile on their own computer, and the '
+          + '[Dealer Plan](/team/) puts them on one account: at least three seats in any mix of Starter, Growth and '
+          + 'Pro, from $117 a month, with a Manager Dashboard that shows posts, live listings and sold units rep '
+          + 'by rep. Managers who only watch don’t take a paid seat.',
+        ],
+      },
+      {
         type: 'bullets',
         variant: 'win',
         h2: 'Why dealers choose AutoLander to execute Marketplace posting',
@@ -144,7 +154,7 @@ export const PAGES = [
       ['What is the best Facebook Marketplace auto poster for car dealers?',
         'Judge an auto poster on execution: how it builds and advances the posting queue, what pacing controls it provides, where the Facebook session runs, how it processes price and sold-status changes, and whether it reports outcomes. Our [2026 comparison](/compare/) shows how AutoLander and the main alternatives handle those trade-offs.'],
       ['How much does a Facebook Marketplace auto poster cost?',
-        'AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools range from about $99/mo (Sell With Drift, AutoLister Pro) to $249/mo (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our pricing page for the full breakdown.'],
+        'AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools start at about $119/mo (AutoLister Pro), $149/mo (Sell With Drift) and $249/mo for one user (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our pricing page for the full breakdown.'],
       ['Does AutoLander work as Facebook Marketplace vehicle listing software for a whole lot?',
         'AutoLander can load and manage a whole dealership inventory from a CarGurus or Cars.com feed, or a custom feed/export, and removes units when the source marks them sold. Actual posting remains subject to Marketplace availability, the account’s eligibility and Meta’s current listing limits.'],
       ['Can I bulk post my whole inventory to Facebook Marketplace at once?',

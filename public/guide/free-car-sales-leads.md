@@ -97,6 +97,10 @@ Free sources have a ceiling, and hours set it. A store with four salespeople and
 
 Before spending, check three things: every unit is listed and current, messages get answered within minutes, and you know which source sold last month’s cars. If any of the three is missing, money buys more of the same gaps. If all three are in place, the next question is whether dealers should buy car leads: what kinds exist and what each sale costs. Our piece on [advertising on a budget](https://autolander.ai/guide/used-car-dealer-advertising-on-a-budget/) covers where the first paid dollars usually go.
 
+## Three or more of you posting?
+
+Show your manager the team plan. The store pays for the seats, everyone keeps their own login and Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. [See how team plans work](https://autolander.ai/team/).
+
 ## Sources
 
 - [Craigslist: posting fees](https://www.craigslist.org/about/help/posting_fees)

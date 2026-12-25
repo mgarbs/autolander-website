@@ -98,7 +98,7 @@ export const PAGES = [
       ['Is a Facebook autoposter the same as a Marketplace auto poster?',
         'For a car dealer, effectively yes — the listings post to Facebook Marketplace, where buyers shop. "Facebook autoposter" is just the broader term. For the Marketplace-specific detail, see the [Facebook Marketplace auto poster](/facebook-marketplace-auto-poster/) page.'],
       ['How much does Facebook auto poster software cost?',
-        'AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools run roughly $99–$249/mo. See [pricing](/facebook-marketplace-auto-poster-pricing/).'],
+        'AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools start at roughly $119 to $249/mo. See [pricing](/facebook-marketplace-auto-poster-pricing/).'],
       ['Can the autoposter post my entire inventory automatically?',
         'AutoLander can load the whole inventory feed and manage a queue of eligible vehicles, then keep those listings in sync as the lot turns. Meta controls Marketplace access and listing limits, so software cannot promise that every VIN can be live at once. See [bulk posting](/bulk-post-cars-to-facebook-marketplace/).'],
       ['Will a Facebook autoposter get my account banned?',

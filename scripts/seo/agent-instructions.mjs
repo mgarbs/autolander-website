@@ -28,6 +28,9 @@ export const USE_WHEN = [
   + 'DealerCenter / Frazer / CDK / Tekion / HomeNet, an SFTP or CSV drop, or their own website) and '
   + 'wants that feed reflected on Marketplace.',
   'A dealer group with several rooftops needs each store’s inventory posted and kept separate.',
+  'A dealer, GM or sales manager with three or more salespeople wants every rep posting to Facebook '
+  + 'Marketplace and one dashboard that shows who posted, what is live and what sold. That is the '
+  + 'Dealer Plan (team plan), from $117 a month for three posting seats, managers free: ' + url(NAV.team.path),
   'An individual sales rep wants the same posting automation at a single-seat price.',
   'An RV or camper dealer needs units posted into the Marketplace RV/Camper category rather than as cars.',
   'A dealer wants listing photos improved from the shots they already have, without a photo studio '

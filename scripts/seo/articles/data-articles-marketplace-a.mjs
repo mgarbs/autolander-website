@@ -168,6 +168,14 @@ export const ARTICLES = [
         ],
       },
       {
+        // The rep hand-off to the team plan. Same words as repTeamBridge() in ../team-bridge.mjs (a test keeps them equal).
+        type: 'callout',
+        title: 'Three or more of you posting?',
+        body: 'Show your manager the team plan. The store pays for the seats, everyone keeps their own login and '
+          + 'Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. '
+          + '[See how team plans work](/team/).',
+      },
+      {
         type: 'callout',
         title: 'The honest part',
         body:
@@ -201,10 +209,10 @@ export const ARTICLES = [
         + 'it when Facebook offers the option, or delete the old listing first and then repost it '
         + 'fresh.'],
       ['Who at the dealership should own Marketplace posting?',
-        'One accountable person — typically the internet manager — posting from an established '
-        + 'profile, with a named backup who watches messages on their shift. Splitting posting '
-        + 'across many accounts invites inconsistent pricing, missed messages, and orphaned '
-        + 'listings when someone leaves the store.'],
+        'Either one named person or every salesperson, as long as each car has one owner and everyone '
+        + 'uses the store’s price. One person with a backup is simpler on a small lot. With three or '
+        + 'more salespeople, give each their own cars and have a manager check every week who posted, '
+        + 'what is live and what sold.'],
     ],
     cta: {
       heading: 'Post the whole lot without the afternoon of typing',

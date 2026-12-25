@@ -117,6 +117,7 @@ export default function SiteFooter({ extraLine = '', mobileCtaPadding = false, c
             <a href="/rv-dealer-software/" className="block py-1 transition-colors hover:text-blue-500">RV Dealers</a>
             <a href="/safest-facebook-marketplace-auto-poster/" className="block py-1 transition-colors hover:text-blue-500">Account Safety</a>
             <a href="/facebook-marketplace-auto-poster-pricing/" className="block py-1 transition-colors hover:text-blue-500">Pricing</a>
+            <a href="/team/" className="block py-1 transition-colors hover:text-blue-500">Team Plans</a>
             <a href="/training/" className="block py-1 transition-colors hover:text-blue-500">Training</a>
           </nav>
 

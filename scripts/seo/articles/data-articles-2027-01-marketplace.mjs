@@ -1,4 +1,4 @@
-// Marketplace silo, January 2027 batch. Three long-form articles one level above the listing
+// Marketplace silo, January 2027 batch. Five long-form articles one level above the listing
 // mechanics the silo already covers: the rules (who may post vehicles, and under what terms), the
 // account (what to do when a profile loses Marketplace access), and the individual salesperson.
 //
@@ -1098,6 +1098,14 @@ export const ARTICLES = [
           + 'page](/safest-facebook-marketplace-auto-poster/) first.',
       },
       {
+        // The rep hand-off to the team plan. Same words as repTeamBridge() in ../team-bridge.mjs (a test keeps them equal).
+        type: 'callout',
+        title: 'Three or more of you posting?',
+        body: 'Show your manager the team plan. The store pays for the seats, everyone keeps their own login and '
+          + 'Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. '
+          + '[See how team plans work](/team/).',
+      },
+      {
         type: 'bullets',
         h2: 'Sources',
         items: [
@@ -1393,6 +1401,223 @@ export const ARTICLES = [
     cta: {
       heading: 'Paste your link and post 5 cars for free',
       sub: 'No feed and no card needed. Plans start at $39 a month.',
+    },
+  },
+
+  // ---------------------------------------------------------------------------
+  // 5. /guide/get-salespeople-to-post-on-facebook-marketplace/ (written 2026-12-23)
+  // The one guide in the library that speaks to the sales manager: how to get the floor posting.
+  // It explains the management job and hands off to /team/, which sells the Dealer Plan. Dealer
+  // Plan facts and prices are the ones on /team/ and the pricing page. No statistics.
+  // ---------------------------------------------------------------------------
+  {
+    slug: 'get-salespeople-to-post-on-facebook-marketplace',
+    silo: 'marketplace',
+    anchor: 'How to get your salespeople posting on Facebook Marketplace',
+    crumb: 'Get salespeople posting',
+    primaryKeyword: 'how to get salespeople to post on facebook marketplace',
+    secondaryKeywords: [
+      'facebook marketplace for dealership sales team',
+      'track salespeople facebook marketplace posts',
+      'facebook marketplace policy for car salespeople',
+      'manage salespeople marketplace listings',
+    ],
+    alsoRelated: ['facebook-marketplace-for-car-salespeople', 'facebook-marketplace-rules-for-car-dealers', 'respond-to-facebook-marketplace-messages-dealer'],
+    augmentKeys: ['dealers', 'sellMore'],
+    title: 'How to Get Salespeople Posting on Facebook Marketplace',
+    description:
+      'How to get salespeople posting on Facebook Marketplace: who posts which cars, the rules to '
+      + 'write down, a weekly check, and what happens when a rep leaves.',
+    eyebrow: 'For sales managers',
+    h1: 'How to get your salespeople posting on Facebook Marketplace, and keep them posting',
+    tldr:
+      'To get salespeople posting on Facebook Marketplace, give every car one owner, put the price '
+      + 'and lead rules in writing, take the typing off the salesperson, and look at the same three '
+      + 'numbers every week: cars posted, cars live and sold cars still up. Reminders in the sales meeting fade '
+      + 'because posting is slow, nobody can see who did it, and the work starts again whenever a price '
+      + 'changes or a car sells. Fix those three things and posting stops depending on who had a quiet '
+      + 'afternoon.',
+    sections: [
+      {
+        type: 'qa',
+        q: 'Why do salespeople stop posting on Facebook Marketplace?',
+        a: [
+          'Usually for one of three reasons, and none of them is attitude.',
+          'It is slow. Every listing by hand means photos, specs, price and a description, one car at a '
+          + 'time, and a customer on the lot always comes first. It is also never finished: a price '
+          + 'change means editing the listing, and a sale means taking it down.',
+          'Nobody can see it. If the only way to know who posted is to ask, the honest answer and the '
+          + 'optimistic answer sound the same, and the person doing the work gets no credit for it.',
+          'The rules are unclear. A salesperson who is unsure which price to use, or whether a '
+          + 'colleague has already listed the car, will wait. Waiting looks like not caring.',
+        ],
+      },
+      {
+        type: 'table',
+        h2: 'Should one person post for the store, or should every salesperson post?',
+        intro: 'Both work. Pick one on purpose, because a store that half does each gets duplicates and gaps.',
+        head: ['Setup', 'Works well when', 'Watch out for'],
+        rows: [
+          [
+            'One dedicated poster',
+            'The lot is small and one person reliably has the time',
+            'Every buyer messages one profile, and posting stops on that person’s days off',
+          ],
+          [
+            'Every salesperson posts',
+            'You have three or more salespeople who each want their own buyers',
+            'Two people listing the same car, and no view of who is doing it',
+          ],
+          [
+            'Every salesperson posts from one inventory feed',
+            'You want the whole lot covered without anyone typing',
+            'Software has a monthly cost, and Meta’s rules and limits still apply to each account',
+          ],
+        ],
+        note: 'Vehicle listings go up from a real person’s own profile, so each salesperson uses their own account in every setup.',
+      },
+      {
+        type: 'steps',
+        h2: 'What should you put in writing before anyone posts?',
+        intro: 'One page is enough. Read it out in a sales meeting, then keep it where everyone can find it.',
+        steps: [
+          {
+            title: 'Permission',
+            body:
+              'Say that the store allows it, which cars are included and which are not, such as units still '
+              + 'in recon. If you want to require posting from personal profiles, ask your HR contact '
+              + 'or attorney first, because a salesperson’s profile belongs to them, and any limit Meta puts on '
+              + 'that account lands on them too.',
+          },
+          {
+            title: 'Store name, price and fees',
+            body:
+              'Every listing names the store. Everyone uses the store’s advertised price, with fees shown the way your state and your '
+              + 'compliance contact require. Our guide to the [Marketplace rules for '
+              + 'dealers](@facebook-marketplace-rules-for-car-dealers) covers what Meta says.',
+          },
+          {
+            title: 'One owner per stock number',
+            body:
+              'Two salespeople listing the same car creates duplicates, a common reason [car listings get '
+              + 'removed](@facebook-marketplace-car-listing-removed). Split the lot by stock number and write the '
+              + 'split down. Don’t count on software to do it: in AutoLander, a car one salesperson has posted '
+              + 'stays available to the others, and each person sets their own posting order.',
+          },
+          {
+            title: 'Who gets the lead',
+            body:
+              'The buyer messages the person who listed the car. Decide what happens on that person’s day '
+              + 'off, and when the buyer walks in and asks for someone else.',
+          },
+          {
+            title: 'Where the lead is logged',
+            body:
+              'Messages on a personal profile do not log themselves. Add Marketplace as a source in your '
+              + 'CRM and make a logged lead the only kind that counts.',
+          },
+        ],
+      },
+      {
+        type: 'steps',
+        h2: 'What should a sales manager check every week?',
+        intro: 'Ten minutes, same day each week, with the numbers in front of you before anyone starts explaining.',
+        steps: [
+          {
+            title: 'Posted this week',
+            body: 'Count by salesperson. You are looking for a zero, and for a drop from last week.',
+          },
+          {
+            title: 'Live right now',
+            body:
+              'Compare what is live with what is on the lot. The gap is the number of cars a Marketplace '
+              + 'shopper can’t find from your store.',
+          },
+          {
+            title: 'Sold but still up',
+            body:
+              'Every one of these wastes a buyer’s message and a salesperson’s reply. See [how to mark a '
+              + 'car as sold](@mark-car-sold-on-facebook-marketplace).',
+          },
+          {
+            title: 'One conversation, about the task',
+            body:
+              'Ask the person with the zero what got in the way, then fix that. If the answer is time, take '
+              + 'the typing away. If it is photos or price, that part is yours to fix.',
+          },
+        ],
+      },
+      {
+        type: 'qa',
+        q: 'What happens to the listings when a salesperson leaves?',
+        a: [
+          'They stay on that salesperson’s profile. Free Marketplace vehicle listings are posted from '
+          + 'personal profiles, and no tool can move them to someone else’s, ours included. Ask for the '
+          + 'old listings to be deleted on the last day, and have whoever takes over those cars post them '
+          + 'again from their own profile.',
+          'What the store keeps is the system behind the listings: the inventory feed, the split by stock '
+          + 'number, the written rules and the posting seats. On AutoLander’s [Dealer Plan](/team/), you '
+          + 'remove the person who left and their seat opens up for your next hire the same day.',
+        ],
+      },
+      {
+        type: 'table',
+        h2: 'What does it cost to equip a sales team?',
+        intro:
+          'Posting by hand costs nothing but time. These are AutoLander’s own monthly prices as published in '
+          + 'December 2026, with everyone on the same tier. You can mix tiers.',
+        head: ['Salespeople posting', 'All Starter', 'All Growth', 'All Pro'],
+        rows: [
+          ['3', '$117/mo', '$177/mo', '$237/mo'],
+          ['5', '$195/mo', '$295/mo', '$395/mo'],
+          ['10', '$390/mo', '$590/mo', '$790/mo'],
+        ],
+        note:
+          'Starter covers up to 5 posts a day per salesperson, Growth 10 and Pro 15. Three seats is the minimum, and '
+          + 'managers who only watch the dashboard don’t take a paid seat.',
+      },
+      {
+        type: 'callout',
+        title: 'Where AutoLander fits, and where it does not',
+        body:
+          'On the Dealer Plan, each salesperson runs AutoLander on their own computer and signs in to their own '
+          + 'Facebook profile. AutoPilot posts from your inventory feed, updates prices and pulls sold cars down, '
+          + 'and a Manager Dashboard shows posts, live listings and sold units rep by rep. It does not read or '
+          + 'answer buyer messages, so your salespeople still do the selling. Meta’s Terms prohibit automated '
+          + 'access without prior permission, and Meta’s eligibility rules and listing limits apply to every '
+          + 'account, so no tool can guarantee one. Read the [account safety '
+          + 'page](/safest-facebook-marketplace-auto-poster/) first, then see [how team plans work](/team/).',
+      },
+    ],
+    faq: [
+      ['Can a manager see what each salesperson posted on Facebook Marketplace?',
+        'Not in one place on Facebook, because the listings sit on each salesperson’s own profile. You can keep a shared '
+        + 'sheet by stock number, or use software with a manager view. AutoLander’s [Dealer '
+        + 'Plan](/team/) has a Manager Dashboard with every rep’s posts, live listings and sold units.'],
+      ['Can I require my salespeople to post on their personal Facebook profiles?',
+        'Ask your HR contact or attorney before you make it a requirement, because the profile belongs to the '
+        + 'salesperson and the rules differ by state. Most of what you need comes from making it '
+        + 'easy, clear and visible.'],
+      ['How many cars should each salesperson post a day?',
+        'A few a day, every day, is easier to keep up than a burst once a week. Meta publishes no number for US sellers, so go by '
+        + 'what each account shows, and read our guide to [Marketplace car listing '
+        + 'limits](@facebook-marketplace-car-listing-limits).'],
+      ['Should the store have one shared Facebook account for posting?',
+        'No. Listings belong on a real person’s own main profile, and a shared login puts every listing '
+        + 'behind one account. Give each salesperson their own cars and their own login.'],
+      ['How many salespeople do I need for a team plan?',
+        'Three. AutoLander’s Dealer Plan starts at $117 a month for three Starter seats, in any mix of '
+        + 'Starter, Growth and Pro. With one or two salespeople, the individual plans on the [pricing '
+        + 'page](/facebook-marketplace-auto-poster-pricing/) are simpler.'],
+    ],
+    cta: {
+      heading: 'See who posted without asking',
+      sub:
+        'AutoPilot posts your inventory through every salesperson’s own Facebook profile, and you watch it in '
+        + 'one Manager Dashboard. Three seats start at $117 a month, and managers are free.',
+      button: 'See team plans',
+      href: '/team/',
+      fine: 'From $117/mo for 3 seats • 5 free posts in your demo • no credit card • month to month',
     },
   },
 ];

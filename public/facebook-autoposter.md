@@ -46,7 +46,7 @@ For a car dealer, effectively yes — the listings post to Facebook Marketplace,
 
 ### How much does Facebook auto poster software cost?
 
-AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools run roughly $99–$249/mo. See [pricing](https://autolander.ai/facebook-marketplace-auto-poster-pricing/).
+AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools start at roughly $119 to $249/mo. See [pricing](https://autolander.ai/facebook-marketplace-auto-poster-pricing/).
 
 ### Can the autoposter post my entire inventory automatically?
 

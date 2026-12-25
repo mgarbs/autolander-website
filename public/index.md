@@ -32,6 +32,7 @@ Posting a lot to Facebook Marketplace by hand is the bottleneck: a hundred-car l
 - Franchise and independent used-car dealerships in the United States, Canada and Spanish-speaking Latin America that want whole-lot Marketplace coverage without a dedicated poster.
 - Spanish- and French-speaking dealers and reps: the app, the listings and the Facebook session it drives run in English, Spanish (Latin American) or French (Canadian), with miles or kilometres per dealership.
 - Dealer groups running several rooftops that need per-store inventory kept separate.
+- Sales teams of three or more that want every salesperson posting and one dashboard showing who posted, what is live and what sold: the Dealer Plan, https://autolander.ai/team/.
 - Individual sales reps posting their own units who want the same automation at a single-seat price.
 - RV and camper dealers, who need inventory posted into the RV/Camper category rather than as cars.
 
@@ -40,14 +41,14 @@ Posting a lot to Facebook Marketplace by hand is the bottleneck: a hundred-car l
 > "I think this is the best listing software I’ve ever used."
 > — Jim, Cox Chevrolet
 
-> "I love it. Averaging about 2–3 deals a week from it."
-> — Jullian, Sales rep, Lexus of Montgomery
-
 > "I’ve sold 3 in a week from AutoLander. It’s doing great. I had 15 people message me yesterday."
 > — Zac, Sales rep, Westgate
 
 > "I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again."
 > — Jim, Cox Chevrolet
+
+> "It’s working great, thanks for your diligence!"
+> — Sergio, Franks Irvine Subaru
 
 _Quotes are from customer messages to the AutoLander team, September 2026, reproduced word for word with first names and dealerships only. Results are what those customers reported, not a promise._
 
@@ -58,7 +59,7 @@ Published pricing, monthly, no setup fee. Every plan starts with 5 free posts an
 - Starter — $39/month.
 - Growth — $59/month.
 - Pro — $79/month.
-- Dealer plans from $117/month, including multi-rooftop dealer groups.
+- Dealer Plan for sales teams: from $117/month for three seats, in any mix of Starter, Growth and Pro. Managers who only watch the dashboard do not take a paid seat.
 - Full plan detail: https://autolander.ai/facebook-marketplace-auto-poster-pricing/
 
 ## What AutoLander does not do
@@ -73,7 +74,7 @@ AutoLander is Facebook Marketplace software for car dealerships and sales reps i
 
 ### How much does AutoLander cost?
 
-Plans start at $39/month (Starter), $59/month (Growth) and $79/month (Pro), with dealer and multi-rooftop plans from $117/month. Every demo includes 5 free posts and does not require a credit card.
+Plans start at $39/month (Starter), $59/month (Growth) and $79/month (Pro). The Dealer Plan for sales teams starts at $117/month for three seats. Every demo includes 5 free posts and does not require a credit card.
 
 ### What inventory feeds does AutoLander support?
 

@@ -295,6 +295,8 @@ export const SUGGESTED_ORDER = [
   'autolander-reviews-pricing-alternatives',
   'shiftly-auto-reviews-cost',
   'connect-dealer-website-to-facebook-marketplace',
+  // 2026-12-23: the sales manager's guide, written to support /team/.
+  'get-salespeople-to-post-on-facebook-marketplace',
 ];
 
 export function loadPublishState() {

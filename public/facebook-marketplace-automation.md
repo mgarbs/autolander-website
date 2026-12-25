@@ -44,7 +44,7 @@ AutoLander can load an entire inventory feed, build a configurable queue of elig
 
 ### How much does Facebook Marketplace automation software cost?
 
-AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools run roughly $99–$249/mo, some on custom quotes. See the [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/).
+AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools start at roughly $119 to $249/mo, some on custom quotes. See the [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/).
 
 ### Is automating Facebook Marketplace against the rules?
 

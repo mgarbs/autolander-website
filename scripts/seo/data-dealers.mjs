@@ -28,7 +28,7 @@ export const PAGES = [
     eyebrow: 'For car dealers & dealerships',
     h1: 'Facebook Marketplace for car dealers',
     bylineUpdated: true,
-    updated: '2026-12-14', // Meta citations corrected against the live Meta pages
+    updated: '2026-12-25', // team plan named and linked
     tldr:
       'Facebook Marketplace can introduce vehicles to local shoppers, but [Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) '
       + 'say it is intended for consumer-to-consumer sales, and Meta can limit or suspend Marketplace access for breaking them. Dealers must confirm permission, '
@@ -115,7 +115,7 @@ export const PAGES = [
           { title: 'Native desktop app', body: 'Posts through your normal Facebook session on your own computer — not a browser extension or a shared cloud server.' },
           { title: 'Automatic sold-removal', body: 'Removes the matching listing after the feed marks a vehicle sold, reducing stale-listing inquiries.' },
           { title: 'Post-to-sale attribution', body: 'Shows which Marketplace listings led to actual vehicle sales, so you know your real ROI.' },
-          { title: 'Team dashboard', body: 'A live manager dashboard for rooftops and dealer groups, plus support for individual reps.' },
+          { title: 'Team dashboard', body: 'On the Dealer Plan, a Manager Dashboard shows every rep’s posts, live listings and sold units. [See team plans](/team/), from $117 a month for three seats.' },
         ],
       },
       {

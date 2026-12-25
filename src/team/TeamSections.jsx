@@ -47,12 +47,12 @@ const embedSrc = (embed) => trackableEmbed(embed, typeof window === 'undefined' 
 // Plain-text feed names, exactly as the homepage trust strip lists them (no third-party logos).
 const FEEDS = ['CarGurus', 'Cars.com', 'vAuto', 'DealerCenter', 'DealerTrack', 'VINCue', 'Tekion', 'CDK'];
 
-// Verbatim from scripts/seo/data-testimonials.mjs, same attribution. Only customers who are active today (support's
-// health check 09-27: Jim / Cox Chevrolet cancels 10-12 and Jullian / Lexus of Montgomery churned 8-13, so both are
-// out; an endorsement is used only while the endorser still holds the view). Store names: Romeo's call, 09-27.
+// Verbatim from scripts/seo/data-testimonials.mjs, same attribution. Only customers who are active today: an
+// endorsement is used only while the endorser still holds the view. Last checked 2026-12-24.
+// Store names: Romeo's call, 09-27.
 const QUOTES = [
   { text: 'I’ve sold 3 in a week from AutoLander. It’s doing great. I had 15 people message me yesterday.', who: 'Zac', role: 'Sales rep, Westgate' },
-  { text: 'Very happy with the service so far. Thanks to you guys for getting me up and running so quickly. I would refer, but I don’t need the competition, lol.', who: 'David', role: 'Pine Belt Chevrolet' },
+  { text: 'I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again.', who: 'Jim', role: 'Cox Chevrolet' },
   { text: 'It’s working great, thanks for your diligence!', who: 'Sergio', role: 'Franks Irvine Subaru' },
 ];
 const QUOTE_NOTE = 'Quotes are from customer messages to the AutoLander team, September 2026, reproduced word for '

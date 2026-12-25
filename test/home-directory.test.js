@@ -16,8 +16,8 @@ import {
   countLabel, DIRECTORY_SILO_ORDER, HOME_DIRECTORY_START, HOME_DIRECTORY_END,
 } from '../scripts/seo/home-directory.mjs';
 import { SILOS, SUGGESTED_ORDER, loadPublishState, isPublished, articlePath } from '../scripts/seo/articles/article-system.mjs';
-import { DRIP_ARTICLES } from '../scripts/seo/articles/drip-articles.mjs';
 import { loadBlogPosts } from '../scripts/seo/articles/blog-loader.mjs';
+import { DRIP_ARTICLES } from '../scripts/seo/articles/drip-articles.mjs';
 import { SPA_PAGE_PATHS } from '../scripts/seo/registry.mjs';
 import { AI_VISIBILITY_DIR, AI_VISIBILITY_PATH } from '../shared/ai-visibility-route.js';
 import { PAID_ADS_DIR, PAID_ADS_PATH } from '../shared/paid-ads-route.js';
@@ -163,7 +163,7 @@ test('every published drip article is in the directory and every draft is absent
 test('every directory link resolves to a page the site builds', () => {
   const groups = buildHomeDirectory(REAL, loadPublishState());
   // The prerendered SPA pages are built into dist/ by scripts/spa-fallback.mjs, not into public/.
-  const spaBuilt = { [AI_VISIBILITY_PATH]: AI_VISIBILITY_DIR, [PAID_ADS_PATH]: PAID_ADS_DIR, [WEBSITE_PATH]: WEBSITE_DIR };
+  const spaBuilt = { [AI_VISIBILITY_PATH]: AI_VISIBILITY_DIR, [PAID_ADS_PATH]: PAID_ADS_DIR, [WEBSITE_PATH]: WEBSITE_DIR, '/team/': 'team' };
   for (const g of groups) {
     for (const { href } of g.links) {
       assert.ok(href.startsWith('/') && href.endsWith('/'), `${href}: directory links are root-relative with a trailing slash`);

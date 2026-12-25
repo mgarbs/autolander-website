@@ -43,6 +43,7 @@ const EVERGREEN_GROUPS = [
     ['/ai-car-photo-editor/', 'AI car photo editor'],
     ['/rv-dealer-software/', 'RV dealer software'],
     ['/safest-facebook-marketplace-auto-poster/', 'Account safety'],
+    [NAV.team.path, 'Team plans for dealerships'],
     ['/facebook-marketplace-auto-poster-pricing/', 'Pricing'],
   ]],
   ['integrations', 'Integrations', [

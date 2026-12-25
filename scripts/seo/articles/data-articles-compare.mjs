@@ -886,6 +886,14 @@ export const ARTICLES = [
         ],
       },
       {
+        // The rep hand-off to the team plan. Same words as repTeamBridge() in ../team-bridge.mjs (a test keeps them equal).
+        type: 'callout',
+        title: 'Three or more of you posting?',
+        body: 'Show your manager the team plan. The store pays for the seats, everyone keeps their own login and '
+          + 'Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. '
+          + '[See how team plans work](/team/).',
+      },
+      {
         type: 'steps',
         h2: 'Set up Muse as a salesperson in one afternoon',
         intro: 'Five steps, most of them one-time.',

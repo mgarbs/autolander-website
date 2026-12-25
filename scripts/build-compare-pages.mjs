@@ -18,6 +18,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { orgLd, ORG_ID, ogImageFor } from './seo/shell.mjs';
 import { NAV } from './seo/registry.mjs';
+import { managerTeamBridgeHtml } from './seo/team-bridge.mjs';
 import { AI_VISIBILITY_NAV_LABEL } from '../shared/ai-visibility-route.js';
 import { PAID_ADS_NAV_LABEL } from '../shared/paid-ads-route.js';
 import { WEBSITE_NAV_LABEL } from '../shared/dealer-websites-route.js';
@@ -282,6 +283,7 @@ function siteFooter() {
       <a href="/facebook-marketplace-automation/">Automation</a>
       <a href="/facebook-marketplace-listing-software/">Listing software</a>
       <a href="/facebook-marketplace-for-car-dealers/">For car dealers</a>
+      <a href="/team/">Team plans</a>
       <a href="/guide/how-to-sell-cars-on-facebook-marketplace/">How to sell cars</a>
       <a href="${SITE.origin}/">AutoLander home</a>
       <a href="${SITE.origin}/#pricing">Pricing</a>
@@ -462,6 +464,8 @@ ${comparisonTable(c)}
 
 ${sessionSection(c)}
 
+${managerTeamBridgeHtml()}
+
     <section class="alternative">
       <h2>Looking for a ${esc(c.name)} alternative?</h2>
       <p>If you arrived here searching for a ${esc(c.name)} alternative, here is plainly what one has to do.
@@ -563,7 +567,7 @@ function renderHub() {
   }).join('\n');
 
   // at-a-glance matrix: key rows × all tools
-  const glanceKeys = ['method', 'session', 'photoStudio', 'video', 'soldRemoval', 'attribution', 'entry'];
+  const glanceKeys = ['method', 'session', 'photoStudio', 'video', 'soldRemoval', 'attribution', 'team', 'entry'];
   const glanceHead = ['', 'AutoLander', ...HUB_ORDER.map((s) => COMPETITORS[s].name)]
     .map((n, i) => `<th scope="col"${i === 1 ? ' class="col-al"' : ''}>${esc(n)}</th>`).join('');
   const glanceRows = glanceKeys.map((key) => {
@@ -632,6 +636,8 @@ ${deeperLinks.map((link) => `        <li><a href="${esc(link.href)}">${esc(link.
     </section>
 
     <p class="guidelink">New to Marketplace? Start with <a href="/guide/how-to-sell-cars-on-facebook-marketplace/">the practical dealer selling guide</a>, then read the <a href="/guide/facebook-marketplace-automation/">automation policy and safety guide &rarr;</a></p>
+
+${managerTeamBridgeHtml()}
 
     <h2>The ranking</h2>
     <div class="ranks">

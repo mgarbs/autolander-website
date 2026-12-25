@@ -109,6 +109,10 @@ Two AI features that dealer software sells overlap with Muse. CARVID’s AI Inbo
 
 For a rep that changes the shopping list. You may not need a dealer tool to answer buyers or to hunt private-party cars, because Muse does both from your own account. You still need something whose whole job is keeping your listings accurate every day, and an assistant with a weekly usage limit and a dozen other jobs is the wrong place to put it. The full breakdown is on our [head-to-head with CARVID](https://autolander.ai/compare/carvid/) and the [comparison of every Marketplace posting tool](https://autolander.ai/compare/).
 
+## Three or more of you posting?
+
+Show your manager the team plan. The store pays for the seats, everyone keeps their own login and Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. [See how team plans work](https://autolander.ai/team/).
+
 ## Set up Muse as a salesperson in one afternoon
 
 Five steps, most of them one-time.

@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/facebook-marketplace-auto-poster-pricing/  
 Author: The AutoLander team  
-Updated: September 3, 2026
+Updated: December 25, 2026
 
 **Short answer:** AutoLander has four published monthly options: Starter is $39 for 5 posts/day, Growth is $59 for 10 posts/day, Pro is $79 for 15 posts/day, and the Dealer Plan starts at $117 for a three-seat team. AutoPilot is included in every plan and posts your cars for you. Start with 5 free posts and no credit card; annual billing is optional at a lower monthly equivalent.
 
@@ -34,7 +34,7 @@ For power users posting up to 15 vehicles per day. Adds concierge setup, dedicat
 
 ### Dealer Plan — from $117/mo
 
-For dealerships with at least three seats in any Starter, Growth or Pro mix. Adds a live manager dashboard, real-time team presence, attribution and team analytics.
+For dealerships with at least three seats in any Starter, Growth or Pro mix. Adds a live manager dashboard, real-time team presence, attribution and team analytics. [See the team plan](https://autolander.ai/team/).
 
 ### 5 free posts to start
 
@@ -44,6 +44,31 @@ Every plan starts with 5 free posts and no credit card, so you can post real veh
 
 Pricing is published and self-serve, billed month-to-month. No annual lock-in, no enterprise quote required, and no per-listing fee stacked on top of the monthly price.
 
+## What does Facebook Marketplace software cost for a sales team?
+
+Each salesperson who posts takes a seat, with a three-seat minimum. These are monthly prices with everyone on the same tier, and you can mix tiers.
+
+| Reps | All Starter | All Growth | All Pro |
+| --- | --- | --- | --- |
+| 3 | $117/mo | $177/mo | $237/mo |
+| 5 | $195/mo | $295/mo | $395/mo |
+| 10 | $390/mo | $590/mo | $790/mo |
+
+## How does that compare with other tools?
+
+Monthly price for a sales team, as each vendor published it on December 25, 2026.
+
+| Reps | AutoLander | CARVID | AutoLister Pro |
+| --- | --- | --- | --- |
+| 5 | $195 to $395 | $499 | $899 |
+| 10 | $390 to $790 | $799 | $899 |
+
+_AutoLander’s range runs from all Starter to all Pro, at up to 5 to 15 posts a day per rep. CARVID and AutoLister Pro both list these as special prices. AutoLister Pro’s dealership plan is flat, with unlimited users and listings, so it costs less above 23 reps on Starter, 15 on Growth or 11 on Pro. Sell With Drift, Shiftly and RelayAuto quote team prices. Confirm the current price with each vendor._
+
+## Do sales managers need a paid seat?
+
+No. Managers who only watch the dashboard don’t take a paid seat. The Dealer Plan gives them one Manager Dashboard with every rep’s posts, live listings and sold units, and each salesperson keeps their own login and Facebook profile. [See team plans for dealerships](https://autolander.ai/team/).
+
 ## Facebook Marketplace auto poster pricing compared (2026)
 
 Published entry prices in 2026, as advertised by each vendor — always verify the current number on each vendor’s own site, since plans and pricing change. Some tools only quote custom, and "dealer-reported" figures come from dealers, not the vendor’s public price list.
@@ -51,15 +76,15 @@ Published entry prices in 2026, as advertised by each vendor — always verify t
 | Tool | Published entry price | Notes |
 | --- | --- | --- |
 | AutoLander | from $39/mo | Starter $39, Growth $59, Pro $79; Dealer Plan from $117/mo for 3 seats. 5 free posts, no card. |
-| Sell With Drift | from $99/mo | As published; verify on vendor site. |
-| AutoLister Pro | from $99/mo | As published; verify on vendor site. |
-| CARVID | $249/mo (flat) | As published; verify on vendor site. |
+| AutoLister Pro | from $119/mo | Dealership tier $899/mo with unlimited users. Read December 25, 2026; verify on vendor site. |
+| Sell With Drift | from $149/mo | Individual plans; dealership plan by quote. Read December 25, 2026. |
+| CARVID | from $249/mo | 1 user; $499 up to 5 users, $799 up to 10. Free plan for manual posting. Read December 25, 2026. |
 | Glo3D | ~$198–$395/mo | Third-party reported range; verify on vendor site. |
 | Shiftly | Custom quote | No public price; dealer-reported ~$1,000/mo. Verify with vendor. |
 | RelayAuto | Per-user + platform fee | Contact sales; no public flat price. Verify with vendor. |
 | AutoBook.io | Pay-as-you-go | Free open beta at time of writing. Verify current pricing. |
 
-_Prices are as published or publicly reported as of June 2026 and can change at any time — confirm the current price on each vendor’s own site. AutoLander’s $39/mo is its self-serve Starter price. See the full feature comparison for what each price actually buys._
+_Prices are as published or publicly reported as of June 2026, unless the row gives a later date, and can change at any time — confirm the current price on each vendor’s own site. AutoLander’s $39/mo is its self-serve Starter price. See the full feature comparison for what each price actually buys._
 
 ## What is the cheapest Facebook Marketplace auto poster?
 
@@ -110,11 +135,11 @@ AutoLander’s pricing above (Starter $39, Growth $59, Pro $79, Dealer Plan from
 > "I think this is the best listing software I’ve ever used."
 > — Jim, Cox Chevrolet
 
-> "I love it. Averaging about 2–3 deals a week from it."
-> — Jullian, Sales rep, Lexus of Montgomery
-
 > "I’ve sold 3 in a week from AutoLander. It’s doing great. I had 15 people message me yesterday."
 > — Zac, Sales rep, Westgate
+
+> "I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again."
+> — Jim, Cox Chevrolet
 
 _Quotes are from customer messages to the AutoLander team, September 2026, reproduced word for word with first names and dealerships only. Results are what those customers reported, not a promise._
 
@@ -122,7 +147,7 @@ _Quotes are from customer messages to the AutoLander team, September 2026, repro
 
 ### How much does a Facebook Marketplace auto poster cost?
 
-AutoLander costs $39/mo for Starter, $59/mo for Growth, $79/mo for Pro, or from $117/mo for a three-seat Dealer Plan. Start with 5 free posts and no credit card. Across the market, other tools generally range from about $99/mo to $249/mo, and some only quote custom pricing.
+AutoLander costs $39/mo for Starter, $59/mo for Growth, $79/mo for Pro, or from $117/mo for a three-seat Dealer Plan. Start with 5 free posts and no credit card. Across the market, other tools with a public price start at about $119/mo to $249/mo, and some only quote custom pricing.
 
 ### Is there a free trial?
 
@@ -150,6 +175,7 @@ Every plan includes AutoPilot, which posts your cars to Facebook Marketplace for
 
 ## Related
 
+- [Facebook Marketplace team plans for dealerships](https://autolander.ai/team/)
 - [Best Facebook Marketplace auto-posting tools (2026 comparison)](https://autolander.ai/compare/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace listing software & tools](https://autolander.ai/facebook-marketplace-listing-software/)

@@ -27,6 +27,7 @@
 
 import { SITE } from '../compare-data.mjs';
 import { NAV } from './registry.mjs';
+import { repTeamBridge } from './team-bridge.mjs';
 
 export const SALES_LEADS_PAGE = {
   key: 'salesLeads',
@@ -39,7 +40,7 @@ export const SALES_LEADS_PAGE = {
   bylineUpdated: true,
   // The page's own modified date (byline, JSON-LD dateModified, Markdown twin). Keep it in step with
   // the sitemap lastmod for NAV.salesLeads in build-seo-pages.mjs when this content changes.
-  updated: '2026-12-14',
+  updated: '2026-12-25',
   tldr:
     'To get car sales leads, put every retail-ready vehicle where local buyers already search, with '
     + 'real photos and a visible price, then answer each inquiry within minutes and log it in your CRM. '
@@ -181,6 +182,7 @@ export const SALES_LEADS_PAGE = {
         ],
       },
     },
+    repTeamBridge(),
     // ------------------------------------------------------------------ 6. paid and third-party leads
     {
       type: 'qa',

@@ -398,5 +398,9 @@
   "connect-dealer-website-to-facebook-marketplace": {
     "status": "published",
     "publishedAt": "2026-12-23"
+  },
+  "get-salespeople-to-post-on-facebook-marketplace": {
+    "status": "draft",
+    "publishedAt": null
   }
 }

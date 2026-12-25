@@ -52,6 +52,10 @@ Done properly — photos gathered, specs checked, description written, price con
 
 Now scale it. At that pace, posting 40 units by hand is an afternoon — and posting is only the first pass. Prices change, units sell, listings go stale and need renewing, and every one of those touches is another trip through Marketplace. That recurring grind is why hand-posting stores usually list a fraction of their inventory, and why dealers move to [bulk posting the whole lot](https://autolander.ai/bulk-post-cars-to-facebook-marketplace/) with a [Facebook Marketplace auto poster](https://autolander.ai/facebook-marketplace-auto-poster/) that also handles price updates and sold-unit removal automatically.
 
+## Three or more of you posting?
+
+Show your manager the team plan. The store pays for the seats, everyone keeps their own login and Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. [See how team plans work](https://autolander.ai/team/).
+
 ## The honest part
 
 The posting flow is genuinely simple — Facebook made it easy on purpose. What is not simple is doing it accurately at volume, every day, without letting prices drift or sold units linger. And automating a personal-profile workflow is a policy gray area: AutoLander posts from a native desktop app through your own Facebook session on your own computer, which is a deliberate account-health choice, not a guarantee. Read the policy guide before you scale.
@@ -76,7 +80,7 @@ No — duplicate listings for the same vehicle are one of the most common reason
 
 ### Who at the dealership should own Marketplace posting?
 
-One accountable person — typically the internet manager — posting from an established profile, with a named backup who watches messages on their shift. Splitting posting across many accounts invites inconsistent pricing, missed messages, and orphaned listings when someone leaves the store.
+Either one named person or every salesperson, as long as each car has one owner and everyone uses the store’s price. One person with a backup is simpler on a small lot. With three or more salespeople, give each their own cars and have a manager check every week who posted, what is live and what sold.
 
 ## Related
 

@@ -103,6 +103,7 @@ export const HOME = {
         'Franchise and independent used-car dealerships in the United States, Canada and Spanish-speaking Latin America that want whole-lot Marketplace coverage without a dedicated poster.',
         'Spanish- and French-speaking dealers and reps: the app, the listings and the Facebook session it drives run in English, Spanish (Latin American) or French (Canadian), with miles or kilometres per dealership.',
         'Dealer groups running several rooftops that need per-store inventory kept separate.',
+        'Sales teams of three or more that want every salesperson posting and one dashboard showing who posted, what is live and what sold: the Dealer Plan, ' + SITE.origin + NAV.team.path + '.',
         'Individual sales reps posting their own units who want the same automation at a single-seat price.',
         'RV and camper dealers, who need inventory posted into the RV/Camper category rather than as cars.',
       ],
@@ -117,7 +118,7 @@ export const HOME = {
         'Starter — $39/month.',
         'Growth — $59/month.',
         'Pro — $79/month.',
-        'Dealer plans from $117/month, including multi-rooftop dealer groups.',
+        'Dealer Plan for sales teams: from $117/month for three seats, in any mix of Starter, Growth and Pro. Managers who only watch the dashboard do not take a paid seat.',
         'Full plan detail: ' + SITE.origin + NAV.pricing.path,
       ],
     },
@@ -144,8 +145,8 @@ export const HOME = {
     ],
     [
       'How much does AutoLander cost?',
-      'Plans start at $39/month (Starter), $59/month (Growth) and $79/month (Pro), with dealer and '
-      + 'multi-rooftop plans from $117/month. Every demo includes 5 free posts and does not require '
+      'Plans start at $39/month (Starter), $59/month (Growth) and $79/month (Pro). The Dealer '
+      + 'Plan for sales teams starts at $117/month for three seats. Every demo includes 5 free posts and does not require '
       + 'a credit card.',
     ],
     [

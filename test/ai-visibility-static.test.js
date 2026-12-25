@@ -361,7 +361,7 @@ test('static mirror form uses the native, accessible, agent-readable contract', 
   assert.ok(!/name="smsConsent"[^>]*\srequired(?:\s|>)/.test(html));
 });
 
-test('team gets its own readable noindex shell and metadata', () => {
+test('team gets its own readable, indexable shell and metadata', () => {
   const html = productionShell({
     title: TEAM_META.title,
     headHtml: teamHead(),
@@ -369,7 +369,7 @@ test('team gets its own readable noindex shell and metadata', () => {
   });
   assert.ok(html.includes(`<title>${TEAM_META.title}</title>`));
   assert.ok(html.includes(`<meta name="description" content="${TEAM_META.description}" />`));
-  assert.ok(html.includes('<meta name="robots" content="noindex, follow" />'));
+  assert.ok(html.includes('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />'));
   assert.ok(html.includes('<link rel="canonical" href="https://autolander.ai/team/" />'));
   assert.ok(html.includes('https://autolander.ai/og/team.jpg'));
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
@@ -400,7 +400,7 @@ test('plan prices do not drift across renderer and generated agent surfaces', ()
   }
 });
 
-test('agent files exclude the form endpoint and index only AI Visibility', () => {
+test('agent files exclude the form endpoint and index AI Visibility and the team page', () => {
   assert.ok(!existsSync(resolve(ROOT, 'public/ai-visibility.md')), 'the old twin is removed (the Worker 301s its URL)');
   for (const file of [TWIN_FILE, 'public/llms.txt', 'public/llms-full.txt', 'public/agents.md']) {
     const contents = read(file);
@@ -419,9 +419,11 @@ test('agent files exclude the form endpoint and index only AI Visibility', () =>
   assert.ok(sitemap.includes(`<loc>${CANONICAL}</loc>`));
   assert.ok(!sitemap.includes('<loc>https://autolander.ai/ai-visibility/</loc>'));
   assert.match(sitemap, new RegExp(`<loc>${CANONICAL}</loc>\\s*<lastmod>${PAGE_UPDATED}</lastmod>`));
-  assert.ok(!sitemap.includes('<loc>https://autolander.ai/team/</loc>'));
+  // /team/ joined the sitemap and the agent files on 2026-12-23, when it became
+  // an indexable page. test/team-seo.test.js holds the details.
+  assert.ok(sitemap.includes('<loc>https://autolander.ai/team/</loc>'));
   for (const file of ['public/llms.txt', 'public/llms-full.txt', 'public/agents.md']) {
-    assert.ok(!read(file).includes('https://autolander.ai/team/'), `${file} must omit /team/`);
+    assert.ok(read(file).includes('https://autolander.ai/team/'), `${file} must link /team/`);
   }
 });
 
@@ -491,5 +493,6 @@ test('built dedicated shells match generator metadata when dist exists', { skip:
   assert.ok(graph.some((node) => node['@type'] === 'FAQPage'));
 
   assert.ok(team.includes(`<title>${TEAM_META.title}</title>`));
-  assert.ok(team.includes('content="noindex, follow"'));
+  assert.ok(team.includes('content="index, follow, max-image-preview:large, max-snippet:-1"'));
+  assert.ok(!team.includes('noindex'), 'the team plan page must stay findable');
 });

@@ -95,7 +95,7 @@ export const PAGES = [
       ['Can you automate Facebook Marketplace posting for a whole dealership?',
         'AutoLander can load an entire inventory feed, build a configurable queue of eligible vehicles and keep published listings in sync as prices and availability change. Meta controls Marketplace access and listing limits, so software cannot promise that a 150-car lot can be live at once. See [bulk posting](/bulk-post-cars-to-facebook-marketplace/).'],
       ['How much does Facebook Marketplace automation software cost?',
-        'AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools run roughly $99–$249/mo, some on custom quotes. See the [pricing page](/facebook-marketplace-auto-poster-pricing/).'],
+        'AutoLander publishes self-serve plans from $39/mo with 5 free posts and no credit card. Competing tools start at roughly $119 to $249/mo, some on custom quotes. See the [pricing page](/facebook-marketplace-auto-poster-pricing/).'],
       ['Is automating Facebook Marketplace against the rules?',
         'Meta’s Terms prohibit unauthorized automated access, while eligibility and business products vary by account and market. AutoLander’s local desktop architecture is not Meta approval and cannot guarantee access. See the [automation policy and safety guide](/guide/facebook-marketplace-automation/).'],
       ['What is the difference between this and the automation guide?',

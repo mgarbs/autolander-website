@@ -30,7 +30,7 @@
 //  {type:'bullets', h2, intro?, items:[...], variant?} bulleted list ('win' variant = highlighted)
 //  {type:'features', h2, intro?, cards:[{title,body}]} feature card grid
 //  {type:'steps', h2, intro?, steps:[{title,body}]}    numbered process
-//  {type:'table', h2, intro?, head:[...], rows:[[...]], note?, alCol?:idx} comparison/pricing table
+//  {type:'table', h2, intro?, head:[...], rows:[[...]], note?, alCol?:idx, fit?:bool (no min width, for tables short enough for a phone)} comparison/pricing table
 //  {type:'callout', title?, body}                      highlighted note box
 //  {type:'figure', before, after, caption}             before/after studio images
 //  {type:'twocol', left:{h2,items}, right:{h2,items}}  do/don't or wins/strengths
@@ -537,6 +537,7 @@ export function siteFooter(footer = null) {
       <a href="${NAV.category.path}">FB Marketplace auto poster</a>
       <a href="${NAV.listingSw.path}">Listing software</a>
       <a href="${NAV.dealers.path}">For car dealers</a>
+      <a href="${NAV.team.path}">Team plans</a>
       <a href="${NAV.compareHub.path}">Compare tools</a>
       <a href="${NAV.integHub.path}">Integrations</a>
       <a href="${NAV.inventory.path}">Inventory sync</a>
@@ -644,7 +645,7 @@ export function renderSection(s) {
       return `    <section class="table-section"${secId}>
       <h2>${esc(s.h2)}</h2>${s.intro ? `\n      <p class="sec-intro">${esc(s.intro)}</p>` : ''}
       <div class="table-wrap">
-        <table class="cmp">${cap}
+        <table class="cmp${s.fit ? ' fit' : ''}">${cap}
           <thead><tr>${thead}</tr></thead>
           <tbody>\n${rows}\n          </tbody>
         </table>

@@ -23,6 +23,7 @@ import {
 import { COMPETITORS, GUIDE } from './compare-data.mjs';
 import { PAID_ADS_LASTMOD } from './seo/data-paid-ads.mjs';
 import { WEBSITE_LASTMOD } from './seo/data-dealer-websites.mjs';
+import { TEAM_LASTMOD } from './seo/data-team.mjs';
 import {
   buildArticlePage, hubAugmentLinks, contentStatusJson, articleSitemapEntries,
   loadPublishState, isPublished, articlePath, gatePageLinks, siloNumberingProblems, SUGGESTED_ORDER,
@@ -555,23 +556,24 @@ ${e.images.map((im) => `    <image:image>
 function sitemapXml() {
   const competitorSlugs = Object.values(COMPETITORS).map((c) => c.slug);
   const urls = [
-    { loc: SITE.origin + '/', pri: '1.0', freq: 'weekly' },
+    { loc: SITE.origin + '/', pri: '1.0', freq: 'weekly', lastmod: '2026-12-25' },
+    { loc: SITE.origin + NAV.team.path, pri: '0.9', freq: 'monthly', lastmod: TEAM_LASTMOD },
     { loc: SITE.origin + NAV.aiVisibility.path, pri: '0.8', freq: 'monthly', lastmod: AI_VISIBILITY_LASTMOD },
     { loc: SITE.origin + NAV.paidAds.path, pri: '0.8', freq: 'monthly', lastmod: PAID_ADS_LASTMOD },
     { loc: SITE.origin + NAV.dealerWebsites.path, pri: '0.8', freq: 'monthly', lastmod: WEBSITE_LASTMOD },
     { loc: SITE.origin + '/terms.html', pri: '0.3', freq: 'yearly', lastmod: '2026-12-14' },
     { loc: SITE.origin + '/privacy.html', pri: '0.3', freq: 'yearly', lastmod: '2026-12-14' },
-    { loc: SITE.origin + NAV.category.path, pri: '0.9', freq: 'weekly', lastmod: '2026-12-14' },
+    { loc: SITE.origin + NAV.category.path, pri: '0.9', freq: 'weekly', lastmod: '2026-12-25' },
     { loc: SITE.origin + NAV.listingSw.path, pri: '0.9', freq: 'weekly', lastmod: '2026-12-14' },
     { loc: SITE.origin + '/compare/', pri: '0.9', freq: 'weekly' },
     { loc: SITE.origin + NAV.integHub.path, pri: '0.8', freq: 'monthly' },
     { loc: `${SITE.origin}/${GUIDE.path}/`, pri: '0.8', freq: 'monthly' },
-    { loc: SITE.origin + NAV.sellGuide.path, pri: '0.9', freq: 'weekly', lastmod: '2026-12-14' },
+    { loc: SITE.origin + NAV.sellGuide.path, pri: '0.9', freq: 'weekly', lastmod: '2026-12-25' },
     { loc: SITE.origin + NAV.inventory.path, pri: '0.8', freq: 'monthly' },
     { loc: SITE.origin + NAV.bulk.path, pri: '0.8', freq: 'monthly', lastmod: '2026-12-14' },
     { loc: SITE.origin + NAV.safety.path, pri: '0.8', freq: 'monthly', lastmod: '2026-12-14' },
-    { loc: SITE.origin + NAV.pricing.path, pri: '0.8', freq: 'monthly' },
-    { loc: SITE.origin + NAV.dealers.path, pri: '0.8', freq: 'monthly', lastmod: '2026-12-14' },
+    { loc: SITE.origin + NAV.pricing.path, pri: '0.8', freq: 'monthly', lastmod: '2026-12-25' },
+    { loc: SITE.origin + NAV.dealers.path, pri: '0.8', freq: 'monthly', lastmod: '2026-12-25' },
     { loc: SITE.origin + NAV.fbListing.path, pri: '0.8', freq: 'monthly', lastmod: '2026-12-14' },
     { loc: SITE.origin + NAV.aiTools.path, pri: '0.8', freq: 'weekly' },
     { loc: SITE.origin + NAV.automation.path, pri: '0.9', freq: 'weekly' },
@@ -579,7 +581,7 @@ function sitemapXml() {
     { loc: SITE.origin + NAV.autoposter.path, pri: '0.8', freq: 'monthly' },
     { loc: SITE.origin + NAV.mktgHub.path, pri: '0.9', freq: 'weekly' },
     { loc: SITE.origin + NAV.mktgIdeas.path, pri: '0.8', freq: 'weekly' },
-    { loc: SITE.origin + NAV.salesLeads.path, pri: '0.8', freq: 'weekly', lastmod: '2026-12-14' },
+    { loc: SITE.origin + NAV.salesLeads.path, pri: '0.8', freq: 'weekly', lastmod: '2026-12-25' },
     { loc: SITE.origin + NAV.socialMedia.path, pri: '0.7', freq: 'monthly' },
     { loc: SITE.origin + NAV.sellMore.path, pri: '0.8', freq: 'monthly' },
     { loc: SITE.origin + NAV.aiDealers.path, pri: '0.8', freq: 'weekly' },

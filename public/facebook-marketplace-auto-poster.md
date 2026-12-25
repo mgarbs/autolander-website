@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/facebook-marketplace-auto-poster/  
 Author: The AutoLander team  
-Updated: December 14, 2026
+Updated: December 25, 2026
 
 **Short answer:** A Facebook Marketplace auto poster is the execution layer for dealership posting: it takes eligible vehicles from your inventory, puts them into a controlled queue and works through that queue without a salesperson reopening Marketplace for every VIN. AutoLander runs the queue from your own computer, provides pacing controls, refreshes price changes and removes sold units. It can manage a whole-lot workflow, while actual publishing remains subject to Meta’s eligibility and listing limits. Plans start at $39/mo with 5 free posts.
 
@@ -69,6 +69,10 @@ Connects Marketplace posts to vehicle-sale outcomes so the dealer can evaluate t
 
 Yes. AutoLander can support one salesperson posting an eligible set of vehicles or a dealership managing a larger inventory workflow. The queue scales the repeated work; Meta still controls the listing access and limits attached to each account. Plans start at $39/mo, with 5 free posts and no credit card required to try the workflow.
 
+## Can a whole sales team use the auto poster?
+
+Yes. Each salesperson posts from their own Facebook profile on their own computer, and the [Dealer Plan](https://autolander.ai/team/) puts them on one account: at least three seats in any mix of Starter, Growth and Pro, from $117 a month, with a Manager Dashboard that shows posts, live listings and sold units rep by rep. Managers who only watch don’t take a paid seat.
+
 ## Why dealers choose AutoLander to execute Marketplace posting
 
 - The queue starts from connected inventory instead of a second spreadsheet or repeated manual entry.
@@ -86,14 +90,14 @@ Marketplace eligibility, commercial-seller rules, vehicle-category availability 
 > "I think this is the best listing software I’ve ever used."
 > — Jim, Cox Chevrolet
 
-> "I love it. Averaging about 2–3 deals a week from it."
-> — Jullian, Sales rep, Lexus of Montgomery
-
 > "I’ve sold 3 in a week from AutoLander. It’s doing great. I had 15 people message me yesterday."
 > — Zac, Sales rep, Westgate
 
 > "I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again."
 > — Jim, Cox Chevrolet
+
+> "It’s working great, thanks for your diligence!"
+> — Sergio, Franks Irvine Subaru
 
 _Quotes are from customer messages to the AutoLander team, September 2026, reproduced word for word with first names and dealerships only. Results are what those customers reported, not a promise._
 
@@ -105,7 +109,7 @@ Judge an auto poster on execution: how it builds and advances the posting queue,
 
 ### How much does a Facebook Marketplace auto poster cost?
 
-AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools range from about $99/mo (Sell With Drift, AutoLister Pro) to $249/mo (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our pricing page for the full breakdown.
+AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools start at about $119/mo (AutoLister Pro), $149/mo (Sell With Drift) and $249/mo for one user (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our pricing page for the full breakdown.
 
 ### Does AutoLander work as Facebook Marketplace vehicle listing software for a whole lot?
 
@@ -121,6 +125,7 @@ Meta’s Terms prohibit automated access without prior permission, while Marketp
 
 ## Related
 
+- [Facebook Marketplace team plans for dealerships](https://autolander.ai/team/)
 - [Facebook AI tools for car dealers](https://autolander.ai/facebook-ai-tools/)
 - [Facebook Marketplace listing software & tools](https://autolander.ai/facebook-marketplace-listing-software/)
 - [Facebook Marketplace automation](https://autolander.ai/facebook-marketplace-automation/)

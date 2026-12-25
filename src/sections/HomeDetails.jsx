@@ -26,7 +26,7 @@ const HOME_DETAIL_FAQ = [
   ['What is AutoLander?',
     'AutoLander is Facebook Marketplace software for car dealerships and sales reps in the United States, Canada and Spanish-speaking Latin America, available in English, Spanish and French. It connects to a dealer inventory feed, posts vehicles to Facebook Marketplace, keeps prices current, removes sold units, enhances listing photos with AI and tracks which posts led to buyer conversations. It is built and operated by AutoLander LLC in Tampa, Florida.'],
   ['How much does AutoLander cost?',
-    'Plans start at $39/month (Starter, 5 posts a day), $59/month (Growth, 10 a day) and $79/month (Pro, 15 a day), with Dealer and multi-rooftop plans from $117/month. Every demo includes 5 free posts and does not require a credit card. Pricing is published — no quote needed.'],
+    'Plans start at $39/month (Starter, 5 posts a day), $59/month (Growth, 10 a day) and $79/month (Pro, 15 a day). The Dealer Plan for sales teams starts at $117/month for three seats. Every demo includes 5 free posts and does not require a credit card. Pricing is published — no quote needed.'],
   ['What inventory feeds does AutoLander support?',
     'CarGurus and Cars.com are supported directly. vAuto, DealerCenter, Dealer.com, HomeNet, Frazer, CDK and Tekion are ingested via a custom feed or export, most dealer websites can be read directly, and SFTP and CSV drops are supported.'],
   ['Is automated posting to Facebook Marketplace allowed?',
@@ -43,9 +43,9 @@ const HOME_DETAIL_FAQ = [
 // schema on purpose: Google excludes self-collected testimonials from rich results.
 const HOME_TESTIMONIALS = [
   ['I think this is the best listing software I’ve ever used.', 'Jim', 'Cox Chevrolet'],
-  ['I love it. Averaging about 2–3 deals a week from it.', 'Jullian', 'Sales rep, Lexus of Montgomery'],
   ['I’ve sold 3 in a week from AutoLander. It’s doing great. I had 15 people message me yesterday.', 'Zac', 'Sales rep, Westgate'],
   ['I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again.', 'Jim', 'Cox Chevrolet'],
+  ['It’s working great, thanks for your diligence!', 'Sergio', 'Franks Irvine Subaru'],
 ];
 
 // Every page on the site, grouped: the crawlable link map, in the eager DOM (collapsed) so the
@@ -115,6 +115,7 @@ export default function HomeDetails({ openDemoBooking, onWarmDemo }) {
                 <li>Franchise and independent used-car dealerships in the United States, Canada and Spanish-speaking Latin America that want whole-lot Marketplace coverage without a dedicated poster.</li>
                 <li>Spanish- and French-speaking dealers and reps: the app, the listings and the Facebook session it drives run in English, Spanish or French, with miles or kilometres per dealership.</li>
                 <li>Dealer groups running several rooftops that need per-store inventory kept separate.</li>
+                <li>Sales teams of three or more that want every salesperson posting and one dashboard showing who posted, what is live and what sold: the <a className="text-blue-400 underline" href="/team/">Dealer Plan</a>.</li>
                 <li>Individual sales reps posting their own units who want the same automation at a single-seat price.</li>
                 <li>RV and camper dealers, who need inventory posted into the RV/Camper category rather than as cars.</li>
               </ul>

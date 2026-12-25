@@ -1,6 +1,13 @@
+// Date of the last real change to this page's copy: the sitemap lastmod and the page's dateModified.
+export const TEAM_UPDATED = '2026-12-25';
+
 export const TEAM_META = {
-  title: 'AutoLander for Dealerships | Team Plans from $117/mo',
-  description: 'Your salespeople won’t post? Now they don’t have to. AutoPilot posts, reprices and pulls sold cars for every rep, and you see it all. $39 per rep, team plans from $117/mo.',
+  // What a search result shows. The ad-style lines stay on shared links (ogTitle, ogDescription).
+  title: 'Facebook Marketplace Team Plans for Dealerships | AutoLander',
+  description: 'Facebook Marketplace software for dealership sales teams. Every rep posts on AutoPilot, managers see who posted. From $117/mo for 3 seats, managers free.',
+  breadcrumb: 'Team Plans',
+  ogTitle: 'AutoLander for Dealerships | Team Plans from $117/mo',
+  ogDescription: 'Your salespeople won’t post? Now they don’t have to. AutoPilot posts, reprices and pulls sold cars for every rep, and you see it all. From $39 per rep, team plans from $117/mo.',
   ogCardEyebrow: 'For dealership teams',
   ogCardTitle: 'Put your whole sales floor on Marketplace',
 };
@@ -116,7 +123,7 @@ export const HEADLINES = Object.fromEntries(
 );
 
 export const SUBS = {
-  a: 'AutoPilot posts your inventory to Marketplace through every rep’s own Facebook profile, day and night: new cars up, price drops pushed, sold units pulled down. You see every rep and every listing on one screen. So easy your laziest rep can’t mess it up. $39 per sales rep.',
+  a: 'Facebook Marketplace software for dealership sales teams. AutoPilot posts your inventory through each rep’s own Facebook profile, updates prices and pulls sold cars down. You see who posted on one screen. From $39 per sales rep, managers free.',
   b: 'The Manager Dashboard shows every rep’s posts, live listings and sold cars, so you never have to ask. AutoPilot does the posting for your whole floor from one inventory feed. $39 per sales rep.',
   c: 'AutoPilot runs the whole listing cycle for every salesperson on your floor, day and night: new cars posted, prices updated, sold units pulled down. One Manager Dashboard shows you who’s posting. $39 per sales rep.',
   d: 'Your buyers scroll Marketplace every night. AutoPilot keeps your inventory in front of them through every salesperson on your floor: posted, priced right and cleaned up, day and night. $39 per sales rep.',
@@ -190,6 +197,14 @@ export const PRICING = {
 
 export const FAQ = [
   {
+    q: 'What is AutoLander’s Dealer Plan?',
+    a: 'The Dealer Plan is our team plan: Facebook Marketplace software for dealership sales teams. You buy at least three posting seats, in any mix of Starter, Growth and Pro. Each salesperson posts through their own Facebook profile, and managers get one Manager Dashboard with every rep’s posts, live listings and sold units. It starts at $117 a month for three Starter seats.',
+  },
+  {
+    q: 'How much does it cost for 5 or 10 salespeople?',
+    a: 'Seats are $39, $59 or $79 a month each, and you can mix them. Five salespeople cost $195 a month on Starter, $295 on Growth or $395 on Pro. Ten cost $390, $590 or $790. Managers who only watch the dashboard don’t take a paid seat.',
+  },
+  {
     q: 'Will my salespeople actually use it?',
     a: 'They barely have to touch it. Their one job is to leave the computer on. One switch turns on AutoPilot, and it posts through their own Facebook profile, updates prices and marks sold units by itself. You’ll see who’s posting in the Manager Dashboard.',
   },
@@ -200,6 +215,10 @@ export const FAQ = [
   {
     q: 'Can I control what my salespeople post?',
     a: 'You control the source. Every listing is built from your inventory feed: your photos, price, mileage and specs, not what a rep remembers. When the feed changes, AutoPilot updates the price and pulls sold units down, and the Manager Dashboard shows you every rep’s posts and what’s live.',
+  },
+  {
+    q: 'Will my salespeople all post the same cars?',
+    a: 'They can. Everyone works from the same inventory, and a car one rep has posted stays available to the others on their own profiles. If you want to split the lot, each rep can choose new or used cars and put their own cars at the top of their posting order.',
   },
   {
     q: 'How fast can we be live?',

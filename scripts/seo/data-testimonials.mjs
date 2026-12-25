@@ -17,17 +17,15 @@
 // Dealership attributions supplied by Michael from the customer records (2026-09-04). First names
 // only for the people; the store is a public business. Never publish emails, phones or referral
 // codes from those records.
+//
+// CURRENT CUSTOMERS ONLY. An endorsement runs only while the person still uses the product. Last checked 2026-12-24.
+// Check again before adding or restoring a quote, and keep src/sections/HomeDetails.jsx, index.html and
+// src/team/TeamSections.jsx in step.
 export const TESTIMONIALS = [
   {
     text: 'I think this is the best listing software I’ve ever used.',
     who: 'Jim',
     role: 'Cox Chevrolet',
-    when: '2026-09',
-  },
-  {
-    text: 'I love it. Averaging about 2–3 deals a week from it.',
-    who: 'Jullian',
-    role: 'Sales rep, Lexus of Montgomery',
     when: '2026-09',
   },
   {
@@ -40,12 +38,6 @@ export const TESTIMONIALS = [
     text: 'I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again.',
     who: 'Jim',
     role: 'Cox Chevrolet',
-    when: '2026-09',
-  },
-  {
-    text: 'Very happy with the service so far. Thanks to you guys for getting me up and running so quickly. I would refer, but I don’t need the competition, lol.',
-    who: 'David',
-    role: 'Pine Belt Chevrolet',
     when: '2026-09',
   },
   {

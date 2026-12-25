@@ -86,7 +86,7 @@ No. Meta controls Marketplace access, categories and account-specific limits. Au
 
 ### How much does a Facebook listing tool cost?
 
-AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card. Competing tools run roughly $99–$249/mo, with some on custom quotes. See the [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/).
+AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card. Competing tools start at roughly $119 to $249/mo, with some on custom quotes. See the [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/).
 
 ### Does the Facebook listing software work for a single sales rep?
 

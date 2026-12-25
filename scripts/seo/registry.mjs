@@ -44,6 +44,8 @@ export const NAV = {
   // Paid ads + AI commercials for car dealers (the third Services entry; the URL lives in shared/paid-ads-route.js).
   paidAds:     { key: 'paidAds',     path: PAID_ADS_PATH,                               anchor: 'Meta ads and AI commercials for car dealers: free commercial, plans', spa: true },
   dealerWebsites: { key: 'dealerWebsites', path: WEBSITE_PATH,                         anchor: 'Dealership websites with SEO and AI-search foundations', spa: true },
+  // The Dealer Plan (team plan) page: owners, GMs and sales managers with three or more salespeople.
+  team:        { key: 'team',        path: '/team/',                                    anchor: 'Facebook Marketplace team plans for dealerships', spa: true },
   aiChat:     { key: 'aiChat',     path: '/ai-chat-for-car-dealers/',                  anchor: 'AI chat for car dealers — the honest guide' },
   photoEditor:{ key: 'photoEditor',path: '/ai-car-photo-editor/',                      anchor: 'AI car photo editor for dealers' },
   rvDealers:  { key: 'rvDealers',  path: '/rv-dealer-software/',                       anchor: 'RV dealer software for Facebook Marketplace' },
@@ -79,10 +81,7 @@ export const NAV = {
 
 // Exact-path SPA marketing pages with dedicated build-time shells. These count as valid internal
 // targets, but the standalone SEO page renderer must never overwrite their route directories.
-export const SPA_PAGE_PATHS = [
-  ...Object.values(NAV).filter((item) => item.spa).map((item) => item.path),
-  '/team/',
-];
+export const SPA_PAGE_PATHS = Object.values(NAV).filter((item) => item.spa).map((item) => item.path);
 
 // Integration spokes. `system` = how AutoLander connects (honest):
 //   'feed'   -> named, directly supported feed source (CarGurus, Cars.com)
@@ -110,7 +109,7 @@ export function relatedFor(pageKey, opts = {}) {
   const N = NAV;
   switch (pageKey) {
     case 'category':
-      return [L(N.aiTools), L(N.listingSw), L(N.automation), L(N.assistant), L(N.autoposter), L(N.dealers), L(N.sellGuide), L(N.fbListing), L(N.inventory), L(N.inventoryDist), L(N.bulk), L(N.integHub), L(N.safety), L(N.pricing), L(N.compareHub), L(N.guide), L(N.whyMarketplaceOnly), L(N.mktgHub), L(N.rvDealers), L(N.report2026)];
+      return [L(N.team), L(N.aiTools), L(N.listingSw), L(N.automation), L(N.assistant), L(N.autoposter), L(N.dealers), L(N.sellGuide), L(N.fbListing), L(N.inventory), L(N.inventoryDist), L(N.bulk), L(N.integHub), L(N.safety), L(N.pricing), L(N.compareHub), L(N.guide), L(N.whyMarketplaceOnly), L(N.mktgHub), L(N.rvDealers), L(N.report2026)];
     case 'inventory':
       return [L(N.inventoryDist), L(N.listingSw), L(N.bulk), L(N.integHub), L(N.category), L(N.compareHub), L(N.pricing), L(N.guide)];
     case 'bulk':
@@ -118,7 +117,7 @@ export function relatedFor(pageKey, opts = {}) {
     case 'safety':
       return [L(N.guide), L(N.compareHub), L(N.category), L(N.dealers), L(N.inventory), L(N.pricing)];
     case 'pricing':
-      return [L(N.compareHub), L(N.category), L(N.listingSw), L(N.bulk), L(N.inventory), L(N.safety)];
+      return [L(N.team), L(N.compareHub), L(N.category), L(N.listingSw), L(N.bulk), L(N.inventory), L(N.safety)];
     case 'integHub':
       // Hub → every spoke, explicitly. The spokes already link up to the hub (siblingSpokes +
       // relatedFor('integrationSpoke')); without this the nine integration pages sat at 3–4
@@ -145,7 +144,7 @@ export function relatedFor(pageKey, opts = {}) {
     case 'fbListing':
       return [L(N.listingSw), L(N.category), L(N.dealers), L(N.inventory), L(N.compareHub), L(N.pricing), L(N.guide)];
     case 'dealers':
-      return [L(N.sellGuide), L(N.category), L(N.whyMarketplaceOnly), L(N.whyNoAutoReply), L(N.listingSw), L(N.bulk), L(N.inventory), L(N.inventoryDist), L(N.safety), L(N.compareHub), L(N.pricing), L(N.mktgHub), L(N.aiChat)];
+      return [L(N.team), L(N.sellGuide), L(N.category), L(N.whyMarketplaceOnly), L(N.whyNoAutoReply), L(N.listingSw), L(N.bulk), L(N.inventory), L(N.inventoryDist), L(N.safety), L(N.compareHub), L(N.pricing), L(N.mktgHub), L(N.aiChat)];
     // ---- educational hub (aiTools) pushes DOWN to every commercial page; commercial pages link up + across ----
     case 'aiTools':
       return [L(N.category), L(N.listingSw), L(N.automation), L(N.assistant), L(N.autoposter), L(N.fbListing), L(N.dealers), L(N.bulk), L(N.inventory), L(N.compareHub), L(N.photoEditor), L(N.aiChat), L(N.aiDealers), L(N.aiVisibility)];

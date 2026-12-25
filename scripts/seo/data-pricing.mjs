@@ -8,6 +8,7 @@
 
 import { SITE, NAV } from './registry.mjs';
 import { testimonialsSection } from './data-testimonials.mjs';
+import { teamCostHead, teamCostRows } from './team-bridge.mjs';
 import { STUDIO_IMAGES } from './articles/image-usage.mjs';
 
 const SOFTWARE_DESC =
@@ -25,6 +26,7 @@ export const PAGES = [
     eyebrow: 'Pricing & plans',
     h1: 'Facebook Marketplace auto poster pricing',
     bylineUpdated: true,
+    updated: '2026-12-25', // team costs and competitor prices
     tldr:
       'AutoLander has four published monthly options: Starter is $39 for 5 posts/day, Growth is $59 for '
       + '10 posts/day, Pro is $79 for 15 posts/day, and the Dealer Plan starts at $117 for a three-seat team. '
@@ -83,7 +85,7 @@ export const PAGES = [
           {
             title: 'Dealer Plan — from $117/mo',
             body: 'For dealerships with at least three seats in any Starter, Growth or Pro mix. Adds a live manager '
-              + 'dashboard, real-time team presence, attribution and team analytics.',
+              + 'dashboard, real-time team presence, attribution and team analytics. [See the team plan](/team/).',
           },
           {
             title: '5 free posts to start',
@@ -99,6 +101,42 @@ export const PAGES = [
       },
       {
         type: 'table',
+        id: 'sales-team-cost',
+        h2: 'What does Facebook Marketplace software cost for a sales team?',
+        intro: 'Each salesperson who posts takes a seat, with a three-seat minimum. These are monthly prices with '
+          + 'everyone on the same tier, and you can mix tiers.',
+        alCol: 1,
+        fit: true,
+        head: teamCostHead,
+        rows: teamCostRows(),
+      },
+      {
+        type: 'table',
+        id: 'sales-team-compare',
+        h2: 'How does that compare with other tools?',
+        intro: 'Monthly price for a sales team, as each vendor published it on December 25, 2026.',
+        alCol: 1,
+        fit: true,
+        head: ['Reps', 'AutoLander', 'CARVID', 'AutoLister Pro'],
+        rows: [
+          ['5', '$195 to $395', '$499', '$899'],
+          ['10', '$390 to $790', '$799', '$899'],
+        ],
+        note: 'AutoLander’s range runs from all Starter to all Pro, at up to 5 to 15 posts a day per rep. CARVID and AutoLister '
+          + 'Pro both list these as special prices. AutoLister Pro’s dealership plan is flat, with unlimited users and listings, so it costs less above 23 reps on Starter, 15 on '
+          + 'Growth or 11 on Pro. Sell With Drift, Shiftly and RelayAuto quote team prices. Confirm the current price with each vendor.',
+      },
+      {
+        type: 'qa',
+        q: 'Do sales managers need a paid seat?',
+        a: [
+          'No. Managers who only watch the dashboard don’t take a paid seat. The Dealer Plan gives them one '
+          + 'Manager Dashboard with every rep’s posts, live listings and sold units, and each salesperson keeps '
+          + 'their own login and Facebook profile. [See team plans for dealerships](/team/).',
+        ],
+      },
+      {
+        type: 'table',
         h2: 'Facebook Marketplace auto poster pricing compared (2026)',
         intro:
           'Published entry prices in 2026, as advertised by each vendor — always verify the current number on '
@@ -108,16 +146,16 @@ export const PAGES = [
         head: ['Tool', 'Published entry price', 'Notes'],
         rows: [
           ['AutoLander', 'from $39/mo', 'Starter $39, Growth $59, Pro $79; Dealer Plan from $117/mo for 3 seats. 5 free posts, no card.'],
-          ['Sell With Drift', 'from $99/mo', 'As published; verify on vendor site.'],
-          ['AutoLister Pro', 'from $99/mo', 'As published; verify on vendor site.'],
-          ['CARVID', '$249/mo (flat)', 'As published; verify on vendor site.'],
+                    ['AutoLister Pro', 'from $119/mo', 'Dealership tier $899/mo with unlimited users. Read December 25, 2026; verify on vendor site.'],
+          ['Sell With Drift', 'from $149/mo', 'Individual plans; dealership plan by quote. Read December 25, 2026.'],
+          ['CARVID', 'from $249/mo', '1 user; $499 up to 5 users, $799 up to 10. Free plan for manual posting. Read December 25, 2026.'],
           ['Glo3D', '~$198–$395/mo', 'Third-party reported range; verify on vendor site.'],
           ['Shiftly', 'Custom quote', 'No public price; dealer-reported ~$1,000/mo. Verify with vendor.'],
           ['RelayAuto', 'Per-user + platform fee', 'Contact sales; no public flat price. Verify with vendor.'],
           ['AutoBook.io', 'Pay-as-you-go', 'Free open beta at time of writing. Verify current pricing.'],
         ],
         note:
-          'Prices are as published or publicly reported as of June 2026 and can change at any time — confirm '
+          'Prices are as published or publicly reported as of June 2026, unless the row gives a later date, and can change at any time — confirm '
           + 'the current price on each vendor’s own site. AutoLander’s $39/mo is its self-serve Starter price. '
           + 'See the full feature comparison for what each price actually buys.',
       },
@@ -211,7 +249,7 @@ export const PAGES = [
       ['How much does a Facebook Marketplace auto poster cost?',
         'AutoLander costs $39/mo for Starter, $59/mo for Growth, $79/mo for Pro, or from $117/mo for a '
         + 'three-seat Dealer Plan. Start with 5 free posts and no credit card. Across the market, '
-        + 'other tools generally range from about $99/mo to $249/mo, and some only quote custom pricing.'],
+        + 'other tools with a public price start at about $119/mo to $249/mo, and some only quote custom pricing.'],
       ['Is there a free trial?',
         'Yes — every plan starts with 5 free posts and no credit card required, so you can post real vehicles '
         + 'to Facebook Marketplace and see the results before you pay anything.'],

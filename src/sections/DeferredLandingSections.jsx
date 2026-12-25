@@ -372,6 +372,11 @@ export default function DeferredLandingSections({
                       Claim Limited-Time Offer
                     </button>
                   )}
+                  {plan.team && (
+                    <a href="/team/" className="mb-4 block text-center text-sm font-bold text-emerald-400 underline underline-offset-4 hover:text-emerald-300">
+                      See what your sales team gets
+                    </a>
+                  )}
                   <p className={`mt-0 text-center text-[10px] font-black uppercase italic tracking-widest opacity-40 ${showsPlanCta ? 'md:mt-4' : ''}`}>
                     {plan.proPromo && hasReferral
                       ? 'Referral discount applies to monthly plans'

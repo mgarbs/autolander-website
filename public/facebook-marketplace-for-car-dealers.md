@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/facebook-marketplace-for-car-dealers/  
 Author: The AutoLander team  
-Updated: December 14, 2026
+Updated: December 25, 2026
 
 **Short answer:** Facebook Marketplace can introduce vehicles to local shoppers, but [Meta’s Commerce Policies](https://www.facebook.com/policies_center/commerce) say it is intended for consumer-to-consumer sales, and Meta can limit or suspend Marketplace access for breaking them. Dealers must confirm permission, account eligibility and the limits their own account shows before posting. AutoLander is a native desktop app that prepares and manages inventory listings, enhances photos, removes sold units and tracks which listings sold cars. It cannot override Meta’s rules or account limits. Plans start at $39/mo with 5 free posts.
 
@@ -73,7 +73,7 @@ Shows which Marketplace listings led to actual vehicle sales, so you know your r
 
 ### Team dashboard
 
-A live manager dashboard for rooftops and dealer groups, plus support for individual reps.
+On the Dealer Plan, a Manager Dashboard shows every rep’s posts, live listings and sold units. [See team plans](https://autolander.ai/team/), from $117 a month for three seats.
 
 ## What is a car dealer advertising tool for Facebook Marketplace?
 
@@ -104,14 +104,14 @@ Meta’s terms prohibit unauthorized automated access, and Marketplace eligibili
 > "I think this is the best listing software I’ve ever used."
 > — Jim, Cox Chevrolet
 
-> "I love it. Averaging about 2–3 deals a week from it."
-> — Jullian, Sales rep, Lexus of Montgomery
-
 > "I’ve sold 3 in a week from AutoLander. It’s doing great. I had 15 people message me yesterday."
 > — Zac, Sales rep, Westgate
 
 > "I like how it picked up on the price changes, which I also did. Not only is it more accurate, but it may push those listings to the top of the feed again."
 > — Jim, Cox Chevrolet
+
+> "It’s working great, thanks for your diligence!"
+> — Sergio, Franks Irvine Subaru
 
 _Quotes are from customer messages to the AutoLander team, September 2026, reproduced word for word with first names and dealerships only. Results are what those customers reported, not a promise._
 
@@ -143,6 +143,7 @@ Yes. When a car is marked sold or drops out of the feed, AutoLander removes the 
 
 ## Related
 
+- [Facebook Marketplace team plans for dealerships](https://autolander.ai/team/)
 - [How to sell cars on Facebook Marketplace](https://autolander.ai/guide/how-to-sell-cars-on-facebook-marketplace/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Why AutoLander posts to Facebook Marketplace only](https://autolander.ai/why-facebook-marketplace-only/)

@@ -4,7 +4,7 @@
 
 Source: https://autolander.ai/guide/car-sales-leads/  
 Author: The AutoLander team  
-Updated: December 14, 2026
+Updated: December 25, 2026
 
 **Short answer:** To get car sales leads, put every retail-ready vehicle where local buyers already search, with real photos and a visible price, then answer each inquiry within minutes and log it in your CRM. Free sources come first: Facebook Marketplace listings, your Google Business Profile, your website, past customers and referrals. Add paid portals, ads or purchased leads once those inquiries are answered fast and followed up. A salesperson can do most of this alone. The inventory feed, the CRM and the budget belong to the dealership.
 
@@ -83,6 +83,10 @@ For most reps the fastest start is Marketplace: list the store’s vehicles from
 - Name an inbox owner for every shift and for days off
 - Add Marketplace as a CRM lead source and make logging mandatory
 - Pay for portals, ads or purchased leads, and judge them by sold units
+
+## Three or more of you posting?
+
+Show your manager the team plan. The store pays for the seats, everyone keeps their own login and Facebook profile, and your manager sees who posted and what sold. Three seats start at $117 a month. [See how team plans work](https://autolander.ai/team/).
 
 ## Should you buy car leads?
 

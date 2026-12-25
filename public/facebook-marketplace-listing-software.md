@@ -97,7 +97,7 @@ Judge listing software on record quality: which inventory fields it carries over
 
 ### How much does Facebook Marketplace listing software cost?
 
-AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools range from about $99/mo (Sell With Drift, AutoLister Pro) to $249/mo (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/) for the full breakdown.
+AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools start at about $119/mo (AutoLister Pro), $149/mo (Sell With Drift) and $249/mo for one user (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our [pricing page](https://autolander.ai/facebook-marketplace-auto-poster-pricing/) for the full breakdown.
 
 ### Is there free Facebook Marketplace listing software?
 

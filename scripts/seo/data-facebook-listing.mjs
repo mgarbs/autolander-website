@@ -134,7 +134,7 @@ export const PAGES = [
       ['Does Facebook listing software override Marketplace limits?',
         'No. Meta controls Marketplace access, categories and account-specific limits. AutoLander can prepare inventory, enhance listing assets, manage a queue and reconcile sold units, but it cannot unlock access or raise a Meta-imposed limit. Check the current rules in your account and use our [dealer Marketplace guide](/guide/how-to-sell-cars-on-facebook-marketplace/) to plan the workflow.'],
       ['How much does a Facebook listing tool cost?',
-        'AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card. Competing tools run roughly $99–$249/mo, with some on custom quotes. See the [pricing page](/facebook-marketplace-auto-poster-pricing/).'],
+        'AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card. Competing tools start at roughly $119 to $249/mo, with some on custom quotes. See the [pricing page](/facebook-marketplace-auto-poster-pricing/).'],
       ['Does the Facebook listing software work for a single sales rep?',
         'Yes. It works for one salesperson posting their own deals and for a full dealership. Plans start at $39/mo with 5 free posts, so a single rep can use the same Facebook listing software a 150-car lot uses.'],
     ],

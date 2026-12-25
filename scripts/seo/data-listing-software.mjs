@@ -163,7 +163,7 @@ export const PAGES = [
       ['What is the best Facebook Marketplace listing software for car dealers?',
         'Judge listing software on record quality: which inventory fields it carries over, how it handles missing or contradictory data, whether a dealer can select and review eligible units, how it prepares photos and descriptions, and how source changes remain aligned. Our [2026 comparison](/compare/) shows how AutoLander and the main alternatives differ.'],
       ['How much does Facebook Marketplace listing software cost?',
-        'AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools range from about $99/mo (Sell With Drift, AutoLister Pro) to $249/mo (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our [pricing page](/facebook-marketplace-auto-poster-pricing/) for the full breakdown.'],
+        'AutoLander publishes self-serve plans from $39/mo with 5 free posts to start and no credit card required. Competing tools start at about $119/mo (AutoLister Pro), $149/mo (Sell With Drift) and $249/mo for one user (CARVID), with some (Shiftly, RelayAuto) using custom quotes. See our [pricing page](/facebook-marketplace-auto-poster-pricing/) for the full breakdown.'],
       ['Is there free Facebook Marketplace listing software?',
         'Truly free options mean listing every car by hand. Most real listing software is paid because it is doing ongoing work — syncing your feed, enhancing photos, removing sold units. AutoLander gives you 5 free posts with no credit card so you can try the actual software before paying, then plans start at $39/mo.'],
       ['What is the difference between a Facebook Marketplace listing tool and posting software?',

@@ -17,11 +17,11 @@ import { useLive } from '../lib/use-live.js';
 import './team.css';
 
 /**
- * /team landing page for dealer owners, GMs and sales managers (teams of 3+), built for the
- * owner/manager Meta ad set. Not linked from the site, noindex (the shell from
- * scripts/spa-fallback.mjs already carries robots noindex; this component re-asserts it on
- * mount), and not in the sitemap. Same demo form, same tracking contract as the homepage:
- * PageView from Root, ApplicationOpened when the form opens, the form's own events after that.
+ * /team landing page for dealer owners, GMs and sales managers (teams of 3+), first built for the
+ * owner/manager Meta ad set and since 2026-12-23 also a search page: it is indexable, in the sitemap and
+ * linked from the site, and scripts/seo/data-team.mjs owns its title, description, robots and schema.
+ * Same demo form, same tracking contract as the homepage: PageView from Root, ApplicationOpened when the
+ * form opens, the form's own events after that. The ?v= ad variants all name /team/ as canonical.
  *
  * Headline variants, one per ad angle (message match): ?v=a default (hook No. 23, 'won't post / don't have to'),
  * ?v=b V3-10 'you stopped asking who posted', ?v=c V4 / Busy Floor / V3-12 'AutoPilot does the posting',
@@ -75,13 +75,6 @@ export default function TeamApp({ prerendered = false, restHtml = '', variant: p
 
   useEffect(() => {
     document.title = TEAM_META.title;
-    let robots = document.querySelector('meta[name="robots"]');
-    if (!robots) {
-      robots = document.createElement('meta');
-      robots.setAttribute('name', 'robots');
-      document.head.appendChild(robots);
-    }
-    robots.setAttribute('content', 'noindex, follow');
   }, []);
 
   // ViewContent for the landing view, with the ad's ?v= hook (Issues Tracker #252): browser Pixel and server, one

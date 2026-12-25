@@ -30,6 +30,7 @@ Plans start at $39/month. Every demo includes 5 free posts and requires no credi
 - Marketplace listings have drifted out of step with the lot — stale asking prices, sold cars still live, new arrivals not posted.
 - A dealer already publishes inventory somewhere (CarGurus, Cars.com, a DMS export from vAuto / DealerCenter / Frazer / CDK / Tekion / HomeNet, an SFTP or CSV drop, or their own website) and wants that feed reflected on Marketplace.
 - A dealer group with several rooftops needs each store’s inventory posted and kept separate.
+- A dealer, GM or sales manager with three or more salespeople wants every rep posting to Facebook Marketplace and one dashboard that shows who posted, what is live and what sold. That is the Dealer Plan (team plan), from $117 a month for three posting seats, managers free: https://autolander.ai/team/
 - An individual sales rep wants the same posting automation at a single-seat price.
 - An RV or camper dealer needs units posted into the Marketplace RV/Camper category rather than as cars.
 - A dealer wants listing photos improved from the shots they already have, without a photo studio and without repainting or fabricating the vehicle.
