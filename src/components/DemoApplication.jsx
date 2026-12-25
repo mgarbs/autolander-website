@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   Check,
   Globe,
   Loader2,
@@ -89,7 +88,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
       return;
     }
     if (!isValidEmail(form.email)) {
-      setFormError('Enter a valid work email, like you@dealership.com.');
+      setFormError('Enter a valid email, like you@dealership.com.');
       setInvalid((v) => ({ ...v, email: true }));
       return;
     }
@@ -180,15 +179,15 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
         <div className="mb-5 pr-10">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-300">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Reviewed by our team
+            5 free posts in your demo
           </div>
           <h2 className="text-2xl font-black uppercase italic tracking-tight text-white">
-            {isTeam ? 'Book your free demo' : 'Apply for demo'}
+            {isTeam ? 'Book your free demo' : 'Get your free demo'}
           </h2>
           <p className="mt-2 text-sm font-medium leading-relaxed text-slate-400">
             {isTeam
               ? 'Send this, then pick your time from the link we send you.'
-              : 'Submit your information. If AutoLander is a fit, we will reach out with the next steps.'}
+              : 'It takes 15 minutes on your own cars, and your first 5 go up on Marketplace free. Send this, then pick your time from the link we send you.'}
           </p>
         </div>
 
@@ -208,7 +207,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
               required
               type="email"
               inputMode="email"
-              placeholder="Work email"
+              placeholder="Email"
               autoComplete="email"
               value={form.email}
               onChange={(event) => {
@@ -355,7 +354,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
               type="submit"
               className="w-full rounded-xl bg-green-600 p-4 text-sm font-black uppercase italic tracking-wider text-white shadow-lg shadow-green-900/30 transition-all hover:bg-green-500 active:scale-[0.99]"
             >
-              Apply for demo
+              {isTeam ? 'Book my free demo' : 'Get my free demo'}
             </button>
           </form>
         )}
@@ -363,7 +362,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
         {phase === 'submitting' && (
           <div className="grid place-items-center gap-3 py-14 text-slate-300">
             <Loader2 className="h-9 w-9 animate-spin text-blue-500" />
-            <p className="text-xs font-bold uppercase italic tracking-widest">Submitting application...</p>
+            <p className="text-xs font-bold uppercase italic tracking-widest">One moment...</p>
           </div>
         )}
 
@@ -372,9 +371,9 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
             <div className="grid h-16 w-16 place-items-center rounded-full bg-green-500/20 text-green-400">
               <Check className="h-8 w-8" />
             </div>
-            <h3 className="text-2xl font-black uppercase italic text-white">Application received</h3>
+            <h3 className="text-2xl font-black uppercase italic text-white">You&rsquo;re in</h3>
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-              {isTeam ? TEAM_SUCCESS.body : 'Our team is reviewing your request now. If there is a fit, a rep will reach out shortly.'}
+              {isTeam ? TEAM_SUCCESS.body : 'Now pick your 15 minutes. We just sent you the link.'}
             </p>
             {isTeam && <p className="max-w-sm text-sm font-semibold leading-relaxed text-amber-100">{TEAM_SUCCESS.computer}</p>}
           </div>
@@ -382,8 +381,8 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
 
         {phase === 'capture' && (
           <div className="mt-5 flex items-center justify-center gap-2 border-t border-white/5 pt-4 text-[10px] font-bold uppercase tracking-tight text-slate-500">
-            <ArrowLeft className="h-3 w-3" />
-            Reviewed before a live demo is opened
+            <Check className="h-3 w-3" />
+            You don&rsquo;t need a card for the demo
           </div>
         )}
       </div>
