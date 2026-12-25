@@ -131,7 +131,7 @@ Anonymized aggregates from 196 U.S. dealerships that post inventory to Facebook 
 
 ## Related
 
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace for car dealers](https://autolander.ai/facebook-marketplace-for-car-dealers/)
 - [How to get more car sales leads](https://autolander.ai/guide/car-sales-leads/)

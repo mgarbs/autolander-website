@@ -17,17 +17,17 @@ export const PAGES = [
   // ---------------------------------------------------------------- HUB: /guide/car-dealership-marketing/
   {
     key: 'mktgHub',
-    title: 'Car Dealership Marketing: The 2026 Playbook | AutoLander',
+    title: 'Car Dealership Marketing: The Playbook | AutoLander',
     description:
-      'Car dealership marketing in 2026: where buyers actually shop, which channels are worth paying for, '
+      'Car dealership marketing: where buyers actually shop, which channels are worth paying for, '
       + 'and a 7-step playbook you can run without an agency.',
     eyebrow: 'Dealer growth guide',
-    h1: 'Car dealership marketing: the 2026 playbook',
+    h1: 'Car dealership marketing: the playbook',
     bylineUpdated: true,
     tldr:
       'Car dealership marketing is the work of putting your actual inventory in front of people who are '
       + 'ready to buy a car, making each vehicle look worth the money, and answering interested buyers fast. '
-      + 'In 2026 the highest-intent free channel for used inventory is Facebook Marketplace, followed by '
+      + 'The highest-intent free channel for used inventory is Facebook Marketplace, followed by '
       + 'Google (your Business Profile and reviews) and your own website. Paid channels work only after '
       + 'those three are handled.',
     breadcrumbs: [{ name: 'Home', url: home }, hubCrumb],
@@ -47,7 +47,7 @@ export const PAGES = [
       },
       {
         type: 'table',
-        h2: 'Where car buyers actually look in 2026',
+        h2: 'Where car buyers actually look',
         intro: 'Rank channels by buyer intent first, cost second. High intent + low cost is where an independent store wins.',
         head: ['Channel', 'Buyer intent', 'Cost', 'The job it does'],
         rows: [
@@ -106,10 +106,10 @@ export const PAGES = [
     ],
     faq: [
       ['What is the most effective marketing for a car dealership?',
-        'For used inventory, the highest-return combination in 2026 is free, high-intent channels done completely: every unit listed on Facebook Marketplace daily with showroom-grade photos, a fully built Google Business Profile with fresh reviews, and sub-minute responses to inquiries. Paid portals and ads come after those are consistent.'],
+        'For used inventory, the highest-return combination is free, high-intent channels done completely: every unit listed on Facebook Marketplace daily with showroom-grade photos, a fully built Google Business Profile with fresh reviews, and sub-minute responses to inquiries. Paid portals and ads come after those are consistent.'],
       ['How much should a car dealership spend on marketing?',
         'Spend follows leaks, not formulas. Before adding paid budget, max out the free channels: full Marketplace coverage, Google Business Profile, review flow and fast follow-up. Most independents find their cheapest incremental sales there, then add portal or ad spend for aged units and conquest.'],
-      ['Is Facebook Marketplace still worth it for car dealers in 2026?',
+      ['Is Facebook Marketplace still worth it for car dealers?',
         'Yes — it remains the largest free source of local, in-market used-car shoppers, and dealers who post inventory consistently with good photos and fast replies get a steady flow of messages. The work is volume and consistency, which is what [Facebook Marketplace software for dealers](/facebook-marketplace-auto-poster/) automates.'],
       ['How do car dealers show up in AI answers?',
         'Make the store easy for AI tools to read and trust: let AI search crawlers in, put price, mileage and VIN on vehicle pages as text, keep your name, address and hours the same everywhere, and answer your reviews. That work is called AEO and GEO; see [AEO and GEO for car dealers](/aeo-geo-for-car-dealers/) for a free scan. No one can promise what an AI will say.'],
@@ -140,7 +140,7 @@ export const PAGES = [
   // ------------------------------------------------- SPOKE: /guide/car-dealership-marketing-ideas/
   {
     key: 'mktgIdeas',
-    title: '27 Car Dealership Marketing Ideas That Sell Cars (2026)',
+    title: '27 Car Dealership Marketing Ideas That Sell Cars',
     description:
       '27 car dealership marketing ideas ranked by cost and effort — free Marketplace plays, photo '
       + 'upgrades, local moves and retention that move metal.',
@@ -219,7 +219,7 @@ export const PAGES = [
         type: 'callout',
         title: 'Sequencing beats selection',
         body: 'Ideas 1–8 compound: full Marketplace coverage feeds the photo upgrade, which feeds response volume, '
-          + 'which feeds reviews. Run them as a system — the [2026 dealership marketing playbook](/guide/car-dealership-marketing/) '
+          + 'which feeds reviews. Run them as a system — the [dealership marketing playbook](/guide/car-dealership-marketing/) '
           + 'puts them in order.',
       },
     ],
@@ -246,7 +246,7 @@ export const PAGES = [
   // ------------------------------------------------- SPOKE: /guide/social-media-for-car-dealers/
   {
     key: 'socialMedia',
-    title: 'Social Media for Car Dealers: Post Where Buyers Shop (2026)',
+    title: 'Social Media for Car Dealers: Post Where Buyers Shop',
     description:
       'Social media for car dealers that sells cars: why Marketplace is the channel that transacts, what '
       + 'belongs on your page, and a weekly cadence.',
@@ -331,7 +331,7 @@ export const PAGES = [
   // ---------------------------------------------------------------- SPOKE: /guide/how-to-sell-more-cars/
   {
     key: 'sellMore',
-    title: 'How to Sell More Cars in 2026: The Six Levers | AutoLander',
+    title: 'How to Sell More Cars: The Six Levers | AutoLander',
     description:
       'How to sell more cars without more ad spend: six levers — coverage, photos, price, speed, leaks, '
       + 'attribution — plus a 30-day plan for dealers.',
@@ -419,7 +419,7 @@ export const PAGES = [
       'AI for car dealerships without the hype: the three uses that pay today — AI photos, 24/7 inbox '
       + 'chat, listing copy — and what AI still cannot do.',
     eyebrow: 'Dealer growth guide',
-    h1: 'AI for car dealerships: what actually works in 2026',
+    h1: 'AI for car dealerships: what actually works',
     bylineUpdated: true,
     tldr:
       'The AI that pays for itself at a car dealership today does jobs the store already knows it needs done: '

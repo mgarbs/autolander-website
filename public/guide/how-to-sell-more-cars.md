@@ -73,7 +73,7 @@ AI moves two of the six levers directly: photos (the AI studio) and coverage (au
 
 ## Related
 
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [How to get more car sales leads](https://autolander.ai/guide/car-sales-leads/)
 - [AI chat for car dealers — the honest guide](https://autolander.ai/ai-chat-for-car-dealers/)
 - [AI car photo editor for dealers](https://autolander.ai/ai-car-photo-editor/)

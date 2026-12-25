@@ -28,7 +28,7 @@ export const ARTICLES = [
       'facebook seller app for cars',
       'seller app facebook marketplace review',
     ],
-    title: 'Facebook Seller App for Car Dealers: What It Does (2026)',
+    title: 'Facebook Seller App for Car Dealers: What It Does',
     description:
       'The Facebook Seller app explained for car dealers: what Meta shipped on July 24, 2026, what '
       + 'it does for vehicle listings, and how it fits next to a posting tool.',
@@ -324,7 +324,7 @@ export const ARTICLES = [
       'muse ai shopping agent',
     ],
     alsoRelated: ['meta-muse-vs-autolander-vs-carvid', 'meta-muse-for-car-dealerships', 'meta-muse-for-car-salesmen'],
-    title: 'Meta Muse AI Agent: What It Means for Car Dealers (2026)',
+    title: 'Meta Muse AI Agent: What It Means for Car Dealers',
     description:
       'Meta Muse explained for car dealers: what the AI agent Meta announced on September 8, 2026 '
       + 'does, whether it can shop Facebook Marketplace, and how to get listings ready.',

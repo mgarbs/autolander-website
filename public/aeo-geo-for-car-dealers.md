@@ -528,7 +528,7 @@ Plain-language guides from our team on how AI assistants find, trust and name ca
 
 - [Google Business Profile for car dealerships, field by field](https://autolander.ai/guide/google-business-profile-for-car-dealers/)
 - [AI for car dealerships: what actually works](https://autolander.ai/guide/ai-for-car-dealerships/)
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [About AutoLander](https://autolander.ai/about/)
 
 ## Find out if ChatGPT and Claude name your store.

@@ -17,7 +17,7 @@ const SOFTWARE_DESC =
 export const PAGES = [
   {
     key: 'aiTools',
-    title: 'Facebook AI Tools for Car Dealers (2026 Guide) | AutoLander',
+    title: 'Facebook AI Tools for Car Dealers | AutoLander',
     description:
       'Facebook AI tools for car dealers: enhance photos, write listings, auto-post inventory and remove sold '
       + 'units. From $39/mo with 5 free posts.',

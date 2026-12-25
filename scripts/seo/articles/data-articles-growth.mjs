@@ -21,7 +21,7 @@ export const ARTICLES = [
       'low budget car dealer advertising',
       'how much do dealerships spend on advertising',
     ],
-    title: 'Used Car Dealership Advertising on a Budget (2026)',
+    title: 'Used Car Dealership Advertising on a Budget',
     description:
       'Used car dealership advertising on a budget: what to run at $0, where the first paid '
       + 'dollars go, and why free coverage beats ad spend for small stores.',
@@ -283,7 +283,7 @@ export const ARTICLES = [
       'online car sales process',
       'selling cars online without a big website',
     ],
-    title: 'How to Sell Cars Online as a Small Dealership (2026)',
+    title: 'How to Sell Cars Online as a Small Dealership',
     description:
       'How to sell cars online as a small dealership: list where buyers look, photos that compete, '
       + 'one owner for replies, and a simple path to the handshake.',

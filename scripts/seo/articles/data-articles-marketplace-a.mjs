@@ -21,7 +21,7 @@ export const ARTICLES = [
       'what to include in a vehicle listing',
       'how long does it take to post a car',
     ],
-    title: 'How to Post a Car on Facebook Marketplace as a Dealer (2026)',
+    title: 'How to Post a Car on Facebook Marketplace as a Dealer',
     description:
       'How to post a car on Facebook Marketplace as a dealer: every field — category, photos, '
       + 'price, mileage, description — plus the per-unit time math.',

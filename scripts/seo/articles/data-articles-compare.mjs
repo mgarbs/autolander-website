@@ -36,7 +36,7 @@ export const ARTICLES = [
     ],
     alsoRelated: ['meta-muse-ai-agent-for-car-dealers', 'facebook-seller-app-for-car-dealers'],
     alsoOnCompetitors: ['carvid'],
-    title: 'Meta Muse vs AutoLander vs CARVID for Car Dealers (2026)',
+    title: 'Meta Muse vs AutoLander vs CARVID for Car Dealers',
     description:
       'Meta Muse vs AutoLander vs CARVID for car dealers: posting, auto-reply, buyer hunting, '
       + 'teams and price compared, plus what Muse said when we asked it.',
@@ -740,7 +740,7 @@ export const ARTICLES = [
     ],
     alsoRelated: ['meta-muse-ai-agent-for-car-dealers'],
     augmentKeys: ['aiDealers', 'salesLeads'],
-    title: 'Meta Muse for Car Salesmen: How Reps Should Use It (2026)',
+    title: 'Meta Muse for Car Salesmen: How Reps Should Use It',
     description:
       'A car salesman’s guide to Meta Muse: 12 ways it helps you sell, why posting your cars through '
       + 'it wastes it, and why a $39 feed-driven poster does that job better.',
@@ -995,7 +995,7 @@ export const ARTICLES = [
     alsoRelated: ['meta-muse-ai-agent-for-car-dealers'],
     alsoOnCompetitors: ['carvid', 'relayauto'],
     augmentKeys: ['aiChat', 'whyNoAutoReply'],
-    title: 'Facebook Marketplace Auto-Reply for Car Dealers (2026 Guide)',
+    title: 'Facebook Marketplace Auto-Reply for Car Dealers',
     description:
       'Facebook Marketplace auto-reply for car dealers compared: Meta’s built-in availability reply, '
       + 'Meta Muse, CARVID’s AI Inbox and RelayAuto, and what each one depends on.',
