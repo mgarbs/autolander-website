@@ -43,11 +43,14 @@ export const HERO = {
   h1Lead: 'First month free.',
   h1Accent: 'For your whole team.',
   sub: "Your salespeople stopped posting. AutoPilot does it for them. It puts your inventory on Facebook Marketplace through every salesperson's own profile and changes the price when you change it. Your Manager Dashboard shows you who posted. Put your whole floor on it for 30 days and pay nothing.",
-  button: 'Apply for a demo',
+  button: 'Get my free month',
   watch: 'Watch AutoPilot post',
   conditions: 'For dealerships starting their first team plan with 3 or more salespeople, also when one of them already uses AutoLander. Your card starts the free month. You pay $0 for 30 days and get a reminder by email 7 days before the first charge. Then from $39 per salesperson a month, month to month. Cancel before day 30 and you pay nothing.',
   points: ['30 days free', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
 };
+
+// A customer's own words, word for word, directly under the first screen.
+export const QUOTE = { lead: 'One salesperson told us:', text: 'I love it. Averaging about 2-3 deals a week from it.' };
 
 export const SYSTEM = {
   headingLead: 'Thirty days.',
@@ -55,19 +58,19 @@ export const SYSTEM = {
   items: [
     {
       title: 'Everybody posts. Nobody has to.',
-      body: "One switch. AutoPilot puts the cars from your inventory feed on Marketplace through each salesperson's own profile, 5, 10 or 15 a day per seat.",
+      body: "One switch. AutoPilot puts the cars from your inventory feed on Marketplace through each salesperson's own profile, 5, 10 or 15 cars a day for each of them.",
     },
     {
-      title: 'Your price drops reach the buyer.',
-      body: 'Change a price in your inventory and AutoPilot changes it on the live listing. In one month that was 33,735 price changes for our dealers. Nobody typed one.',
+      title: 'Price drops and sold cars, handled.',
+      body: 'Change a price in your inventory and AutoPilot changes it on the live listing. When a car sells, your salesperson gets asked about it, answers with one click, and the listing comes down. In one month that was 33,735 price changes and 15,345 sold listings.',
     },
     {
       title: 'You see who posted.',
-      body: "The Manager Dashboard counts every salesperson's cars for today, this week and this month. No more asking. No more \"I posted.\"",
+      body: "We checked 29 teams that use AutoLander. On 24 of them somebody hadn't posted a car all month, while the typical salesperson with AutoPilot put up 56. Your Manager Dashboard shows you who posted, name by name. No more \"I posted.\"",
     },
     {
-      title: 'The seat stays when they quit.',
-      body: 'Somebody walks out? Hand the seat to your next hire. Your cars go up from the new profile.',
+      title: 'The spot stays when they quit.',
+      body: 'Somebody walks out? Give the spot to your next hire, and your cars go up from the new profile.',
     },
   ],
 };
@@ -79,7 +82,7 @@ export const STEPS = {
       ? { when: 'Today:', title: 'Apply', body: 'Six quick questions. Pick your 15-minute time from the link we send you, or we call you and set it.' }
       : { when: 'Today:', title: 'Call or text us', body: 'Tell us your store and how many salespeople you have. We set your 15-minute demo with you right there.' },
     { when: 'The demo:', title: 'Watch your own cars go up', body: 'We post 5 of your own cars while you watch, and we price your team.' },
-    { when: 'Day 1:', title: 'Start your team', body: 'Pick your seats, 3 or more. Your card opens the free month. $0 today. We set your salespeople up with you.' },
+    { when: 'Day 1:', title: 'Start your team', body: 'Tell us how many salespeople, 3 or more. Your card opens the free month. $0 today. We set your salespeople up with you.' },
     { when: 'Day 30:', title: 'Keep it or leave it', body: 'A reminder by email comes 7 days earlier. Keep it from $39 per salesperson a month, or cancel before day 30 and pay nothing.' },
   ],
 };
@@ -88,12 +91,12 @@ export const PROOF = {
   headingLead: 'What happens when',
   headingAccent: 'nobody has to remember',
   items: [
-    { figure: '56 cars', body: 'That is what the typical AutoPilot seat on our team plans put up in one month. The typical seat posting by hand put up none.' },
-    { figure: '24 hours', body: 'Half of the seats added to a running team had a car on Marketplace inside a day.' },
+    { figure: '56 cars', body: 'What the typical salesperson with AutoPilot on our team plans put up in one month. The typical one without it put up none.' },
+    { figure: '24 hours', body: 'Half of the salespeople added to a running team had a car on Marketplace inside a day.' },
     { figure: '200+', body: 'More than 200 dealerships are on AutoLander today.' },
   ],
-  // The words that stand beside this picture on /team/ (src/team/static-mirror.js).
-  dashboardCaption: 'Posts, live listings, sold units and who’s online, rep by rep, in the Manager Dashboard. Sold units show up as alerts, so nothing slips.',
+  dashboardLead: 'One look, and you know who to talk to.',
+  dashboardCaption: 'The Manager Dashboard shows you who put cars up today, this week and this month. Shown here with a sample store.',
 };
 
 export const PRICE = {
@@ -104,8 +107,8 @@ export const PRICE = {
     { name: 'Pro', price: '$79', posts: '15 cars a day' },
   ],
   unit: 'per salesperson a month',
-  text: '3 seats or more, any mix. Managers free. Month to month, no contract. Three Starter seats are $117 a month. The first charge comes when the 30 days are over, for the seats you have that day.',
-  button: 'Apply for a demo',
+  text: '3 salespeople or more, any mix. Managers free. Month to month, no contract. Three salespeople on Starter are $117 a month. The first charge comes when the 30 days are over, for the salespeople you have that day.',
+  button: 'Get my free month',
 };
 
 export const QUESTIONS = {
@@ -125,7 +128,7 @@ export const QUESTIONS = {
     },
     {
       q: 'What do my salespeople have to do?',
-      a: 'Install AutoLander on their computer, sign in, connect their own Facebook, switch AutoPilot on and leave the app open. The listings come from your inventory feed.',
+      a: "They don't have to film anything or type anything. They install AutoLander on their computer, sign in, connect their own Facebook, switch AutoPilot on and leave the app open. The listings come from your inventory feed.",
     },
     {
       q: 'Does it work with our inventory?',
@@ -133,7 +136,7 @@ export const QUESTIONS = {
     },
     {
       q: 'Do I pay for my managers?',
-      a: 'No. Only salespeople who post take a seat. Managers watch the dashboard free.',
+      a: 'No. You only pay for salespeople who post. Managers watch the dashboard free.',
     },
     {
       q: 'Who answers the buyers?',
@@ -146,9 +149,9 @@ export const CLOSE = {
   headingLead: 'Thirty days. Your whole floor.',
   headingAccent: '$0.',
   text: 'Your buyers are scrolling Marketplace tonight. Put your whole floor in front of them.',
-  button: 'Apply for a demo',
+  button: 'Get my free month',
   conditions: 'For dealerships starting their first team plan with 3 or more salespeople. Then from $39 per salesperson a month. Cancel before day 30 and you pay nothing.',
 };
 
 // The bar at the bottom of a phone.
-export const BAR = { text: 'First month free for your team', button: 'Apply' };
+export const BAR = { text: 'First month free for your team', button: 'Get it' };

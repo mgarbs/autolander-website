@@ -15,10 +15,13 @@ const team = { 'sales-hub': 'sales_hub', dashboard: 'dashboard', 'team-access': 
 const ads = ['commercial-poster', 'commercial-close'];
 // Dealership websites page: illustrations of a neutral website concept drawn for the page (scripts/image-sources/dealership-websites/, 2048 x 1536).
 const websites = ['website-concept-hero', 'website-vehicle-page', 'website-ai-readable'];
+// Free team month page: the Manager Dashboard's team table with a sample store (scripts/image-sources/team-free/, 1246 x 1458).
+const teamFree = ['team-performance'];
 const sources = [
   ...ai.map((slug) => ({ slug, folder: 'ai-visibility', input: resolve(input, `${slug}.png`) })),
   ...Object.entries(team).map(([slug, source]) => ({ slug, folder: 'team', input: resolve(root, 'public/training/manuals/assets', `${source}.png`) })),
   ...ads.map((slug) => ({ slug, folder: 'paid-ads', input: resolve(root, 'scripts/image-sources/paid-ads', `${slug}.png`) })),
+  ...teamFree.map((slug) => ({ slug, folder: 'team-free', input: resolve(root, 'scripts/image-sources/team-free', `${slug}.png`) })),
   ...websites.map((slug) => ({ slug, folder: 'dealership-websites', input: resolve(root, 'scripts/image-sources/dealership-websites', `${slug}.png`) })),
 ];
 // Main column only, below the onboarding and referral banners. Coordinates are

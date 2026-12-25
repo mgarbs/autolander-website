@@ -191,7 +191,7 @@ test('a filled hidden field, an answer within three seconds or a form nobody ope
   }
 });
 
-test('the form asks and says what the /team/ form does', async () => {
+test('the form asks what the /team/ form asks, and keeps the offer in sight', async () => {
   const source = await bundle({
     stdin: { contents: `import { renderToStaticMarkup } from 'react-dom/server';
       import Shared from './src/components/DemoApplication.jsx'; import Own from './src/team-free/TeamFreeForm.jsx';
@@ -204,9 +204,14 @@ test('the form asks and says what the /team/ form does', async () => {
   let forms;
   try { forms = await import(pathToFileURL(path).href); } finally { unlinkSync(path); }
   const text = (html) => new HTMLParser().textOf(html);
-  assert.equal(text(forms.own), text(forms.shared));
+  // Everything from the first question to the consent text is the same; the words around it name the free month.
+  const questions = (html) => { const all = text(html); return all.slice(all.indexOf('Dealership profile'), all.indexOf('Text me about my demo.') + 22); };
+  assert.match(questions(forms.own), /^Dealership profile.*Your role.*Vehicles in inventory.*Text me about my demo\.$/s);
+  assert.equal(questions(forms.own), questions(forms.shared));
+  for (const words of ['Get your first month free', 'Get my free month', 'New teams of 3 or more']) assert.ok(text(forms.own).includes(words), words);
+  assert.doesNotMatch(text(forms.own), /review(?:ed)? (?:by|before)|if .* is a fit|application/i);
   const inputs = (html) => [...html.matchAll(/<input\b[^>]*>/g)].map(([tag]) => ['type', 'placeholder', 'autoComplete', 'inputMode', 'name'].map((name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1] || ''));
-  assert.deepEqual(inputs(forms.own), inputs(forms.shared));
+  assert.deepEqual(inputs(forms.own), inputs(forms.shared).map((input) => input.map((value) => (value === 'Work email' ? 'Email' : value))));
   assert.match(forms.own, /<input type="checkbox"[^>]*checked=""/);
 });
 

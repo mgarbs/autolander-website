@@ -2,15 +2,14 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { TEAM_IMAGES } from '../shared/page-images.js';
+import { TEAM_FREE_IMAGES, TEAM_IMAGES } from '../shared/page-images.js';
 import {
-  BAR, CLOSE, CONTACT, FORM_OPEN, FORM_ROUTE, HERO, META, PRICE, PROOF, QUESTIONS, STEPS, SYSTEM, TEAM_FREE_DIR, TEAM_FREE_PATH, TEAM_FREE_VARIANT,
+  BAR, CLOSE, CONTACT, FORM_OPEN, FORM_ROUTE, HERO, META, PRICE, PROOF, QUESTIONS, QUOTE, STEPS, SYSTEM, TEAM_FREE_DIR, TEAM_FREE_PATH, TEAM_FREE_VARIANT,
 } from '../shared/team-free-content.js';
 import { teamFreeHead } from '../scripts/seo/data-team-free.mjs';
 import { SPA_PAGE_PATHS } from '../scripts/seo/registry.mjs';
 import { cleanSsr, loadPrerender } from '../scripts/prerender.mjs';
 import { pickBoot } from '../src/lib/boot.js';
-import { renderTeamMirrorRest } from '../src/team/static-mirror.js';
 import { NO_TRANSFORM_PATHS } from '../worker/src/agent/no-transform.js';
 import { handleBooking } from '../worker/src/booking/router.js';
 import { renderTeamFree } from './helpers/route-render.js';
@@ -42,7 +41,7 @@ const main = page.slice(page.indexOf('<main id="main-content">'), page.indexOf('
 // The words of the form's buttons stand on the page only while the form is open; otherwise the two ways to reach us do.
 const formButtons = [HERO.button, PRICE.button, CLOSE.button];
 const copyOnPage = () => {
-  const words = wordsOf([HERO, SYSTEM, STEPS, PROOF, PRICE, QUESTIONS, CLOSE]);
+  const words = wordsOf([HERO, QUOTE, SYSTEM, STEPS, PROOF, PRICE, QUESTIONS, CLOSE]);
   return FORM_OPEN ? words : [...words.filter((word) => !formButtons.includes(word)), CONTACT.call, CONTACT.text];
 };
 
@@ -50,7 +49,7 @@ test('the page carries every word of its copy, in order, before any JavaScript',
   const pageText = textOf(main);
   for (const word of copyOnPage()) assert.ok(pageText.includes(word), word);
   let from = 0;
-  for (const heading of [HERO.h1Lead, SYSTEM.headingAccent, STEPS.heading, PROOF.headingLead, PRICE.heading, QUESTIONS.items[0].q, CLOSE.headingLead]) {
+  for (const heading of [HERO.h1Lead, QUOTE.text, SYSTEM.headingAccent, STEPS.heading, PROOF.headingLead, PRICE.heading, QUESTIONS.items[0].q, CLOSE.headingLead]) {
     const at = pageText.indexOf(heading, from);
     assert.ok(at >= from, `${heading} follows the section before it`);
     from = at + heading.length;
@@ -65,7 +64,7 @@ test('the live page and the static page say the same thing', () => {
 });
 
 test('no long dashes, in the copy or in the page', () => {
-  for (const word of wordsOf([META, HERO, SYSTEM, STEPS, PROOF, PRICE, QUESTIONS, CLOSE, BAR, CONTACT])) assert.doesNotMatch(word, /[\u2012-\u2015]/, word);
+  for (const word of wordsOf([META, HERO, QUOTE, SYSTEM, STEPS, PROOF, PRICE, QUESTIONS, CLOSE, BAR, CONTACT])) assert.doesNotMatch(word, /[\u2012-\u2015]/, word);
   for (const file of [APP, SECTIONS, ...OWN_FORM, 'src/team-free/team-free.css', 'shared/team-free-content.js', 'scripts/seo/data-team-free.mjs']) {
     assert.doesNotMatch(read(file), /[\u2012-\u2015]/, file);
   }
@@ -101,14 +100,17 @@ test('one h1, no heading level skipped, and both pictures are existing ones with
 
   const pictures = main.match(/<img\b[^>]*>/g) || [];
   assert.equal(pictures.length, 2);
-  for (const [index, image] of [TEAM_IMAGES.autopilot, TEAM_IMAGES.dashboard].entries()) {
+  for (const [index, image] of [TEAM_IMAGES.autopilot, TEAM_FREE_IMAGES.performance].entries()) {
     assert.ok(pictures[index].includes(`alt="${image.alt}"`), image.alt);
     const src = pictures[index].match(/\bsrc="([^"]+)"/)[1];
-    assert.match(src, /^\/team\//);
+    assert.ok(src.startsWith(`${image.base}-`), src);
     assert.ok(existsSync(join('public', src)), src);
   }
-  // The dashboard picture keeps the words it has on /team/.
-  assert.ok(renderTeamMirrorRest().includes(`>${PROOF.dashboardCaption}</p>`));
+  // The dashboard picture shows a sample store, and the words beside it say so.
+  assert.ok(textOf(main).includes(PROOF.dashboardLead) && textOf(main).includes(PROOF.dashboardCaption));
+  assert.match(PROOF.dashboardCaption, /sample store/);
+  const files = readdirSync(join('public', 'team-free')).sort();
+  assert.deepEqual(files, TEAM_FREE_IMAGES.performance.widths.flatMap((width) => ['avif', 'webp'].map((type) => `team-performance-${width}.${type}`)).sort());
 });
 
 test('unlisted: noindex and nofollow in the HTML itself, and a canonical that names this page only', () => {

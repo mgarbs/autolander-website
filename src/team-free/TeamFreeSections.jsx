@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import ResponsiveImage from '../components/ResponsiveImage.jsx';
-import { TEAM_IMAGES } from '../../shared/page-images.js';
+import { TEAM_FREE_IMAGES, TEAM_IMAGES } from '../../shared/page-images.js';
 import { IMAGE_CLASS, IMAGE_SIZES } from '../../shared/responsive-images.js';
-import { BAR, CLOSE, CONTACT, FORM_OPEN, HERO, PRICE, PROOF, QUESTIONS, STEPS, SYSTEM } from '../../shared/team-free-content.js';
+import { BAR, CLOSE, CONTACT, FORM_OPEN, HERO, PRICE, PROOF, QUESTIONS, QUOTE, STEPS, SYSTEM } from '../../shared/team-free-content.js';
 
 /**
  * Presentational sections of /team-first-month-free/. Every word comes from shared/team-free-content.js; the demo form,
@@ -154,6 +154,19 @@ export function TeamFreeHero({ playing, onPlay, onWatch, onBook, onWarm }) {
   );
 }
 
+function QuoteSection() {
+  return (
+    <section className="pb-14 lg:pb-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <figure className="m-0 rounded-3xl border border-blue-400/20 bg-blue-600/[0.08] p-7 lg:p-9">
+          <figcaption className="text-sm font-bold text-blue-300">{QUOTE.lead}</figcaption>
+          <blockquote className="m-0 mt-2 font-display text-2xl font-extrabold italic leading-tight text-white sm:text-3xl lg:text-4xl">&ldquo;{QUOTE.text}&rdquo;</blockquote>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 function SystemSection() {
   return (
     <section className="border-y border-white/5 bg-[#080808] py-20 lg:py-28">
@@ -207,9 +220,12 @@ function ProofSection() {
             </div>
           ))}
         </div>
-        <figure className="m-0 mt-10 grid items-center gap-6 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
-          <ResponsiveImage image={TEAM_IMAGES.dashboard} sizes={IMAGE_SIZES.teamDashboard} className={IMAGE_CLASS} />
-          <figcaption className="text-base leading-relaxed text-slate-300 lg:text-lg">{PROOF.dashboardCaption}</figcaption>
+        <figure className="m-0 mt-10 grid items-center gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <ResponsiveImage image={TEAM_FREE_IMAGES.performance} sizes={IMAGE_SIZES.teamFreePerformance} className={IMAGE_CLASS} />
+          <figcaption>
+            <p className="font-display text-3xl font-extrabold uppercase italic leading-[0.95] text-white sm:text-4xl lg:text-5xl">{PROOF.dashboardLead}</p>
+            <p className="mt-5 text-base leading-relaxed text-slate-300 lg:text-lg">{PROOF.dashboardCaption}</p>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -288,6 +304,7 @@ function CloseSection({ onBook, onWarm }) {
 export function TeamFreeRest({ onBook, onWarm }) {
   return (
     <>
+      <QuoteSection />
       <SystemSection />
       <StepsSection />
       <ProofSection />
