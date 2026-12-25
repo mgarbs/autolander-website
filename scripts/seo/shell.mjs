@@ -426,7 +426,7 @@ const paras = (a) => (Array.isArray(a) ? a : [a]).map((p) => `<p>${fmt(p)}</p>`)
 
 // ---------- document head ----------
 export function head({
-  title, description, canonical, jsonLdBlocks, ogType = 'website', ogImage, articleMeta,
+  title, description, canonical, jsonLdBlocks, ogType = 'website', ogImage, articleMeta, stylesVersion = '',
 }) {
   const cardUrl = ogImage || SITE.origin + '/og-image.jpg';
   // og:image:type must describe the file og:image actually points at. The OG cards are .png and
@@ -480,7 +480,7 @@ export function head({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/compare/styles.css" />
-  <link rel="stylesheet" href="/seo/styles.css" />
+  <link rel="stylesheet" href="/seo/styles.css${stylesVersion}" />
   ${jsonLdBlocks.join('\n  ')}
 </head>
 <body>`;
@@ -836,6 +836,9 @@ ${page.faq && page.faq.length ? faqSection(page.faq, page.faqHeading) : ''}
       ogType: page.article ? 'article' : (page.ogType || 'website'),
       ogImage,
       articleMeta,
+      // The CDN keeps the unversioned file for hours, so pages with a phone-width table ask for the
+      // copy that has the table.cmp.fit rules.
+      stylesVersion: (page.sections || []).some((s) => s.fit) ? '?v=2' : '',
     }),
     emailSafe(body),
   ].join('\n');
