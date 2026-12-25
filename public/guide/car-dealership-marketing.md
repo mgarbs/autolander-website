@@ -1,12 +1,12 @@
-# Car dealership marketing: the 2026 playbook
+# Car dealership marketing: the playbook
 
-> Car dealership marketing in 2026: where buyers actually shop, which channels are worth paying for, and a 7-step playbook you can run without an agency.
+> Car dealership marketing: where buyers actually shop, which channels are worth paying for, and a 7-step playbook you can run without an agency.
 
 Source: https://autolander.ai/guide/car-dealership-marketing/  
 Author: The AutoLander team  
 Updated: September 3, 2026
 
-**Short answer:** Car dealership marketing is the work of putting your actual inventory in front of people who are ready to buy a car, making each vehicle look worth the money, and answering interested buyers fast. In 2026 the highest-intent free channel for used inventory is Facebook Marketplace, followed by Google (your Business Profile and reviews) and your own website. Paid channels work only after those three are handled.
+**Short answer:** Car dealership marketing is the work of putting your actual inventory in front of people who are ready to buy a car, making each vehicle look worth the money, and answering interested buyers fast. The highest-intent free channel for used inventory is Facebook Marketplace, followed by Google (your Business Profile and reviews) and your own website. Paid channels work only after those three are handled.
 
 ## What is car dealership marketing?
 
@@ -14,7 +14,7 @@ Car dealership marketing is everything a dealership does to get in-market buyers
 
 Most dealership marketing fails at job one. Buyers are not browsing your website first — they are searching Facebook Marketplace, Google, and the big listing portals. Marketing that starts anywhere other than "where do buyers already look" is decoration.
 
-## Where car buyers actually look in 2026
+## Where car buyers actually look
 
 Rank channels by buyer intent first, cost second. High intent + low cost is where an independent store wins.
 
@@ -61,13 +61,13 @@ No channel fixes overpriced inventory or bad photos. Marketing multiplies what t
 
 ### What is the most effective marketing for a car dealership?
 
-For used inventory, the highest-return combination in 2026 is free, high-intent channels done completely: every unit listed on Facebook Marketplace daily with showroom-grade photos, a fully built Google Business Profile with fresh reviews, and sub-minute responses to inquiries. Paid portals and ads come after those are consistent.
+For used inventory, the highest-return combination is free, high-intent channels done completely: every unit listed on Facebook Marketplace daily with showroom-grade photos, a fully built Google Business Profile with fresh reviews, and sub-minute responses to inquiries. Paid portals and ads come after those are consistent.
 
 ### How much should a car dealership spend on marketing?
 
 Spend follows leaks, not formulas. Before adding paid budget, max out the free channels: full Marketplace coverage, Google Business Profile, review flow and fast follow-up. Most independents find their cheapest incremental sales there, then add portal or ad spend for aged units and conquest.
 
-### Is Facebook Marketplace still worth it for car dealers in 2026?
+### Is Facebook Marketplace still worth it for car dealers?
 
 Yes — it remains the largest free source of local, in-market used-car shoppers, and dealers who post inventory consistently with good photos and fast replies get a steady flow of messages. The work is volume and consistency, which is what [Facebook Marketplace software for dealers](https://autolander.ai/facebook-marketplace-auto-poster/) automates.
 

@@ -1,4 +1,4 @@
-# AI for car dealerships: what actually works in 2026
+# AI for car dealerships: what actually works
 
 > AI for car dealerships without the hype: the three uses that pay today — AI photos, 24/7 inbox chat, listing copy — and what AI still cannot do.
 
@@ -88,7 +88,7 @@ Standalone chatbots exist that attempt it — vet them hard on inventory truth a
 - [AI car photo editor for dealers](https://autolander.ai/ai-car-photo-editor/)
 - [Facebook AI tools for car dealers](https://autolander.ai/facebook-ai-tools/)
 - [Facebook Marketplace assistant](https://autolander.ai/facebook-marketplace-assistant/)
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
 - [Facebook Marketplace automation](https://autolander.ai/facebook-marketplace-automation/)
 - [How to take pictures of a car to sell: a dealer-grade shot list](https://autolander.ai/guide/how-to-take-pictures-of-a-car-to-sell/)

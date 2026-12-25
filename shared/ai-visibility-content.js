@@ -591,7 +591,7 @@ export const RELATED = {
   links: [
     { label: 'Google Business Profile for car dealerships, field by field', href: '/guide/google-business-profile-for-car-dealers/' },
     { label: 'AI for car dealerships: what actually works', href: '/guide/ai-for-car-dealerships/' },
-    { label: 'Car dealership marketing: the 2026 playbook', href: '/guide/car-dealership-marketing/' },
+    { label: 'Car dealership marketing: the playbook', href: '/guide/car-dealership-marketing/' },
     { label: 'About AutoLander', href: '/about/' },
   ],
 };

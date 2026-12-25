@@ -15,7 +15,7 @@ export const PAGES = [
   // ---------------------------------------------------------------- /guide/how-to-sell-rvs-on-facebook-marketplace/
   {
     key: 'rvSellGuide',
-    title: 'How to Sell RVs on Facebook Marketplace as a Dealer (2026)',
+    title: 'How to Sell RVs on Facebook Marketplace as a Dealer',
     description:
       'How RV dealers sell travel trailers, fifth wheels and motorhomes on Facebook Marketplace: the '
       + 'RV/Camper category, the fields that matter, seasonal pricing and keeping a whole lot current.',

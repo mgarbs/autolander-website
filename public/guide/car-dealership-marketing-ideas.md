@@ -53,7 +53,7 @@ _Idea #9 in practice: same truck, same phone photo — the AI studio background 
 
 ## Sequencing beats selection
 
-Ideas 1–8 compound: full Marketplace coverage feeds the photo upgrade, which feeds response volume, which feeds reviews. Run them as a system — the [2026 dealership marketing playbook](https://autolander.ai/guide/car-dealership-marketing/) puts them in order.
+Ideas 1–8 compound: full Marketplace coverage feeds the photo upgrade, which feeds response volume, which feeds reviews. Run them as a system — the [dealership marketing playbook](https://autolander.ai/guide/car-dealership-marketing/) puts them in order.
 
 ## Frequently asked questions
 
@@ -75,7 +75,7 @@ Nearly all of them — Marketplace coverage, photo upgrades, response speed and 
 
 ## Related
 
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [Social media for car dealers](https://autolander.ai/guide/social-media-for-car-dealers/)
 - [How to get more car sales leads](https://autolander.ai/guide/car-sales-leads/)
 - [How to sell more cars](https://autolander.ai/guide/how-to-sell-more-cars/)

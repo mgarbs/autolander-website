@@ -83,7 +83,7 @@ Yes — AutoLander generates walkaround-style video from a listing’s existing 
 - [AI car photo editor for dealers](https://autolander.ai/ai-car-photo-editor/)
 - [AI for car dealerships: what actually works](https://autolander.ai/guide/ai-for-car-dealerships/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [Car photography backdrop vs AI background: the real tradeoffs](https://autolander.ai/guide/car-photo-backdrop-vs-ai-background/)
 - [The used car merchandising checklist: five levers that convert](https://autolander.ai/guide/used-car-merchandising-checklist/)
 - [How to take pictures of a car to sell: a dealer-grade shot list](https://autolander.ai/guide/how-to-take-pictures-of-a-car-to-sell/)

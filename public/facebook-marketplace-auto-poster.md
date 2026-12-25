@@ -143,7 +143,7 @@ Meta’s Terms prohibit automated access without prior permission, while Marketp
 - [Best Facebook Marketplace auto-posting tools (2026 comparison)](https://autolander.ai/compare/)
 - [Guide: Facebook Marketplace automation (the honest version)](https://autolander.ai/guide/facebook-marketplace-automation/)
 - [Why AutoLander posts to Facebook Marketplace only](https://autolander.ai/why-facebook-marketplace-only/)
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [RV dealer software for Facebook Marketplace](https://autolander.ai/rv-dealer-software/)
 - [Facebook Marketplace Used-Car Report 2026 (original data)](https://autolander.ai/facebook-marketplace-used-car-report-2026/)
 

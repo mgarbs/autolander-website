@@ -216,7 +216,7 @@ Lead management belongs in your CRM. AutoLander is a desktop app for the listing
 ## Related
 
 - [AI chat for car dealers — the honest guide](https://autolander.ai/ai-chat-for-car-dealers/)
-- [Car dealership marketing: the 2026 playbook](https://autolander.ai/guide/car-dealership-marketing/)
+- [Car dealership marketing: the playbook](https://autolander.ai/guide/car-dealership-marketing/)
 - [How to sell more cars](https://autolander.ai/guide/how-to-sell-more-cars/)
 - [Social media for car dealers](https://autolander.ai/guide/social-media-for-car-dealers/)
 - [Facebook Marketplace auto poster for car dealers](https://autolander.ai/facebook-marketplace-auto-poster/)

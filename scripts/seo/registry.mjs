@@ -33,7 +33,7 @@ export const NAV = {
   autoposter: { key: 'autoposter',path: '/facebook-autoposter/',                       anchor: 'Facebook autoposter' },
   // ---- Dealer-growth silo (2026-08-20): informational hub + spokes that funnel dealer-persona
   // searches (marketing / leads / social / AI) down to the money pages and the homepage. ----
-  mktgHub:    { key: 'mktgHub',    path: '/guide/car-dealership-marketing/',           anchor: 'Car dealership marketing: the 2026 playbook' },
+  mktgHub:    { key: 'mktgHub',    path: '/guide/car-dealership-marketing/',           anchor: 'Car dealership marketing: the playbook' },
   mktgIdeas:  { key: 'mktgIdeas',  path: '/guide/car-dealership-marketing-ideas/',     anchor: 'Car dealership marketing ideas that sell cars' },
   salesLeads: { key: 'salesLeads', path: '/guide/car-sales-leads/',                    anchor: 'How to get more car sales leads' },
   socialMedia:{ key: 'socialMedia',path: '/guide/social-media-for-car-dealers/',       anchor: 'Social media for car dealers' },

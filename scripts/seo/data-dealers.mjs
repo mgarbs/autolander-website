@@ -20,7 +20,7 @@ const SOFTWARE_DESC =
 export const PAGES = [
   {
     key: 'dealers',
-    title: 'Facebook Marketplace for Car Dealers (2026) | AutoLander',
+    title: 'Facebook Marketplace for Car Dealers | AutoLander',
     description:
       'Facebook Marketplace for car dealers: learn the rules, list your inventory and automate repetitive '
       + 'posting. From $39/mo with 5 free posts.',

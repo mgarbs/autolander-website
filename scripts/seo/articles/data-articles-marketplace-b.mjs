@@ -407,7 +407,7 @@ export const ARTICLES = [
       'where to sell used cars online',
       'facebook marketplace vs offerup for cars',
     ],
-    title: 'Facebook Marketplace vs Craigslist for Selling Cars (2026)',
+    title: 'Facebook Marketplace vs Craigslist for Selling Cars',
     description:
       'Facebook Marketplace vs Craigslist for cars: audience, listing fees, messaging, scams, and dealer workflow compared — and which channel to work first.',
     eyebrow: 'Dealer guide',
