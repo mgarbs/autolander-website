@@ -3,6 +3,8 @@
 @source not "./team";
 /* So does the page with the first month free for a team (src/team-free/team-free.css). */
 @source not "./team-free";
+/* The page our ads for salespeople lead to builds its own stylesheet too (src/reps/reps.css). */
+@source not "./reps";
 /* The paid ads landing page builds its own stylesheet too (src/ads/ads.css). */
 @source not "./ads";
 /* Same for the AEO and GEO page, /aeo-geo-for-car-dealers/ (src/ai/ai.css). */

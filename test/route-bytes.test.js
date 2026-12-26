@@ -9,8 +9,9 @@ import { AI_VISIBILITY_DIR } from '../shared/ai-visibility-route.js';
 import { PAID_ADS_DIR } from '../shared/paid-ads-route.js';
 import { WEBSITE_DIR } from '../shared/dealer-websites-route.js';
 import { TEAM_FREE_DIR } from '../shared/team-free-content.js';
+import { REPS_DIR } from '../shared/car-salespeople-content.js';
 import { assertClassCoverage } from '../scripts/route-css.mjs';
-import { renderAiVisibility, renderTeam, renderTeamFree, renderPaidAds, renderDealerWebsites } from './helpers/route-render.js';
+import { renderAiVisibility, renderTeam, renderTeamFree, renderReps, renderPaidAds, renderDealerWebsites } from './helpers/route-render.js';
 import { HTMLParser } from './helpers/html-text.js';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -19,9 +20,9 @@ const allowlist = JSON.parse(read('scripts/route-css-allowlist.json'));
 
 test('route shells carry covered inline CSS and preserve full CSS on the shared shells', { skip: !hasDist }, () => {
   // [dist dir, hydrate id]: the AEO and GEO page lives at AI_VISIBILITY_DIR but keeps its internal id.
-  const liveRender = { team: renderTeam, 'team-free': renderTeamFree, 'ai-visibility': renderAiVisibility, 'paid-ads': renderPaidAds, 'dealer-websites': renderDealerWebsites };
-  const entryName = { team: 'TeamApp', 'team-free': 'TeamFreeApp', 'ai-visibility': 'AiVisibilityApp', 'paid-ads': 'PaidAdsApp', 'dealer-websites': 'DealerWebsitesApp' };
-  for (const [dir, route] of [['team', 'team'], [TEAM_FREE_DIR, 'team-free'], [AI_VISIBILITY_DIR, 'ai-visibility'], [PAID_ADS_DIR, 'paid-ads'], [WEBSITE_DIR, 'dealer-websites']]) {
+  const liveRender = { team: renderTeam, 'team-free': renderTeamFree, reps: renderReps, 'ai-visibility': renderAiVisibility, 'paid-ads': renderPaidAds, 'dealer-websites': renderDealerWebsites };
+  const entryName = { team: 'TeamApp', 'team-free': 'TeamFreeApp', reps: 'RepsApp', 'ai-visibility': 'AiVisibilityApp', 'paid-ads': 'PaidAdsApp', 'dealer-websites': 'DealerWebsitesApp' };
+  for (const [dir, route] of [['team', 'team'], [TEAM_FREE_DIR, 'team-free'], [REPS_DIR, 'reps'], [AI_VISIBILITY_DIR, 'ai-visibility'], [PAID_ADS_DIR, 'paid-ads'], [WEBSITE_DIR, 'dealer-websites']]) {
     const html = read(`dist/${dir}/index.html`);
     const styles = [...html.matchAll(/<style data-inline-route-css>([\s\S]*?)<\/style>/g)];
     assert.equal(styles.length, 1, route);
@@ -34,7 +35,8 @@ test('route shells carry covered inline CSS and preserve full CSS on the shared 
     assert.doesNotMatch(html, /<link rel="modulepreload"/, `${route}: no parse-time modulepreload`);
     const preloads = (html.match(/<script data-al-boot[^>]*data-al-preload="([^"]+)"/)?.[1] || '').split(' ');
     assert.match(preloads[0], new RegExp(`^/assets/${entryName[route]}-[\\w-]+\\.js$`));
-    assert.ok(preloads.some((href) => /\/assets\/SiteFooter-/.test(href)), `${route}: SiteFooter chunk preloaded`);
+    // The page our ads for salespeople lead to has a one-line footer of its own.
+    assert.equal(preloads.some((href) => /\/assets\/SiteFooter-/.test(href)), route !== 'reps', `${route}: SiteFooter chunk preloaded`);
     assert.ok(!preloads.some((href) => /\/assets\/index-/.test(href)), `${route}: entry chunk is not preloaded twice`);
     for (const href of preloads) assert.ok(existsSync(`dist${href}`), `${route}: ${href} exists`);
     const root = html.match(/<!--AL_STATIC_PAGE_START-->([\s\S]*?)<!--AL_STATIC_PAGE_END-->/)[1];
@@ -70,7 +72,7 @@ test('team static JS import closure contains no AI page copy or AI image descrip
 });
 
 test('prerendered routes ship React markup in #root, the mirror as one island, and boot after the first paint', { skip: !hasDist }, () => {
-  for (const [dir, route, island] of [['team', 'team', 'team-rest'], [TEAM_FREE_DIR, 'team-free', 'team-free-rest'], [AI_VISIBILITY_DIR, 'ai-visibility', 'ai-rest'], [PAID_ADS_DIR, 'paid-ads', 'ads-rest'], [WEBSITE_DIR, 'dealer-websites', 'websites-rest']]) {
+  for (const [dir, route, island] of [['team', 'team', 'team-rest'], [TEAM_FREE_DIR, 'team-free', 'team-free-rest'], [REPS_DIR, 'reps', 'reps-rest'], [AI_VISIBILITY_DIR, 'ai-visibility', 'ai-rest'], [PAID_ADS_DIR, 'paid-ads', 'ads-rest'], [WEBSITE_DIR, 'dealer-websites', 'websites-rest']]) {
     const html = read(`dist/${dir}/index.html`);
     // Hydration adopts #root's children, so React's first element must be #root's first child (no whitespace).
     assert.match(html, new RegExp(`<!--AL_STATIC_PAGE_START--><div id="root" data-al-hydrate="${route}"><div class="min-h-dvh`));

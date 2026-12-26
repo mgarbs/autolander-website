@@ -13,7 +13,7 @@ import { browserPixelMethod, canonicalMetaExternalId } from '../../shared/meta-s
 import { PAID_ADS_PATH } from '../../shared/paid-ads-route.js';
 
 export const FBEVENTS_SRC = 'https://connect.facebook.net/en_US/fbevents.js';
-const PIXEL_PATHS = ['/', '/team/', '/team-first-month-free/', AI_VISIBILITY_PATH, PAID_ADS_PATH, WEBSITE_PATH];
+const PIXEL_PATHS = ['/', '/team/', '/team-first-month-free/', '/car-salespeople/', AI_VISIBILITY_PATH, PAID_ADS_PATH, WEBSITE_PATH];
 
 let ready = null;
 

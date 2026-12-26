@@ -40,10 +40,10 @@ test('the browser fires only page and engagement events, never a conversion, and
 
 test('the Pixel loads only on the marketing pages, never where the address can carry a token', async () => {
   const { isPixelPath } = await freshPixel();
-  for (const path of ['/', '/team', '/team/', '/team-first-month-free', '/team-first-month-free/', AI_VISIBILITY_PATH, PAID_ADS_PATH, WEBSITE_PATH, WEBSITE_PATH.slice(0, -1)]) {
+  for (const path of ['/', '/team', '/team/', '/team-first-month-free', '/team-first-month-free/', '/car-salespeople', '/car-salespeople/', AI_VISIBILITY_PATH, PAID_ADS_PATH, WEBSITE_PATH, WEBSITE_PATH.slice(0, -1)]) {
     assert.equal(isPixelPath(path), true, path);
   }
-  for (const path of ['/pay/tok_abc123', '/pay/', '/admin', '/admin/', '/thank-you', '/blog/', '/compare/', '/guide/x/', '/teams/', '/team/x', '/team-first-month-free/x', '/missing-page']) {
+  for (const path of ['/pay/tok_abc123', '/pay/', '/admin', '/admin/', '/thank-you', '/blog/', '/compare/', '/guide/x/', '/teams/', '/team/x', '/team-first-month-free/x', '/car-salespeople/x', '/missing-page']) {
     assert.equal(isPixelPath(path), false, path);
   }
   const page = fakePage('/pay/tok_abc123');

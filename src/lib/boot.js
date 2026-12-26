@@ -15,6 +15,7 @@ export function pickBoot(attr, pathname) {
   if (attr === 'ai-visibility' && (pathname === AI_VISIBILITY_PATH || pathname === AI_VISIBILITY_PATH.slice(0, -1))) return 'ai-visibility';
   if (attr === 'team' && /^\/team\/?$/.test(pathname)) return 'team';
   if (attr === 'team-free' && /^\/team-first-month-free\/?$/.test(pathname)) return 'team-free';
+  if (attr === 'reps' && /^\/car-salespeople\/?$/.test(pathname)) return 'reps';
   if (attr === 'paid-ads' && (pathname === PAID_ADS_PATH || pathname === PAID_ADS_PATH.slice(0, -1))) return 'paid-ads';
   if (attr === 'dealer-websites' && (pathname === WEBSITE_PATH || pathname === WEBSITE_PATH.slice(0, -1))) return 'dealer-websites';
   return 'spa';

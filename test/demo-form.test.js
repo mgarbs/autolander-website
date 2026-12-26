@@ -43,10 +43,10 @@ test('what was typed survives closing the form, an empty form leaves nothing, a 
 });
 
 test('every page with the form opens it through the shared rule, and every demo button also has a click handler', () => {
-  for (const file of ['src/App.jsx', 'src/team/TeamApp.jsx', 'src/team-free/TeamFreeApp.jsx']) {
+  for (const file of ['src/App.jsx', 'src/team/TeamApp.jsx', 'src/team-free/TeamFreeApp.jsx', 'src/reps/RepsApp.jsx']) {
     assert.match(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /if \(skipDemoPress\(event\)\) return;/, file);
   }
-  for (const file of ['src/sections/Hero.jsx', 'src/sections/MobileCtaBar.jsx', 'src/sections/DeferredLandingSections.jsx', 'src/components/SiteNav.jsx', 'src/components/ChatAssistant.jsx', 'src/team/TeamSections.jsx', 'src/team-free/TeamFreeSections.jsx']) {
+  for (const file of ['src/sections/Hero.jsx', 'src/sections/MobileCtaBar.jsx', 'src/sections/DeferredLandingSections.jsx', 'src/components/SiteNav.jsx', 'src/components/ChatAssistant.jsx', 'src/team/TeamSections.jsx', 'src/team-free/TeamFreeSections.jsx', 'src/reps/RepsSections.jsx']) {
     const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
     const buttons = source.split(/<button|<motion\.button|<a\s/).slice(1).map((part) => part.split(/<\/button>|<\/motion\.button>|<\/a>/)[0]).filter((part) => /demoIntentHandlers|onPointerDown=/.test(part));
     assert.ok(buttons.length > 0, file);

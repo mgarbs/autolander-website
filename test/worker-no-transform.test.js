@@ -168,7 +168,7 @@ test('the Worker applies it end to end on the homepage and nowhere else, keeping
 });
 
 test('the built no-transform pages are exactly the pages that load Web Analytics themselves', { skip: !existsSync('dist/index.html') }, () => {
-  const files = { '/': 'dist/index.html', '/index.html': 'dist/index.html', [AI_VISIBILITY_PATH]: `dist/${AI_VISIBILITY_DIR}/index.html`, '/team/': 'dist/team/index.html', '/team-first-month-free/': 'dist/team-first-month-free/index.html', [PAID_ADS_PATH]: `dist/${PAID_ADS_DIR}/index.html`, [WEBSITE_PATH]: `dist/${WEBSITE_DIR}/index.html` };
+  const files = { '/': 'dist/index.html', '/index.html': 'dist/index.html', [AI_VISIBILITY_PATH]: `dist/${AI_VISIBILITY_DIR}/index.html`, '/team/': 'dist/team/index.html', '/team-first-month-free/': 'dist/team-first-month-free/index.html', '/car-salespeople/': 'dist/car-salespeople/index.html', [PAID_ADS_PATH]: `dist/${PAID_ADS_DIR}/index.html`, [WEBSITE_PATH]: `dist/${WEBSITE_DIR}/index.html` };
   assert.deepEqual([...NO_TRANSFORM_PATHS].sort(), Object.keys(files).sort());
   for (const [path, file] of Object.entries(files)) {
     const built = readFileSync(file, 'utf8');
