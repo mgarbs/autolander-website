@@ -92,15 +92,15 @@ test('while the form is closed nothing on the page opens it, and every way to re
   }
 });
 
-test('one h1, no heading level skipped, and both pictures are existing ones with alt text', () => {
+test('one h1, no heading level skipped, and every picture is an existing one with alt text', () => {
   const levels = [...main.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
   assert.equal(levels[0], 1);
   assert.equal(levels.filter((level) => level === 1).length, 1);
   levels.slice(1).forEach((level, index) => assert.ok(level <= levels[index] + 1, `h${levels[index]} is followed by h${level}`));
 
   const pictures = main.match(/<img\b[^>]*>/g) || [];
-  assert.equal(pictures.length, 2);
-  for (const [index, image] of [TEAM_IMAGES.autopilot, TEAM_FREE_IMAGES.performance].entries()) {
+  assert.equal(pictures.length, 3);
+  for (const [index, image] of [TEAM_IMAGES.autopilot, TEAM_FREE_IMAGES.asleep, TEAM_FREE_IMAGES.performance].entries()) {
     assert.ok(pictures[index].includes(`alt="${image.alt}"`), image.alt);
     const src = pictures[index].match(/\bsrc="([^"]+)"/)[1];
     assert.ok(src.startsWith(`${image.base}-`), src);
@@ -110,7 +110,7 @@ test('one h1, no heading level skipped, and both pictures are existing ones with
   assert.ok(textOf(main).includes(PROOF.dashboardLead) && textOf(main).includes(PROOF.dashboardCaption));
   assert.match(PROOF.dashboardCaption, /sample store/);
   const files = readdirSync(join('public', 'team-free')).sort();
-  assert.deepEqual(files, TEAM_FREE_IMAGES.performance.widths.flatMap((width) => ['avif', 'webp'].map((type) => `team-performance-${width}.${type}`)).sort());
+  assert.deepEqual(files, [TEAM_FREE_IMAGES.asleep, TEAM_FREE_IMAGES.performance].flatMap(({ slug, widths }) => widths.flatMap((width) => ['avif', 'webp'].map((type) => `${slug}-${width}.${type}`))).sort());
 });
 
 test('unlisted: noindex and nofollow in the HTML itself, and a canonical that names this page only', () => {

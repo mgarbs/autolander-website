@@ -144,9 +144,9 @@ function ProofSection() {
 function DayCard({ item }) {
   if (item.kind === 'message') {
     return (
-      <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4">
-        <p className="text-[13px] font-extrabold uppercase tracking-wider text-emerald-300">{DAY.labels.message}</p>
-        <p className="mt-1.5 text-[17px] font-semibold leading-snug text-white">&ldquo;{item.text}&rdquo;</p>
+      <div className="max-w-md overflow-hidden rounded-2xl border border-emerald-400/30 bg-[#14161c] shadow-xl shadow-black/40">
+        <p className="px-4 py-2.5 text-[13px] font-extrabold uppercase tracking-wider text-emerald-300">{DAY.labels.message}</p>
+        <img src="/reps/message.webp" alt={item.alt} width="800" height="780" loading="lazy" decoding="async" className="block h-auto w-full" />
       </div>
     );
   }

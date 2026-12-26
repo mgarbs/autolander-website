@@ -15,8 +15,8 @@ const team = { 'sales-hub': 'sales_hub', dashboard: 'dashboard', 'team-access': 
 const ads = ['commercial-poster', 'commercial-close'];
 // Dealership websites page: illustrations of a neutral website concept drawn for the page (scripts/image-sources/dealership-websites/, 2048 x 1536).
 const websites = ['website-concept-hero', 'website-vehicle-page', 'website-ai-readable'];
-// Free team month page: the Manager Dashboard's team table with a sample store (scripts/image-sources/team-free/, 1246 x 1458).
-const teamFree = ['team-performance'];
+// Free team month page: the Manager Dashboard's team table with a sample store, and a still of our own team commercial (scripts/image-sources/team-free/).
+const teamFree = ['team-performance', 'asleep'];
 const sources = [
   ...ai.map((slug) => ({ slug, folder: 'ai-visibility', input: resolve(input, `${slug}.png`) })),
   ...Object.entries(team).map(([slug, source]) => ({ slug, folder: 'team', input: resolve(root, 'public/training/manuals/assets', `${source}.png`) })),

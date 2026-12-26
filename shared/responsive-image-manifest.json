@@ -231,5 +231,16 @@
       640,
       960
     ]
+  },
+  "asleep": {
+    "base": "/team-free/asleep",
+    "src": "/team-free/asleep-1600.webp",
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      640,
+      960,
+      1280
+    ]
   }
 }

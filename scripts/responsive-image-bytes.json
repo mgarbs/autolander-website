@@ -732,6 +732,42 @@
     "bytes": 22506
   },
   {
+    "slug": "asleep",
+    "width": 640,
+    "format": "avif",
+    "bytes": 25885
+  },
+  {
+    "slug": "asleep",
+    "width": 640,
+    "format": "webp",
+    "bytes": 33014
+  },
+  {
+    "slug": "asleep",
+    "width": 960,
+    "format": "avif",
+    "bytes": 45850
+  },
+  {
+    "slug": "asleep",
+    "width": 960,
+    "format": "webp",
+    "bytes": 57530
+  },
+  {
+    "slug": "asleep",
+    "width": 1280,
+    "format": "avif",
+    "bytes": 66749
+  },
+  {
+    "slug": "asleep",
+    "width": 1280,
+    "format": "webp",
+    "bytes": 83438
+  },
+  {
     "slug": "website-concept-hero",
     "width": 640,
     "format": "avif",

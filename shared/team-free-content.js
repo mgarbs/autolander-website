@@ -45,11 +45,13 @@ export const HERO = {
   sub: "Your buyers are scrolling Marketplace tonight, and your salespeople stopped posting. AutoPilot does it for them. Your cars go up from every salesperson's own profile, buyers message them, and people come in asking for them by name. Put your whole floor on it for 30 days and pay nothing.",
   button: 'Get my free month',
   watch: 'Watch AutoPilot post',
-  conditions: "You don't need a card for the demo. You watch your own cars go up first, then you decide. If you start, your card isn't charged for 30 days, and we email you a week before it is. Cancel before day 30 and you pay nothing. It's for a store's first team of 3 or more salespeople, also when one of them already uses AutoLander. After the free month it's from $39 per salesperson, month to month.",
+  conditions: "You don't need a card for the demo. You watch your own cars go up first, then you decide. If you start, your card isn't charged for 30 days, and we email you a week before it is. Cancel before day 30 and you pay nothing. It's for a store's first team of 3 or more salespeople, also when one of them already uses AutoLander. After the free month it's from $39 a month per salesperson, month to month.",
   points: ['No card for the demo', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
 };
 
 // A customer's own words, word for word, directly under the first screen.
+// The scene of our commercial the page's visitors come from.
+export const ASLEEP = "He's asleep. His cars are still going up.";
 export const QUOTE = { lead: 'One salesperson told us:', text: 'I love it. Averaging about 2-3 deals a week from it.', ask: "That's one salesperson. How many do you have?" };
 
 export const SYSTEM = {
@@ -93,8 +95,8 @@ export const PROOF = {
   items: [
     { figure: '56 cars', body: "What the typical salesperson with AutoPilot on our team plans put up in one month. The typical one without it put up none. With five salespeople, that's about 280 cars in your free month." },
     // Counted December 25, 2026: 215 of 236 salespeople on a plan of their own pay with a card in their name.
-    { figure: '9 of 10', body: 'Salespeople already buy this for themselves, and nine out of 10 of them pay with their own card. Nobody had to ask them to.' },
-    { figure: '200+', body: 'More than 200 dealerships are on AutoLander today.' },
+    { figure: '9 of 10', body: 'Salespeople already buy this for themselves, and nine out of 10 of them pay with their own card. So they want it. Give it to all of them.' },
+    { figure: '350+', body: 'More than 350 dealerships are on AutoLander today.' },
   ],
   dashboardLead: 'One look, and you know who to talk to.',
   dashboardCaption: 'The Manager Dashboard shows you who put cars up today, this week and this month. Shown here with a sample store.',

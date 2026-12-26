@@ -37,8 +37,8 @@ export const QUOTES = [
   { lead: 'And from a Chevrolet store:', text: "I think this is the best listing software I've ever used." },
 ];
 
-// Counted December 25, 2026: more than 200 dealerships; 215 of 236 salespeople on a plan of their own pay with a card in their name.
-export const TRUST = 'Salespeople at more than 200 dealerships are on AutoLander. Most of them pay for it with their own card.';
+// Counted December 25, 2026: more than 350 dealerships; 215 of 236 salespeople on a plan of their own pay with a card in their name.
+export const TRUST = 'Salespeople at more than 350 dealerships are on AutoLander. Most of them pay for it with their own card.';
 
 export const DAY = {
   headingLead: 'You were with a customer until\u00a08.',
@@ -48,7 +48,7 @@ export const DAY = {
     { time: '9:40 AM', you: "You're in the sales meeting.", kind: 'posted', car: 'f150', title: '2022 Ford F-150', price: '$41,900' },
     { time: '12:15 PM', you: "You're out on a test drive.", kind: 'posted', car: 'silverado', title: '2020 Silverado', price: '$34,500' },
     { time: '3:30 PM', you: 'Your customer is in the box.', kind: 'price', car: 'rav4', title: '2021 Toyota RAV4', was: '$28,900', price: '$27,900' },
-    { time: '8:05 PM', you: "You're on your way home.", kind: 'message', text: 'Hi, is the F-150 still available? I can come by tomorrow after work.' },
+    { time: '8:04 PM', you: "You're walking to your car.", kind: 'message', alt: 'Your phone with a buyer\'s messages about the 2022 Ford F-150: "I can come by tomorrow after work." You: "Yes, it is. What time works for you?" The buyer: "5:30 works. Who do I ask for?"' },
   ],
   labels: { posted: 'Vehicle posted', price: 'Price update', live: 'Live on FB', message: 'New message to you' },
   end: 'You flipped one switch. The rest of your day you sold cars.',
@@ -77,7 +77,7 @@ export const STEPS = {
   items: [
     { title: 'Pick your 15 minutes', body: 'Leave your name and number and choose a time that fits your day. Be at a computer, Windows or Mac. Your own laptop is fine.' },
     { title: 'Watch your first car go live', body: 'We do it together, on your screen, with your cars. The first one goes up while you watch and four more follow. They stay up whether you buy or not.' },
-    { title: 'Flip one switch', body: 'AutoPilot posts 5, 10 or 15 cars a day, spread over the hours you choose. You answer the messages and shake the hands.' },
+    { title: 'Flip one switch', body: 'AutoPilot posts up to 5, 10 or 15 cars a day, depending on your plan, spread over the hours you choose. You answer the messages and shake the hands.' },
   ],
 };
 
@@ -85,9 +85,9 @@ export const PRICE = {
   headingLead: 'One extra deal,',
   headingAccent: "and you're playing with house money.",
   tiers: [
-    { price: '$39', posts: '5 cars a day' },
-    { price: '$59', posts: '10 cars a day' },
-    { price: '$79', posts: '15 cars a day' },
+    { price: '$39', posts: 'up to 5 cars a day' },
+    { price: '$59', posts: 'up to 10 cars a day' },
+    { price: '$79', posts: 'up to 15 cars a day' },
   ],
   unit: 'a month',
   text: 'AutoPilot is in every plan. Month to month, no contract. You cancel in the app, you never have to call anybody.',
@@ -106,7 +106,7 @@ export const QUESTIONS = {
     },
     {
       q: 'What do I have to do every day?',
-      a: 'Answer your buyers. When a price changes in your inventory, AutoPilot changes it on your listing. When a car is gone, it takes the listing down. It did that with more than 3,300 sold cars in the last 90 days, without a click.',
+      a: 'Answer your buyers. When a price changes in your inventory, AutoPilot changes it on your listing. When a car is gone, it takes the listing down. We checked 49 stores that run it: of 3,395 cars that sold in 90 days, 3,378 were off Marketplace.',
     },
     {
       q: 'Does my store have to buy it?',

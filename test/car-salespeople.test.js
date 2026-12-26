@@ -38,7 +38,7 @@ const plain = (text) => text.replace(/\s+/g, ' ');
 test('the page carries every word of its copy, in order, before any JavaScript', () => {
   const pageText = plain(textOf(main));
   const { items, ...day } = DAY;
-  const dayWords = [...wordsOf(day), ...items.flatMap(({ kind, car, ...said }) => (assert.ok(DAY.labels[kind]), assert.ok(!car || existsSync(`public/reps/${car}.webp`), car), wordsOf(said)))];
+  const dayWords = [...wordsOf(day), ...items.flatMap(({ kind, car, alt: _alt, ...said }) => (assert.ok(DAY.labels[kind]), assert.ok(!car || existsSync(`public/reps/${car}.webp`), car), wordsOf(said)))];
   for (const word of [...wordsOf([HERO, ASK, QUOTES, TRUST, WATCH, STEPS, PRICE, QUESTIONS, CLOSE]), ...dayWords]) assert.ok(pageText.includes(plain(word)), word);
   let from = 0;
   for (const heading of [HERO.h1Lead, ASK.question, QUOTES[0].text, TRUST, DAY.headingAccent, WATCH.headingLead, STEPS.heading, PRICE.headingLead, QUESTIONS.items[0].q, CLOSE.headingLead]) {
@@ -86,9 +86,10 @@ test('one h1, no heading level skipped, and nothing heavy on the first screen', 
   levels.slice(1).forEach((level, index) => assert.ok(level <= levels[index] + 1, `h${levels[index]} is followed by h${level}`));
   assert.doesNotMatch(main.slice(0, main.indexOf('data-al-island')), /<img|<video|<iframe/);
   const pictures = main.match(/<img\b[^>]*>/g) || [];
-  assert.equal(pictures.length, 4);
-  for (const tag of pictures) assert.ok(tag.includes('loading="lazy"') && tag.includes('alt=""'), tag);
-  for (const file of readdirSync('public/reps')) assert.ok(statSync(join('public/reps', file)).size < 25_000, file);
+  assert.equal(pictures.length, 5);
+  // The cars stand beside their names; only the phone with the buyer's messages has words of its own to say.
+  for (const tag of pictures) assert.ok(tag.includes('loading="lazy"') && (tag.includes('/reps/message.webp') ? /alt="[^"]{60,}"/.test(tag) : tag.includes('alt=""')), tag);
+  for (const file of readdirSync('public/reps')) assert.ok(statSync(join('public/reps', file)).size < (file === 'message.webp' ? 60_000 : 25_000), file);
   assert.doesNotMatch(main, /<iframe/, 'the video loads only when somebody asks for it');
 });
 

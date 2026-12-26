@@ -10,6 +10,7 @@ export const TEAM_IMAGES = {
 // /team-first-month-free/ only.
 export const TEAM_FREE_IMAGES = {
   performance: imageFromSlot({ image: 'team-performance', alt: 'AutoLander Manager Dashboard with a sample store: five salespeople, the cars each one posted and how many went up today' }),
+  asleep: imageFromSlot({ image: 'asleep', alt: 'A scene from AutoLander’s commercial: a salesperson asleep in a desk chair, a laptop open in front of him, and two managers looking at him' }),
 };
 export const ADS_IMAGES = {
   poster: imageFromSlot({ image: 'commercial-poster', alt: 'A frame of AutoLander’s Slow Day commercial: a salesperson in a showroom, captioned, as it runs on Facebook and Instagram Reels' }),
