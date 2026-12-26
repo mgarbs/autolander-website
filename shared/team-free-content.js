@@ -42,15 +42,15 @@ export const HERO = {
   eyebrow: 'FOR DEALER OWNERS, GMs AND SALES MANAGERS · 3 SALESPEOPLE OR MORE',
   h1Lead: 'First month free.',
   h1Accent: 'For your whole team.',
-  sub: "Your salespeople stopped posting. AutoPilot does it for them. It puts your inventory on Facebook Marketplace through every salesperson's own profile and changes the price when you change it. Your Manager Dashboard shows you who posted. Put your whole floor on it for 30 days and pay nothing.",
+  sub: "Your buyers are scrolling Marketplace tonight, and your salespeople stopped posting. AutoPilot does it for them. Your cars go up from every salesperson's own profile, buyers message them, and people come in asking for them by name. Put your whole floor on it for 30 days and pay nothing.",
   button: 'Get my free month',
   watch: 'Watch AutoPilot post',
-  conditions: 'For dealerships starting their first team plan with 3 or more salespeople, also when one of them already uses AutoLander. Your card starts the free month. You pay $0 for 30 days and get a reminder by email 7 days before the first charge. Then from $39 per salesperson a month, month to month. Cancel before day 30 and you pay nothing.',
-  points: ['30 days free', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
+  conditions: "You don't need a card for the demo. You watch your own cars go up first, then you decide. If you start, your card isn't charged for 30 days, and we email you a week before it is. Cancel before day 30 and you pay nothing. It's for a store's first team of 3 or more salespeople, also when one of them already uses AutoLander. After the free month it's from $39 per salesperson, month to month.",
+  points: ['No card for the demo', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
 };
 
 // A customer's own words, word for word, directly under the first screen.
-export const QUOTE = { lead: 'One salesperson told us:', text: 'I love it. Averaging about 2-3 deals a week from it.' };
+export const QUOTE = { lead: 'One salesperson told us:', text: 'I love it. Averaging about 2-3 deals a week from it.', ask: "That's one salesperson. How many do you have?" };
 
 export const SYSTEM = {
   headingLead: 'Thirty days.',
@@ -66,7 +66,7 @@ export const SYSTEM = {
     },
     {
       title: 'You see who posted.',
-      body: "We checked 29 teams that use AutoLander. On 24 of them somebody hadn't posted a car all month, while the typical salesperson with AutoPilot put up 56. Your Manager Dashboard shows you who posted, name by name. No more \"I posted.\"",
+      body: "Your Manager Dashboard shows you who put cars up today, this week and this month, name by name, so you don't have to ask in the meeting. No more \"I posted.\"",
     },
     {
       title: 'The spot stays when they quit.',
@@ -81,7 +81,7 @@ export const STEPS = {
     FORM_OPEN
       ? { when: 'Today:', title: 'Apply', body: 'Six quick questions. Pick your 15-minute time from the link we send you, or we call you and set it.' }
       : { when: 'Today:', title: 'Call or text us', body: 'Tell us your store and how many salespeople you have. We set your 15-minute demo with you right there.' },
-    { when: 'The demo:', title: 'Watch your own cars go up', body: 'We post 5 of your own cars while you watch, and we price your team.' },
+    { when: 'The demo:', title: 'Watch your own cars go up', body: 'We post 5 of your own cars while you watch, and we price your team. Not your call alone? Bring your GM.' },
     { when: 'Day 1:', title: 'Start your team', body: 'Tell us how many salespeople, 3 or more. Your card opens the free month. $0 today. We set your salespeople up with you.' },
     { when: 'Day 30:', title: 'Keep it or leave it', body: 'A reminder by email comes 7 days earlier. Keep it from $39 per salesperson a month, or cancel before day 30 and pay nothing.' },
   ],
@@ -91,8 +91,9 @@ export const PROOF = {
   headingLead: 'What happens when',
   headingAccent: 'nobody has to remember',
   items: [
-    { figure: '56 cars', body: 'What the typical salesperson with AutoPilot on our team plans put up in one month. The typical one without it put up none.' },
-    { figure: '24 hours', body: 'Half of the salespeople added to a running team had a car on Marketplace inside a day.' },
+    { figure: '56 cars', body: "What the typical salesperson with AutoPilot on our team plans put up in one month. The typical one without it put up none. With five salespeople, that's about 280 cars in your free month." },
+    // Counted December 25, 2026: 215 of 236 salespeople on a plan of their own pay with a card in their name.
+    { figure: '9 of 10', body: 'Salespeople already buy this for themselves, and nine out of 10 of them pay with their own card. Nobody had to ask them to.' },
     { figure: '200+', body: 'More than 200 dealerships are on AutoLander today.' },
   ],
   dashboardLead: 'One look, and you know who to talk to.',
@@ -128,7 +129,7 @@ export const QUESTIONS = {
     },
     {
       q: 'What do my salespeople have to do?',
-      a: "They don't have to film anything or type anything. They install AutoLander on their computer, sign in, connect their own Facebook, switch AutoPilot on and leave the app open. The listings come from your inventory feed.",
+      a: "We set them up on a call. AutoLander goes on their computer, and we connect their Facebook with them. After that they leave it open and go sell cars, and when one sells, they answer with one click. They don't have to film anything or type anything.",
     },
     {
       q: 'Does it work with our inventory?',
@@ -148,7 +149,7 @@ export const QUESTIONS = {
 export const CLOSE = {
   headingLead: 'Thirty days. Your whole floor.',
   headingAccent: '$0.',
-  text: 'Your buyers are scrolling Marketplace tonight. Put your whole floor in front of them.',
+  text: "Your buyers are scrolling Marketplace tonight. Put your whole floor in front of them. If nobody messages your people in 30 days, cancel, and you've paid nothing.",
   button: 'Get my free month',
   conditions: 'For dealerships starting their first team plan with 3 or more salespeople. Then from $39 per salesperson a month. Cancel before day 30 and you pay nothing.',
 };

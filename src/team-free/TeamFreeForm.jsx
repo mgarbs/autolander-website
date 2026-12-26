@@ -36,9 +36,9 @@ const Warehouse = createLucideIcon('warehouse', [
 const FORM = {
   badge: 'New teams of 3 or more',
   heading: 'Get your first month free',
-  text: 'It starts with a 15-minute demo on your own cars. Send this, then pick your time from the link we send you.',
+  text: "It starts with a 15-minute demo on your own cars, and you don't need a card for it. Send this, then pick your time from the link we send you.",
   button: 'Get my free month',
-  foot: "You don't need a card for the demo.",
+  foot: 'Nothing starts and nothing is charged until you say so.',
   sentHeading: "You're in. Now pick your 15 minutes.",
   sent: (way) => `We just sent you the link by ${way}. Open it now and grab a time that fits your day.`,
   sentComputer: "Pick a time when you'll be at a computer. AutoLander runs on Windows or Mac, so that's where the demo happens. We go through your free month on the same call.",

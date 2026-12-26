@@ -161,6 +161,7 @@ function QuoteSection() {
         <figure className="m-0 rounded-3xl border border-blue-400/20 bg-blue-600/[0.08] p-7 lg:p-9">
           <figcaption className="text-sm font-bold text-blue-300">{QUOTE.lead}</figcaption>
           <blockquote className="m-0 mt-2 font-display text-2xl font-extrabold italic leading-tight text-white sm:text-3xl lg:text-4xl">&ldquo;{QUOTE.text}&rdquo;</blockquote>
+          <p className="mt-4 text-lg font-bold leading-snug text-slate-100 sm:text-xl">{QUOTE.ask}</p>
         </figure>
       </div>
     </section>
