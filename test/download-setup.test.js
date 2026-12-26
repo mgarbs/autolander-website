@@ -1,6 +1,6 @@
 // The download page (public/download/setup/ + public/al-download-setup.js): which file a computer gets, the
 // one extra step on a Mac (AutoLander opened straight from the Mac download window can never update itself),
-// and what a phone sees: AutoLander runs on a computer, and about 4 of 10 buyers pay on their phone.
+// and what a phone sees: AutoLander runs on a computer, and many dealers pay on their phone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -17,7 +17,7 @@ async function openPage(search, navigator, missing = '') {
   const script = await readFile(new URL('../public/al-download-setup.js', import.meta.url), 'utf8');
   const elements = new Map(); const clicks = [];
   const element = (id) => {
-    if (!elements.has(id)) elements.set(id, { hidden: id === 'mac-steps' || id === 'phone', textContent: '', on: {}, removeAttribute() {},
+    if (!elements.has(id)) elements.set(id, { hidden: ['mac-steps', 'phone', 'phone-ref'].includes(id), textContent: '', on: {}, removeAttribute() {},
       addEventListener(type, run) { this.on[type] = run; }, click() { clicks.push(this.href); } });
     return elements.get(id);
   };
@@ -102,6 +102,14 @@ test('the button sends the address to the computer: the share window where the p
   assert.equal(shared.length, 1);
   assert.equal(shared[0].url, 'https://autolander.ai/download?ref=dealer123', 'the referral goes along');
   assert.equal((await openPage('?ref=NOT%20VALID&open=1', PHONES[0])).element('send-link').href.includes('NOT'), false);
+});
+
+test('a referred friend sees the code on the phone, because an address typed on the computer does not carry it', async () => {
+  const page = await openPage('?os=mac&ref=dealer123', PHONES[0]);
+  assert.equal(page.element('phone-ref').hidden, false);
+  assert.equal(page.element('phone-ref-code').textContent, 'dealer123');
+  for (const search of ['?open=1', '?ref=NOT%20VALID&open=1']) assert.equal((await openPage(search, PHONES[0])).element('phone-ref').hidden, true);
+  assert.equal((await openPage('?ref=dealer123', { userAgent: WINDOWS, maxTouchPoints: 0 })).element('phone-ref').hidden, true, 'on a computer the code goes along by itself');
 });
 
 test('somebody we took for a phone by mistake gets the download with one tap', async () => {

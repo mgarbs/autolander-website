@@ -75,6 +75,8 @@
   else {
     show(true);
     var address = 'https://autolander.ai/download' + (ref ? '?ref=' + ref : '');
+    document.getElementById('phone-ref-code').textContent = ref;
+    document.getElementById('phone-ref').hidden = !ref;
     var sendLink = document.getElementById('send-link');
     sendLink.href = 'mailto:?subject=' + encodeURIComponent('AutoLander for my computer')
       + '&body=' + encodeURIComponent('Open this on your Windows PC or Mac to install AutoLander: ' + address);
