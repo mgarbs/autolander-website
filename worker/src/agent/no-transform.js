@@ -53,7 +53,7 @@ import { PAID_ADS_PATH } from '../../../shared/paid-ads-route.js';
 import { WEBSITE_PATH } from '../../../shared/dealer-websites-route.js';
 
 // The retired /ai-visibility/ is not listed: the Worker answers it with a 301 (moved-pages.js) before this runs.
-export const NO_TRANSFORM_PATHS = new Set(['/', '/index.html', AI_VISIBILITY_PATH, '/team/', '/team-first-month-free/', PAID_ADS_PATH, WEBSITE_PATH]);
+export const NO_TRANSFORM_PATHS = new Set(['/', '/index.html', AI_VISIBILITY_PATH, '/team/', '/team-first-month-free/', '/car-salespeople/', PAID_ADS_PATH, WEBSITE_PATH]);
 export const NO_TRANSFORM_KEY = 'cfg:html_no_transform';
 
 export async function readNoTransformMode(env) {

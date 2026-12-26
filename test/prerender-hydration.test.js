@@ -9,6 +9,7 @@ import { HEADLINES as ADS_HEADLINES, FORM as ADS_FORM } from '../shared/paid-ads
 import { HERO as WEBSITE_HERO, ILLUSTRATIONS as WEBSITE_ILLUSTRATIONS } from '../shared/dealer-websites-content.js';
 import { renderDealerWebsitesMirrorRest } from '../src/websites/static-mirror.js';
 import { HERO as TEAM_FREE_HERO } from '../shared/team-free-content.js';
+import { HERO as REPS_HERO } from '../shared/car-salespeople-content.js';
 import { TEAM_VARIANTS, teamVariantFromSearch } from '../src/team/variant.js';
 import { cleanSsr, loadPrerender } from '../scripts/prerender.mjs';
 import { HTMLParser } from './helpers/html-text.js';
@@ -22,14 +23,16 @@ const renders = {
   ai: (restHtml = renderAiVisibilityMirrorRest()) => P.renderAiVisibility({ restHtml }),
   team: (restHtml = renderTeamMirrorRest()) => P.renderTeam({ restHtml, variant: 'a' }),
   'team-free': (restHtml = P.renderTeamFreeRest()) => P.renderTeamFree({ restHtml }),
+  reps: (restHtml = P.renderRepsRest()) => P.renderReps({ restHtml }),
   ads: (restHtml = renderPaidAdsMirrorRest()) => P.renderPaidAds({ restHtml, variant: 'a' }),
   websites: (restHtml = renderDealerWebsitesMirrorRest()) => P.renderDealerWebsites({ restHtml }),
 };
-const mirrors = { ai: renderAiVisibilityMirrorRest, team: renderTeamMirrorRest, 'team-free': P.renderTeamFreeRest, ads: renderPaidAdsMirrorRest, websites: renderDealerWebsitesMirrorRest };
+const mirrors = { ai: renderAiVisibilityMirrorRest, team: renderTeamMirrorRest, 'team-free': P.renderTeamFreeRest, reps: P.renderRepsRest, ads: renderPaidAdsMirrorRest, websites: renderDealerWebsitesMirrorRest };
 const shape = {
   ai: { island: 'ai-rest', h1Text: `${HERO.h1Lead} ${HERO.h1Grad}` },
   team: { island: 'team-rest', h1Text: HEADLINES.a },
   'team-free': { island: 'team-free-rest', h1Text: `${TEAM_FREE_HERO.h1Lead} ${TEAM_FREE_HERO.h1Accent}` },
+  reps: { island: 'reps-rest', h1Text: `${REPS_HERO.h1Lead} ${REPS_HERO.h1Accent}` },
   ads: { island: 'ads-rest', h1Text: ADS_HEADLINES.a },
   websites: { island: 'websites-rest', h1Text: `${WEBSITE_HERO.h1Lead} ${WEBSITE_HERO.h1Grad}` },
 };
@@ -52,7 +55,7 @@ function withBrowserGlobals(fn) {
   }
 }
 
-for (const route of ['ai', 'team', 'team-free', 'ads', 'websites']) {
+for (const route of ['ai', 'team', 'team-free', 'reps', 'ads', 'websites']) {
   test(`${route}: the prerender is deterministic and reads nothing from the browser`, () => {
     const first = renders[route]();
     assert.equal(renders[route](), first, 'two renders differ');

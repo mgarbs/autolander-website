@@ -33,6 +33,8 @@ if (boot === 'spa') {
         ? import('./websites/DealerWebsitesApp.jsx').then((m) => m.bootDealerWebsites(container))
         : boot === 'team-free'
           ? import('./team-free/TeamFreeApp.jsx').then((m) => m.bootTeamFree(container))
-          : import('./team/TeamApp.jsx').then((m) => m.bootTeam(container))
+          : boot === 'reps'
+            ? import('./reps/RepsApp.jsx').then((m) => m.bootReps(container))
+            : import('./team/TeamApp.jsx').then((m) => m.bootTeam(container))
   route.catch(() => {})
 }

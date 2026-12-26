@@ -8,6 +8,7 @@ import { HERO, META } from '../shared/ai-visibility-content.js';
 import { AI_VISIBILITY_DIR, AI_VISIBILITY_LEGACY_PATHS, AI_VISIBILITY_PATH } from '../shared/ai-visibility-route.js';
 import { HEADLINES, TEAM_META } from '../shared/team-content.js';
 import { HERO as TEAM_FREE_HERO, META as TEAM_FREE_META, TEAM_FREE_DIR } from '../shared/team-free-content.js';
+import { HERO as REPS_HERO, META as REPS_META, REPS_DIR } from '../shared/car-salespeople-content.js';
 import { renderAiVisibilityMirrorRest } from '../src/ai/static-mirror.js';
 import { renderTeamMirrorRest } from '../src/team/static-mirror.js';
 import { renderPaidAdsMirrorRest } from '../src/ads/static-mirror.js';
@@ -19,6 +20,7 @@ import { renderDealerWebsitesMirrorRest } from '../src/websites/static-mirror.js
 import { aiVisibilityHead, aiVisibilityLegacyStubHtml } from './seo/data-ai-visibility.mjs';
 import { teamHead } from './seo/data-team.mjs';
 import { teamFreeHead } from './seo/data-team-free.mjs';
+import { repsHead } from './seo/data-reps.mjs';
 import { paidAdsHead } from './seo/data-paid-ads.mjs';
 import { dealerWebsitesHead } from './seo/data-dealer-websites.mjs';
 import { cleanSsr, loadPrerender } from './prerender.mjs';
@@ -205,6 +207,17 @@ prerenderedRoute('src/team-free/TeamFreeApp.jsx', {
   island: 'team-free-rest',
   h1Text: `${TEAM_FREE_HERO.h1Lead} ${TEAM_FREE_HERO.h1Accent}`,
   rootHtml: prerender.renderTeamFree({ restHtml: prerender.renderTeamFreeRest() }),
+});
+
+// Unlisted as well: the page our ads for salespeople lead to.
+prerenderedRoute('src/reps/RepsApp.jsx', {
+  dir: REPS_DIR,
+  title: REPS_META.title,
+  headHtml: repsHead({ preview }),
+  hydrate: 'reps',
+  island: 'reps-rest',
+  h1Text: `${REPS_HERO.h1Lead} ${REPS_HERO.h1Accent}`,
+  rootHtml: prerender.renderReps({ restHtml: prerender.renderRepsRest() }),
 });
 
 prerenderedRoute('src/ads/PaidAdsApp.jsx', {

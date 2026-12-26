@@ -9,6 +9,7 @@ const AdminApp = lazy(() => import('./admin/AdminApp.jsx'))
 const PayApp = lazy(() => import('./pay/PayApp.jsx'))
 const TeamApp = lazy(() => import('./team/TeamApp.jsx'))
 const TeamFreeApp = lazy(() => import('./team-free/TeamFreeApp.jsx'))
+const RepsApp = lazy(() => import('./reps/RepsApp.jsx'))
 const AiVisibilityApp = lazy(() => import('./ai/AiVisibilityApp.jsx'))
 const PaidAdsApp = lazy(() => import('./ads/PaidAdsApp.jsx'))
 const DealerWebsitesApp = lazy(() => import('./websites/DealerWebsitesApp.jsx'))
@@ -35,6 +36,13 @@ function isTeamFreePath() {
   if (typeof window === 'undefined') return false
   const path = window.location.pathname
   return path === '/team-first-month-free' || path === '/team-first-month-free/'
+}
+
+// Exact /car-salespeople only (the page our ads for salespeople lead to), never a nested or similarly named path.
+function isRepsPath() {
+  if (typeof window === 'undefined') return false
+  const path = window.location.pathname
+  return path === '/car-salespeople' || path === '/car-salespeople/'
 }
 
 // Exact AI_VISIBILITY_PATH only (the AEO and GEO page with the free AI Visibility Scan), for the same reason.
@@ -93,6 +101,14 @@ export default function Root() {
     return (
       <Suspense fallback={null}>
         <TeamFreeApp />
+      </Suspense>
+    )
+  }
+
+  if (isRepsPath()) {
+    return (
+      <Suspense fallback={null}>
+        <RepsApp />
       </Suspense>
     )
   }

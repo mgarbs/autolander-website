@@ -1,0 +1,65 @@
+/*
+ * /car-salespeople/ only. Loaded by the lazy RepsApp chunk, never by the homepage or /team/.
+ *
+ * Same isolation contract as src/team/team.css: src/index.css carries `@source not "./reps"`, so nothing in this
+ * folder adds a rule to the homepage stylesheet. The utilities this page and its form need are built here, in a later
+ * cascade layer than the homepage's `utilities`, so a re-appended homepage stylesheet cannot outrank them.
+ */
+@layer theme, base, components, utilities, reps;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(reps) source(none);
+@source "./";
+
+@source "../components/StaticIsland.jsx";
+@source "../lib/";
+@source "../../shared/tracking-scope.js";
+@source "../../shared/meta-signal.js";
+@source "../../shared/car-salespeople-content.js";
+@source "../../shared/ai-visibility-route.js";
+@source "../../shared/paid-ads-route.js";
+@source "../../shared/dealer-websites-route.js";
+@source "../components/DemoApplication.jsx";
+
+/* Same tokens as index.css, so font-display / font-mono resolve identically. */
+@theme {
+  --font-sans: 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo', 'Archivo Fallback', 'Archivo Fallback Roboto', 'Inter', 'Inter Fallback', 'Inter Fallback Roboto', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/* Keyboard focus is always plain to see on the dark page (the demo form keeps its own field styles). */
+.reps-page :is(main, footer) :is(a, button, summary):focus-visible,
+.reps-page > div > div button:focus-visible {
+  outline: 3px solid #8bbaff;
+  outline-offset: 3px;
+}
+
+/* The static island below the hero, until the page goes live: each section is laid out only as it nears the screen, so
+   the first paint lays out the nav and the hero alone. */
+[data-al-island] > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Phones: a focused control is never hidden under the bar at the bottom. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 7rem;
+  }
+}
+
+/* One car going up: the steps are ticked one after the other, then it starts again. Without motion all of them stand there. */
+@media (prefers-reduced-motion: no-preference) {
+  .reps-run > li:nth-child(1) { animation: reps-run-1 9s linear infinite; }
+  .reps-run > li:nth-child(2) { animation: reps-run-2 9s linear infinite; }
+  .reps-run > li:nth-child(3) { animation: reps-run-3 9s linear infinite; }
+  .reps-run > li:nth-child(4) { animation: reps-run-4 9s linear infinite; }
+  .reps-run > li:nth-child(5) { animation: reps-run-5 9s linear infinite; }
+  .reps-run > li:nth-child(6) { animation: reps-run-6 9s linear infinite; }
+}
+@keyframes reps-run-1 { 0%, 4% { opacity: 0.28; } 8%, 98% { opacity: 1; } 100% { opacity: 0.28; } }
+@keyframes reps-run-2 { 0%, 20% { opacity: 0.28; } 24%, 98% { opacity: 1; } 100% { opacity: 0.28; } }
+@keyframes reps-run-3 { 0%, 36% { opacity: 0.28; } 40%, 98% { opacity: 1; } 100% { opacity: 0.28; } }
+@keyframes reps-run-4 { 0%, 52% { opacity: 0.28; } 56%, 98% { opacity: 1; } 100% { opacity: 0.28; } }
+@keyframes reps-run-5 { 0%, 68% { opacity: 0.28; } 72%, 98% { opacity: 1; } 100% { opacity: 0.28; } }
+@keyframes reps-run-6 { 0%, 84% { opacity: 0.28; } 88%, 98% { opacity: 1; } 100% { opacity: 0.28; } }
