@@ -48,7 +48,7 @@ export const DAY = {
     { time: '9:40 AM', you: "You're in the sales meeting.", kind: 'posted', car: 'f150', title: '2022 Ford F-150', price: '$41,900' },
     { time: '12:15 PM', you: "You're out on a test drive.", kind: 'posted', car: 'silverado', title: '2020 Silverado', price: '$34,500' },
     { time: '3:30 PM', you: 'Your customer is in the box.', kind: 'price', car: 'rav4', title: '2021 Toyota RAV4', was: '$28,900', price: '$27,900' },
-    { time: '8:04 PM', you: "You're walking to your car.", kind: 'message', alt: 'Your phone with a buyer\'s messages about the 2022 Ford F-150: "I can come by tomorrow after work." You: "Yes, it is. What time works for you?" The buyer: "5:30 works. Who do I ask for?"' },
+    { time: '8:04 PM', you: "You're walking to your car.", kind: 'message', alt: 'Your phone with a buyer\'s messages about the 2022 Ford F-150: "Hi, is the F-150 still available? I can come by tomorrow after work." You: "Yes, it is. What time works for you?" The buyer: "5:30 works. Who do I ask for?"' },
   ],
   labels: { posted: 'Vehicle posted', price: 'Price update', live: 'Live on FB', message: 'New message to you' },
   end: 'You flipped one switch. The rest of your day you sold cars.',
