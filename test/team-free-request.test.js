@@ -11,7 +11,7 @@ import { HTMLParser } from './helpers/html-text.js';
 
 // The own request form of /team-first-month-free/ (FORM_ROUTE 'webhook': src/team-free/TeamFreeForm.jsx + request.js): the
 // values it sends are the ones the Worker would write for the same visitor, it is only sent by a person, it counts as sent
-// only when the CRM took it, and only then the browser Pixel hears of it, once. Everything here runs without the network.
+// only when the CRM took it, and only then the browser Pixel and Google's ads tag hear of it, once. Everything here runs without the network.
 
 const ENV = Object.fromEntries(readFileSync('.env', 'utf8').split(/\r?\n/)
   .map((line) => line.match(/^(VITE_\w+)=(.*)$/)).filter(Boolean).map(([, key, value]) => [key, value.trim()]));
@@ -115,11 +115,12 @@ test('the copied contact rules are the shared ones', async () => {
 });
 
 // A browser of its own for each case: a network that gives the answers in order, and a Pixel that writes down its calls.
-async function inBrowser(t, { answers = [], pixel = true, cookie = '', form = typed, waited = 5000, times = 1 }) {
+async function inBrowser(t, { answers = [], pixel = true, ads, cookie = '', form = typed, waited = 5000, times = 1 }) {
   const calls = { network: [], pixel: [] };
   const window = {
     location: new URL(PAGE), innerWidth: 390, innerHeight: 844, screen: {}, localStorage: { getItem: () => null }, sessionStorage: { getItem: () => null, setItem() {} },
     ...(pixel ? { fbq: pixel === true ? (...args) => { calls.pixel.push(args); } : pixel } : {}),
+    ...(ads ? { alAds: ads } : {}),
   };
   const globals = { window, document: { cookie, referrer: '', title: 'Page' }, navigator: { userAgent: AGENT } };
   const saved = Object.keys(globals).map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
@@ -147,7 +148,7 @@ async function inBrowser(t, { answers = [], pixel = true, cookie = '', form = ty
 const TAKEN = { body: '{"status":"Success: request sent to trigger execution server","id":"abc"}' };
 const NOBODY_LISTENS = { body: '{"status":"Success: test request received"}' };
 
-test('a request the CRM took: one call to the webhook, one event to our Pixel, nothing about the person in it', async (t) => {
+test('a request the CRM took: one call to the webhook, one event to our Pixel with the role, nothing else about the person in it', async (t) => {
   const { network, pixel, results } = await inBrowser(t, { answers: [TAKEN] });
   assert.deepEqual(results, [true]);
   assert.equal(network.length, 1);
@@ -159,7 +160,41 @@ test('a request the CRM took: one call to the webhook, one event to our Pixel, n
   assert.equal(pixel.length, 1);
   const eventID = pixel[0][4].eventID;
   assert.match(eventID, /^[0-9a-f-]{36}$/);
-  assert.deepEqual(pixel[0], ['trackSingleCustom', PIXEL_ID, 'TeamFreeMonthRequested', { content_name: 'team_free_month_requested' }, { eventID }]);
+  assert.deepEqual(pixel[0], ['trackSingleCustom', PIXEL_ID, 'TeamFreeMonthRequested', { content_name: 'team_free_month_requested', role: 'Manager' }, { eventID }]);
+});
+
+test('the role is said in the words the form offers, and left out when there is none', async (t) => {
+  const source = readFileSync('src/team-free/TeamFreeForm.jsx', 'utf8');
+  for (const role of ['Owner', 'Manager', 'Sales Rep']) {
+    assert.ok(source.includes(`['${role}', '`), role);
+    const { pixel } = await inBrowser(t, { answers: [TAKEN], form: { ...typed, role } });
+    assert.deepEqual(pixel[0][3], { content_name: 'team_free_month_requested', role });
+  }
+  const { pixel } = await inBrowser(t, { answers: [TAKEN], form: { ...typed, role: '' } });
+  assert.deepEqual(pixel[0][3], { content_name: 'team_free_month_requested' });
+});
+
+test('Google\'s ads tag counts a request the CRM took, once, with nothing about the person in it', async (t) => {
+  // What public/al-ads-v1.js has in its layer once it runs. gtag.js reads the arguments of a call and passes over an array without a word.
+  const started = () => { const layer = []; (function () { layer.push(arguments); })('config', 'AW-18463696686', {}); return layer; };
+  assert.ok(readFileSync('public/al-ads-v1.js', 'utf8').includes("id = 'AW-18463696686'"));
+  const ads = started();
+  const { results } = await inBrowser(t, { answers: [NOBODY_LISTENS, TAKEN], times: 2, ads });
+  assert.deepEqual(results, [false, true]);
+  assert.equal(ads.length, 2, 'only the one that arrived');
+  assert.equal(Object.prototype.toString.call(ads[1]), '[object Arguments]');
+  assert.deepEqual([...ads[1]], ['event', 'conversion', { send_to: 'AW-18463696686/ZjuWCJztrdYdEK7OluRE' }]);
+  // Before the tag has started (its first call says where nobody is asked for consent) and where it must not run, nothing is left in its layer.
+  const waiting = [];
+  assert.deepEqual((await inBrowser(t, { answers: [TAKEN], ads: waiting })).results, [true]);
+  assert.equal(waiting.length, 0);
+  // A layer that breaks costs the count, never the request. The Pixel hears of it all the same, and Google does when the Pixel breaks.
+  const broken = Object.assign(started(), { push() { throw new Error('blocked'); } });
+  const one = await inBrowser(t, { answers: [TAKEN], ads: broken });
+  assert.deepEqual([one.results, one.pixel.length], [[true], 1]);
+  const other = started();
+  assert.deepEqual((await inBrowser(t, { answers: [TAKEN], ads: other, pixel: () => { throw new Error('blocked'); } })).results, [true]);
+  assert.equal(other.length, 2);
 });
 
 test('a second request has an event id of its own', async (t) => {

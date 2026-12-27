@@ -12,11 +12,16 @@ import { readOrganicAttribution } from '../lib/organic-attribution.js';
 export const REQUEST_URL = 'https://services.leadconnectorhq.com/hooks/YAeikb6YLpWfwVorB11B/webhook-trigger/e6cfac46-d940-4057-9210-1707ec847508';
 export const CONSENT_TEXT_VERSION = 'demo-sms-consent-v1-2026-06-29';
 
-// The browser Pixel hears of a request once the CRM has taken it: an event of this page's own, with nothing about the
-// person in it, and never a demo application's event. Empty in a preview build, which reports nothing.
+// The browser Pixel hears of a request once the CRM has taken it: an event of this page's own, never a demo application's.
+// It says the role (owner, manager or salesperson), as a demo application does, and nothing else about the person. Empty in
+// a preview build, which reports nothing.
 const PIXEL_ID = (import.meta.env || {}).VITE_META_PIXEL_ID || '';
 const REQUEST_EVENT = 'TeamFreeMonthRequested';
 const REQUEST_NAME = 'team_free_month_requested';
+
+// The goal "Request for the free team month" at Google Ads. A demo application needs no line like this, Google sees it by
+// the address /thank-you; this form says thanks on its own page. The tag behind it = public/al-ads-v1.js.
+const GOOGLE_GOAL = 'AW-18463696686/ZjuWCJztrdYdEK7OluRE';
 
 // A form that comes back sooner than this after the page first opened it was not filled in by a person.
 export const MIN_FILL_MS = 3000;
@@ -148,13 +153,19 @@ export function wasTaken(httpOk, answer) {
 
 const newEventId = () => crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-// One event per request the CRM took. A blocked or missing Pixel changes nothing for the visitor.
-export function reportRequest(win = window, pixelId = PIXEL_ID) {
-  if (!pixelId || typeof win.fbq !== 'function') return;
+// One event per request the CRM took, at Meta and at Google. A blocked, missing or broken tag changes nothing for the visitor.
+export function reportRequest(role, win = window, pixelId = PIXEL_ID) {
   try {
-    win.fbq('trackSingleCustom', pixelId, REQUEST_EVENT, { content_name: REQUEST_NAME }, { eventID: newEventId() });
+    if (pixelId) win.fbq?.('trackSingleCustom', pixelId, REQUEST_EVENT, { content_name: REQUEST_NAME, ...(role && { role }) }, { eventID: newEventId() });
   } catch { /* tracking must never break the page */ }
+  try {
+    // Only once the tag has started: its first call says in which countries nobody is asked for consent.
+    if (win.alAds?.length) googleAds(win.alAds)('event', 'conversion', { send_to: GOOGLE_GOAL });
+  } catch { /* the same here */ }
 }
+
+// gtag.js reads the arguments of a call. An array in its layer is passed over without a word.
+const googleAds = (layer) => function gtag() { layer.push(arguments); };
 
 // Where the visitor came from. A damaged cookie costs the campaign, never the request.
 function visit() {
@@ -182,6 +193,6 @@ export async function sendRequest(form) {
     })),
   });
   if (!wasTaken(response.ok, await response.text().catch(() => ''))) return false;
-  reportRequest();
+  reportRequest(clean(form.role, 40));
   return true;
 }
