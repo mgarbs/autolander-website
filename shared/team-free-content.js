@@ -45,7 +45,7 @@ export const HERO = {
   sub: "Your buyers are scrolling Marketplace tonight, and your salespeople stopped posting. AutoPilot does it for them. Your cars go up from every salesperson's own profile, buyers message them, and people come in asking for them by name. Put your whole floor on it for 30 days and pay nothing.",
   button: 'Get my free month',
   watch: 'Watch AutoPilot post',
-  conditions: "You don't need a card for the demo. You watch your own cars go up first, then you decide. If you start, your card isn't charged for 30 days, and we email you a week before it is. Cancel before day 30 and you pay nothing. It's for a store's first team of 3 or more salespeople, also when one of them already uses AutoLander. After the free month it's from $39 a month per salesperson, month to month.",
+  conditions: "You don't need a card for the demo. You watch your own cars go up first, then you decide. If you start, your card isn't charged for 30 days, and we email you a week before it is. Cancel before day 30 and you pay nothing. It's for a store's first team of 3 or more salespeople, also when one of them already uses AutoLander. An owner or manager signs up for it. After the free month it's from $39 a month per salesperson, month to month.",
   points: ['No card for the demo', 'Every salesperson on your floor', 'Managers free', 'We set it up with you'],
 };
 
@@ -119,7 +119,7 @@ export const QUESTIONS = {
   items: [
     {
       q: 'Who gets the free month?',
-      a: 'Dealerships that start their first team plan with 3 or more salespeople, also when one of them already uses AutoLander. One free month per dealership.',
+      a: 'Dealerships that start their first team plan with 3 or more salespeople, also when one of them already uses AutoLander. An owner or manager signs up for it. One free month per dealership.',
     },
     {
       q: 'Why do you need a card?',
@@ -144,6 +144,10 @@ export const QUESTIONS = {
     {
       q: 'Who answers the buyers?',
       a: "Your salespeople, in Messenger. That's the part that sells cars.",
+    },
+    {
+      q: "I'm a salesperson. Can I get it?",
+      a: "Not on your own. The free month is for a whole store, so an owner or manager signs up for it. But you don't have to wait: your first 5 cars go up free, no card, then you pick a plan of your own. If your store puts the whole team on AutoLander later, the store's plan covers you.",
     },
   ],
 };

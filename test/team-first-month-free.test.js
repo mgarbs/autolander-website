@@ -78,6 +78,16 @@ test('the conditions stand directly under the main button, and again under the l
   assert.ok(afterButton[2].startsWith(CLOSE.conditions));
 });
 
+test('who signs up is said under the first button and in the questions, and a salesperson gets an answer of their own', () => {
+  const signs = 'An owner or manager signs up for it.';
+  assert.ok(HERO.conditions.includes(signs));
+  assert.ok(QUESTIONS.items[0].a.includes(signs));
+  const last = QUESTIONS.items.at(-1);
+  assert.equal(last.q, "I'm a salesperson. Can I get it?");
+  assert.match(last.a, /^Not on your own\./);
+  assert.match(last.a, /your first 5 cars go up free, no card/);
+});
+
 test('while the form is closed nothing on the page opens it, and every way to reach us is one number', { skip: FORM_OPEN }, () => {
   const digits = CONTACT.call.replace(/\D/g, '');
   assert.match(digits, /^\d{10}$/);

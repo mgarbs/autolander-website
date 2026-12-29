@@ -46,6 +46,17 @@ const FORM = {
   sentLostEnd: "and we'll set it up with you.",
 };
 
+// Salespeople see the ad too, and the free month is for a whole store. Once they say who they are, the form says what
+// they can have on their own. The questions, their order and what is sent stay the same.
+const FORM_SALESPERSON = {
+  ...FORM,
+  badge: 'For salespeople',
+  heading: 'Post your first 5 cars free',
+  note: "You don't have to wait for your manager. Your first 5 cars go up free, no card. The free month is for a whole store, so an owner or manager signs up for that one.",
+  button: 'Get my 5 free posts',
+  sentComputer: "Pick a time when you'll be at a computer. AutoLander runs on Windows or Mac, so that's where the demo happens. We go through your 5 free posts on the same call.",
+};
+
 // The value sent and the wording shown for it.
 const ROLES = [['Owner', 'Owner / Dealer principal'], ['Manager', 'GM / Sales manager'], ['Sales Rep', 'Salesperson']];
 const VEHICLE_COUNTS = ['1-50', '51-150', '151+'];
@@ -86,6 +97,7 @@ export default function TeamFreeForm({ onClose, contact }) {
   const [notSent, setNotSent] = useState(false);
   const [invalid, setInvalid] = useState(NO_ERRORS);
   const errorRef = useRef(null);
+  const words = form.role === 'Sales Rep' ? FORM_SALESPERSON : FORM;
 
   useEffect(() => { noteFormOpened(); }, []);
   useEffect(() => { keepDraft(form); }, [form]);
@@ -152,10 +164,10 @@ export default function TeamFreeForm({ onClose, contact }) {
           <div className="mb-5 pr-10">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              {FORM.badge}
+              {words.badge}
             </div>
-            <h2 className="text-2xl font-black uppercase italic tracking-tight text-white">{FORM.heading}</h2>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-slate-300">{FORM.text}</p>
+            <h2 className="text-2xl font-black uppercase italic tracking-tight text-white">{words.heading}</h2>
+            <p className="mt-2 text-sm font-medium leading-relaxed text-slate-300">{words.text}</p>
           </div>
         )}
 
@@ -220,6 +232,11 @@ export default function TeamFreeForm({ onClose, contact }) {
                       {label}
                     </button>
                   ))}
+                </div>
+                <div role="status">
+                  {words.note && (
+                    <p className="mt-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-xs font-semibold leading-relaxed text-emerald-100">{words.note}</p>
+                  )}
                 </div>
               </div>
 
@@ -313,7 +330,7 @@ export default function TeamFreeForm({ onClose, contact }) {
               type="submit"
               className="w-full rounded-xl bg-green-600 p-4 text-sm font-black uppercase italic tracking-wider text-white shadow-lg shadow-green-900/30 transition-all hover:bg-green-500 active:scale-[0.99]"
             >
-              {FORM.button}
+              {words.button}
             </button>
           </form>
         )}
@@ -330,12 +347,12 @@ export default function TeamFreeForm({ onClose, contact }) {
             <div className="grid h-16 w-16 place-items-center rounded-full bg-green-500/20 text-green-400">
               <Check className="h-8 w-8" />
             </div>
-            <h2 className="text-2xl font-black uppercase italic text-white">{FORM.sentHeading}</h2>
-            <p className="max-w-sm text-base font-semibold leading-relaxed text-white">{FORM.sent(form.smsConsent ? 'text and email' : 'email')}</p>
-            <p className="max-w-sm text-sm leading-relaxed text-amber-100">{FORM.sentComputer}</p>
+            <h2 className="text-2xl font-black uppercase italic text-white">{words.sentHeading}</h2>
+            <p className="max-w-sm text-base font-semibold leading-relaxed text-white">{words.sent(form.smsConsent ? 'text and email' : 'email')}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-amber-100">{words.sentComputer}</p>
             {contact && (
               <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-                {FORM.sentLost} <a href={contact.tel} className="font-bold text-blue-400 underline">{contact.call}</a> {FORM.sentLostEnd}
+                {words.sentLost} <a href={contact.tel} className="font-bold text-blue-400 underline">{contact.call}</a> {words.sentLostEnd}
               </p>
             )}
           </div>
@@ -344,7 +361,7 @@ export default function TeamFreeForm({ onClose, contact }) {
         {phase === 'capture' && (
           <div className="mt-5 flex items-center justify-center gap-2 border-t border-white/5 pt-4 text-[10px] font-bold uppercase tracking-tight text-slate-500">
             <Check className="h-3 w-3" />
-            {FORM.foot}
+            {words.foot}
           </div>
         )}
       </div>
