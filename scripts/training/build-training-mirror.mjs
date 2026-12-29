@@ -236,7 +236,8 @@ function transformDemo(html, demoChapters) {
     + `<noscript><iframe src="${embedUrl(DEMO_VIDEO_ID)}" title="AutoLander product demo" ${EMBED_ATTRS}></iframe></noscript></div></div>`,
     'demo: video box');
   html = mustReplace(html, '<div class="video-tools"><span>8:47 · 1080p · ElevenLabs narration</span></div>',
-    '<div class="video-tools"><span>8:47 · 1080p · Captions available from the player’s CC button</span></div>', 'demo: video tools');
+    '<div class="actions demo-next"><a class="button blue" href="https://autolander.ai/pay/">Start free on your own: 5 cars, no card</a><a class="button light" href="https://autolander.ai/demo">Book a free 15-minute demo</a></div>'
+    + '<div class="video-tools"><span>8:47 · 1080p · Captions available from the player’s CC button</span></div>', 'demo: video tools');
   html = mustReplaceRe(html, /<p class="demo-note">[^<]*<\/p>/,
     () => '<p class="demo-note">Use the chapter list to jump to a section. Captions are available from the player’s CC button. Incoming Messenger notifications are shown as an illustration; AutoLander does not reply to buyers.</p>',
     'demo: note', { min: 1, max: 1 });
