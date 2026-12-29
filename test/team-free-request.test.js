@@ -226,21 +226,22 @@ test('a filled hidden field, an answer within three seconds or a form nobody ope
   }
 });
 
-test('the form asks what the /team/ form asks, and keeps the offer in sight', async () => {
-  const source = await bundle({
-    stdin: { contents: `import { renderToStaticMarkup } from 'react-dom/server';
-      import Shared from './src/components/DemoApplication.jsx'; import Own from './src/team-free/TeamFreeForm.jsx';
-      export const shared = renderToStaticMarkup(<Shared formContext="team" />); export const own = renderToStaticMarkup(<Own />);`, resolveDir: process.cwd(), loader: 'jsx' },
-    packages: undefined, external: ['react', 'react-dom', 'lucide-react'],
-  });
+// The forms as React writes them, from a few lines of JSX that import them.
+async function rendered(contents) {
+  const source = await bundle({ stdin: { contents, resolveDir: process.cwd(), loader: 'jsx' }, packages: undefined, external: ['react', 'react-dom', 'lucide-react'] });
   mkdirSync('.probe', { recursive: true });
-  const path = `.probe/team-free-form-${process.pid}.mjs`;
+  const path = `.probe/team-free-form-${process.pid}-${copies += 1}.mjs`;
   writeFileSync(path, source);
-  let forms;
-  try { forms = await import(pathToFileURL(path).href); } finally { unlinkSync(path); }
-  const text = (html) => new HTMLParser().textOf(html);
+  try { return await import(pathToFileURL(path).href); } finally { unlinkSync(path); }
+}
+const text = (html) => new HTMLParser().textOf(html);
+const questions = (html) => { const all = text(html); return all.slice(all.indexOf('Dealership profile'), all.indexOf('Text me about my demo.') + 22); };
+
+test('the form asks what the /team/ form asks, and keeps the offer in sight', async () => {
+  const forms = await rendered(`import { renderToStaticMarkup } from 'react-dom/server';
+    import Shared from './src/components/DemoApplication.jsx'; import Own from './src/team-free/TeamFreeForm.jsx';
+    export const shared = renderToStaticMarkup(<Shared formContext="team" />); export const own = renderToStaticMarkup(<Own />);`);
   // Everything from the first question to the consent text is the same; the words around it name the free month.
-  const questions = (html) => { const all = text(html); return all.slice(all.indexOf('Dealership profile'), all.indexOf('Text me about my demo.') + 22); };
   assert.match(questions(forms.own), /^Dealership profile.*Your role.*Vehicles in inventory.*Text me about my demo\.$/s);
   assert.equal(questions(forms.own), questions(forms.shared));
   for (const words of ['Get your first month free', 'Get my free month', 'New teams of 3 or more']) assert.ok(text(forms.own).includes(words), words);
@@ -248,6 +249,29 @@ test('the form asks what the /team/ form asks, and keeps the offer in sight', as
   const inputs = (html) => [...html.matchAll(/<input\b[^>]*>/g)].map(([tag]) => ['type', 'placeholder', 'autoComplete', 'inputMode', 'name'].map((name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1] || ''));
   assert.deepEqual(inputs(forms.own), inputs(forms.shared).map((input) => input.map((value) => (value === 'Work email' ? 'Email' : value))));
   assert.match(forms.own, /<input type="checkbox"[^>]*checked=""/);
+});
+
+test('a salesperson reads what they can have on their own; everybody else reads the offer', async () => {
+  const { formFor } = await rendered(`import { renderToStaticMarkup } from 'react-dom/server';
+    import { keepDraft } from './src/lib/demo-form.js'; import Own from './src/team-free/TeamFreeForm.jsx';
+    export const formFor = (role) => { keepDraft({ fullName: 'Jamie van Dealer', role }); return renderToStaticMarkup(<Own />); };`);
+  const own = ['For salespeople', 'Post your first 5 cars free', "You don't have to wait for your manager. Your first 5 cars go up free, no card.", 'an owner or manager signs up for that one', 'Get my 5 free posts'];
+  const offer = ['New teams of 3 or more', 'Get your first month free', 'Get my free month'];
+  const has = (html, words) => words.map((word) => text(html).includes(word));
+  for (const role of ['', 'Owner', 'Manager']) {
+    assert.deepEqual([has(formFor(role), offer), has(formFor(role), own)], [offer.map(() => true), own.map(() => false)], role);
+  }
+  const rep = formFor('Sales Rep');
+  assert.deepEqual([has(rep, own), has(rep, offer)], [own.map(() => true), offer.map(() => false)]);
+  // The note stands right under the answer and is read out; no question is added, left out or moved.
+  const note = rep.match(/<div role="status"><p\b[^>]*>(.*?)<\/p><\/div>/)[1];
+  assert.match(text(rep), /GM \/ Sales manager\s+Salesperson\s+You don't have to wait for your manager\./);
+  const words = (html) => html.replace(/\s+/g, ' ').trim();
+  assert.equal(words(questions(rep).replace(text(note), '')), words(questions(formFor('Manager'))));
+  // The confirmation says the same: nobody who is not a manager is told that the free month is theirs.
+  const source = readFileSync('src/team-free/TeamFreeForm.jsx', 'utf8');
+  assert.match(source, /const FORM_SALESPERSON = \{[^}]*sentComputer: "[^"]*We go through your 5 free posts on the same call\."/);
+  assert.doesNotMatch(source.replace(/const FORM(?:_SALESPERSON)? = \{[\s\S]*?\n\};/g, ''), /\bFORM\./, 'every word on the screen goes by the role');
 });
 
 test('nothing of it goes to the Worker or counts as a demo application', () => {
