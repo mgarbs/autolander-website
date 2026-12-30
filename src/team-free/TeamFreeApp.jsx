@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { CONTACT, FORM_OPEN, FORM_ROUTE, META, TEAM_FREE_VARIANT } from '../../shared/team-free-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
@@ -6,6 +6,7 @@ import SiteNav from '../components/SiteNav.jsx';
 import StaticIsland from '../components/StaticIsland.jsx';
 import { HYDRATE_OPTIONS, islandHtml } from '../lib/boot.js';
 import { skipDemoPress } from '../lib/demo-form.js';
+import { CloseAgain, lazyPart } from '../lib/load-part.js';
 import { track, trackCustom } from '../lib/tags.js';
 import { useLive } from '../lib/use-live.js';
 import { TeamFreeHero, TeamFreeMobileCtaBar, TeamFreeRest } from './TeamFreeSections.jsx';
@@ -34,7 +35,7 @@ const loadForm = () => {
   if (!formPromise) formPromise = FORM.load();
   return formPromise;
 };
-const RequestForm = lazy(loadForm);
+const RequestForm = lazyPart(loadForm, { without: CloseAgain });
 
 // 'auto' follows index.css, which turns smooth scrolling off under prefers-reduced-motion.
 const scrollBehavior = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');

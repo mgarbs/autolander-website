@@ -4,6 +4,7 @@ import './index.css'
 import Root from './Root.jsx'
 import { stashCheckoutSessionFromLocation } from './pay/lib/checkout-session.js'
 import { pickBoot } from './lib/boot.js'
+import { loadCurrentVersion } from './lib/load-part.js'
 import { pageView } from './lib/tags.js'
 
 // Must run before Root's pageView() so the Stripe session id never reaches Meta Pixel/CAPI
@@ -23,7 +24,8 @@ if (boot === 'spa') {
   )
 } else {
   // Prerendered marketing routes (see lib/boot.js). Root is not mounted on this path, so its one
-  // PageView is sent here instead. If the route chunk fails to load, the static page stays fully usable.
+  // PageView is sent here instead. If the route chunk fails to load (a release went
+  // live while the page was open), the current version is loaded once; after that the static page stays as it is.
   pageView()
   const route = boot === 'ai-visibility'
     ? import('./ai/AiVisibilityApp.jsx').then((m) => m.hydrateAiVisibility(container))
@@ -36,5 +38,5 @@ if (boot === 'spa') {
           : boot === 'reps'
             ? import('./reps/RepsApp.jsx').then((m) => m.bootReps(container))
             : import('./team/TeamApp.jsx').then((m) => m.bootTeam(container))
-  route.catch(() => {})
+  route.catch(() => loadCurrentVersion())
 }

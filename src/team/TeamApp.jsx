@@ -1,10 +1,11 @@
-import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HEADLINE_SEGMENTS, MANAGER_VIEW_VARIANTS, SUBS, TEAM_META } from '../../shared/team-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
 import SiteNav from '../components/SiteNav.jsx';
 import { track, trackCustom } from '../lib/tags.js';
 import { skipDemoPress } from '../lib/demo-form.js';
+import { CloseAgain, lazyPart } from '../lib/load-part.js';
 import {
   Beam, DashboardSection, DemoSection, FaqSection, FeedStrip, FinalCta, FloorCheck, Grad, HowItWorks,
   PricingSection, ProblemSection, ProofSection, TeamHero, TeamMobileCtaBar,
@@ -36,7 +37,7 @@ const loadDemoApplication = () => {
   if (!demoApplicationPromise) demoApplicationPromise = import('../components/DemoApplication.jsx');
   return demoApplicationPromise;
 };
-const DemoApplication = lazy(loadDemoApplication);
+const DemoApplication = lazyPart(loadDemoApplication, { without: CloseAgain });
 
 const renderHeadline = (variant) => HEADLINE_SEGMENTS[variant].map((part, index) => (
   part.accent ? <Grad key={`${variant}-${index}`}>{part.text}</Grad> : <span key={`${variant}-${index}`}>{part.text}</span>

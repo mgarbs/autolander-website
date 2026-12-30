@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useCallback, useEffect, useRef, useState, Suspense } from 'react';
 import { newEventId, track, trackCustom } from './lib/tags.js';
 import { skipDemoPress } from './lib/demo-form.js';
+import { CloseAgain, addressWithDemoForm, lazyPart } from './lib/load-part.js';
 import { openSignupHandoff } from './lib/signup-handoff.js';
 import Hero from './sections/Hero.jsx';
 import TrustStrip from './sections/TrustStrip.jsx';
@@ -10,7 +11,7 @@ import HomeDetails from './sections/HomeDetails.jsx';
 import MobileCtaBar from './sections/MobileCtaBar.jsx';
 import SiteNav from './components/SiteNav.jsx';
 import { Gift, Download, Copy } from 'lucide-react';
-const ChatAssistant = lazy(() => import('./components/ChatAssistant.jsx'));
+const ChatAssistant = lazyPart(() => import('./components/ChatAssistant.jsx'));
 let demoApplicationPromise = null;
 const loadDemoApplication = () => {
   if (!demoApplicationPromise) {
@@ -21,7 +22,7 @@ const loadDemoApplication = () => {
 const preloadDemoApplication = () => {
   loadDemoApplication().catch(() => {});
 };
-const DemoApplication = lazy(loadDemoApplication);
+const DemoApplication = lazyPart(loadDemoApplication, { url: addressWithDemoForm, without: CloseAgain });
 let deferredLandingSectionsPromise = null;
 const loadDeferredLandingSections = () => {
   if (!deferredLandingSectionsPromise) {
@@ -30,8 +31,8 @@ const loadDeferredLandingSections = () => {
   return deferredLandingSectionsPromise;
 };
 
-const DeferredLandingSections = lazy(loadDeferredLandingSections);
-const SiteFooter = lazy(() => import('./components/SiteFooter.jsx'));
+const DeferredLandingSections = lazyPart(loadDeferredLandingSections);
+const SiteFooter = lazyPart(() => import('./components/SiteFooter.jsx'));
 
 const RELEASE_BASE_URL = "https://github.com/mgarbs/autolander-releases/releases/latest/download";
 const DOWNLOADS = {
