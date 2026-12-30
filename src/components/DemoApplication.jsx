@@ -14,7 +14,7 @@ import {
   submitApplication,
 } from '../lib/demo-application.js';
 import { formatPhoneInput, isValidEmail, isValidPhone } from '../lib/contact.js';
-import { clearDraft, hasTyped, keepDraft, readDraft } from '../lib/demo-form.js';
+import { clearDraft, hasTyped, keepDraft, readDraft, storeSite } from '../lib/demo-form.js';
 import { useFormLeft } from '../lib/form-left.js';
 
 const ROLES = ['Owner', 'Manager', 'Sales Rep'];
@@ -39,20 +39,6 @@ const initialForm = {
   smsConsent: true,
   company: '',
 };
-
-function normalizeWebsite(value) {
-  const raw = String(value || '').trim();
-  if (!raw) return '';
-  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-  try {
-    const url = new URL(withProtocol);
-    const host = url.hostname.replace(/^www\./i, '');
-    if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(host)) return '';
-    return url.toString();
-  } catch {
-    return '';
-  }
-}
 
 // formContext 'team' (the /team page): team title, subtitle and role labels, and form_context + page_variant
 // (the ?v= headline) in the /api/apply payload. Without it (the homepage) the form is unchanged.
@@ -83,7 +69,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
 
   const submit = async (event) => {
     event.preventDefault();
-    const inventoryUrl = normalizeWebsite(form.inventoryUrl);
+    const inventoryUrl = storeSite(form.inventoryUrl);
 
     if (!hasFirstAndLastName(form.fullName)) {
       setFormError('Enter your first and last name.');
@@ -109,7 +95,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
       return;
     }
     if (!inventoryUrl) {
-      setFormError('Enter your dealership website or inventory link.');
+      setFormError('Type your store’s website, or just the store’s name.');
       setInvalid((v) => ({ ...v, inventoryUrl: true }));
       return;
     }
@@ -148,7 +134,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
         setFormError('Select how many vehicles are in your inventory.');
         setInvalid((v) => ({ ...v, vehicleCount: true }));
       } else if (res.reason === 'invalid_inventory_url') {
-        setFormError('That website or inventory link does not look right.');
+        setFormError('That website does not look right. Just type the store’s name.');
         setInvalid((v) => ({ ...v, inventoryUrl: true }));
       } else if (res.reason === 'ghl_not_configured') {
         setFormError('Applications are not connected yet. Email sales@autolander.ai and we will help.');
@@ -317,7 +303,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
                     }}
                     onBlur={() => setInvalid((v) => ({
                       ...v,
-                      inventoryUrl: form.inventoryUrl.trim() !== '' && !normalizeWebsite(form.inventoryUrl),
+                      inventoryUrl: form.inventoryUrl.trim() !== '' && !storeSite(form.inventoryUrl),
                     }))}
                     aria-invalid={invalid.inventoryUrl}
                     className={`w-full rounded-xl border bg-white/5 py-3 pl-9 pr-3 text-white outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/30 ${invalid.inventoryUrl ? 'border-red-500/70 focus:border-red-500/70' : 'border-white/10 focus:border-blue-500/60'}`}

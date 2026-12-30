@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Loader2, ShieldCheck, UserRound, X, createLucideIcon } from 'lucide-react';
-import { clearDraft, hasTyped, keepDraft, readDraft } from '../lib/demo-form.js';
+import { clearDraft, hasTyped, keepDraft, readDraft, storeSite } from '../lib/demo-form.js';
 import { useFormLeft } from '../lib/form-left.js';
 import {
   formatPhoneInput,
   hasFirstAndLastName,
   isValidEmail,
   noteFormOpened,
-  normalizeWebsite,
   phoneE164,
   sendRequest,
 } from './request.js';
@@ -87,7 +86,7 @@ function problemWith(form) {
   if (!phoneE164(form.phone)) return ['Enter a valid mobile number, e.g. (212) 555-0123.', 'phone'];
   if (!form.role) return ['Tell us your role at the dealership.'];
   if (!form.vehicleCount) return ['Select how many vehicles are in your inventory.', 'vehicleCount'];
-  if (!normalizeWebsite(form.inventoryUrl)) return ['Enter your dealership website or inventory link.', 'inventoryUrl'];
+  if (!storeSite(form.inventoryUrl)) return ['Type your store’s website, or just the store’s name.', 'inventoryUrl'];
   return null;
 }
 
@@ -284,7 +283,7 @@ export default function TeamFreeForm({ onClose, contact }) {
                     autoComplete="url"
                     value={form.inventoryUrl}
                     onChange={(event) => update('inventoryUrl', event.target.value)}
-                    onBlur={() => mark('inventoryUrl', form.inventoryUrl.trim() !== '' && !normalizeWebsite(form.inventoryUrl))}
+                    onBlur={() => mark('inventoryUrl', form.inventoryUrl.trim() !== '' && !storeSite(form.inventoryUrl))}
                     aria-invalid={invalid.inventoryUrl}
                     className={`${FIELD} ${fieldBorder(invalid.inventoryUrl)} py-3 pl-9 pr-3`}
                   />

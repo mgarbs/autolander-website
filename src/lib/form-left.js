@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { lastField } from './demo-form.js';
+import { errorField, lastField } from './demo-form.js';
 import { gaEvent } from './ga.js';
 
 // Where people stop filling in a form, so the question that sends them away can be mended. Told is only the NAME of the
@@ -8,10 +8,17 @@ import { gaEvent } from './ga.js';
 //   form_left_<field>   the form was closed or the page was left without sending it
 //   form_away_<field>   the first time the tab went to the background with the form open; the visitor may come back
 //   ..._error           an error message stood in the form at that moment
+//   form_error_<field>  a question showed an error for the first time while the form was open ('server' = it could not be sent)
 // Returns the function the form calls once it has been sent: from then on nothing is told.
 export function useFormLeft(form, error) {
-  const now = useRef({ form, error, sent: false });
+  const now = useRef({ form, error, sent: false, refused: new Set() });
   useEffect(() => { now.current.form = form; now.current.error = error; }, [form, error]);
+  useEffect(() => {
+    const field = errorField(error);
+    if (!field || now.current.refused.has(field)) return;
+    now.current.refused.add(field);
+    gaEvent(`form_error_${field}`);
+  }, [error]);
   useEffect(() => {
     const told = new Set();
     const tell = (how) => {

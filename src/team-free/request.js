@@ -6,6 +6,7 @@
 //
 // Local copies of the contact rules (lib/contact.js) on purpose, like src/ads/apply-request.js: importing that file here
 // would split it out of the shared demo form's chunk and change it. The attribution helpers live in the main bundle.
+import { storeSite } from '../lib/demo-form.js';
 import { getAttributionPayload } from '../lib/identity.js';
 import { readOrganicAttribution } from '../lib/organic-attribution.js';
 
@@ -64,21 +65,6 @@ export function hasFirstAndLastName(value) {
   return typeof value === 'string' && value.trim().split(/\s+/).length >= 2;
 }
 
-// Same rule as DemoApplication.jsx: a bare domain gets https://, the host must look like a domain.
-export function normalizeWebsite(value) {
-  const raw = String(value || '').trim();
-  if (!raw) return '';
-  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-  try {
-    const url = new URL(withProtocol);
-    const host = url.hostname.replace(/^www\./i, '');
-    if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(host)) return '';
-    return url.toString();
-  } catch {
-    return '';
-  }
-}
-
 const clean = (value, max) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
 const CAMPAIGN_KEYS = [
@@ -115,7 +101,7 @@ export function buildRequest(form, { attribution = {}, organic = null, page = ''
     last_name: clean(rest.join(' '), 80),
     email: clean(form.email, 160),
     phone: phoneE164(form.phone),
-    website: normalizeWebsite(form.inventoryUrl).slice(0, 240),
+    website: storeSite(form.inventoryUrl).slice(0, 240),
     role: clean(form.role, 40),
     inventory_size: clean(form.vehicleCount, 24),
     text_consent: form.smsConsent === true ? 'true' : 'false',
