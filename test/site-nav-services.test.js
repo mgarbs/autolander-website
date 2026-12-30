@@ -45,7 +45,7 @@ test('SiteNav defines the Services disclosure with exactly the four owner-approv
 test('the homepage uses the shared navigation and footer', () => {
   const app = read('src/App.jsx');
   assert.match(app, /import SiteNav from ['"]\.\/components\/SiteNav\.jsx['"]/);
-  assert.match(app, /const SiteFooter = lazy\(\(\) => import\(['"]\.\/components\/SiteFooter\.jsx['"]\)\)/);
+  assert.match(app, /const SiteFooter = lazyPart\(\(\) => import\(['"]\.\/components\/SiteFooter\.jsx['"]\)\)/);
   assert.match(app, /<SiteNav[\s\S]*?page="home"[\s\S]*?\/>/);
   assert.match(app, /<SiteFooter \/>/);
 });
