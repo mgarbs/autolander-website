@@ -6,7 +6,7 @@ import SiteNav from '../components/SiteNav.jsx';
 import StaticIsland from '../components/StaticIsland.jsx';
 import { HYDRATE_OPTIONS, islandHtml } from '../lib/boot.js';
 import { skipDemoPress } from '../lib/demo-form.js';
-import { CloseAgain, lazyPart } from '../lib/load-part.js';
+import { CloseAgain, addressWithDemoForm, lazyPart, once } from '../lib/load-part.js';
 import { track, trackCustom } from '../lib/tags.js';
 import { useLive } from '../lib/use-live.js';
 import { TeamFreeHero, TeamFreeMobileCtaBar, TeamFreeRest } from './TeamFreeSections.jsx';
@@ -30,12 +30,8 @@ const FORMS = {
   worker: { load: () => import('../components/DemoApplication.jsx'), props: { formContext: 'team', pageVariant: TEAM_FREE_VARIANT } },
 };
 const FORM = FORMS[FORM_ROUTE];
-let formPromise = null;
-const loadForm = () => {
-  if (!formPromise) formPromise = FORM.load();
-  return formPromise;
-};
-const RequestForm = lazyPart(loadForm, { without: CloseAgain });
+const loadForm = once(FORM.load);
+const RequestForm = lazyPart(loadForm, { url: addressWithDemoForm, without: CloseAgain });
 
 // 'auto' follows index.css, which turns smooth scrolling off under prefers-reduced-motion.
 const scrollBehavior = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
