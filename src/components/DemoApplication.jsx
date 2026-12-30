@@ -15,6 +15,7 @@ import {
 } from '../lib/demo-application.js';
 import { formatPhoneInput, isValidEmail, isValidPhone } from '../lib/contact.js';
 import { clearDraft, hasTyped, keepDraft, readDraft } from '../lib/demo-form.js';
+import { useFormLeft } from '../lib/form-left.js';
 
 const ROLES = ['Owner', 'Manager', 'Sales Rep'];
 // The /team form's wording for the same three roles. Only the labels change: the value sent stays
@@ -71,6 +72,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
 
   useEffect(() => { keepDraft(form); }, [form]);
+  const markSent = useFormLeft(form, formError);
 
   // A tap beside the form (often only to put the phone keyboard away) closes it while it is still empty. Once
   // something is typed, only the X closes it.
@@ -125,6 +127,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
       });
 
       if (res.ok) {
+        markSent();
         clearDraft();
         setPhase('success');
         const dest = res.redirectPath || '/thank-you';

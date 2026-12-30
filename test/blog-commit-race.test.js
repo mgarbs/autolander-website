@@ -60,7 +60,9 @@ function commitAll(root, message) {
   return true;
 }
 
-function raceRepo(t, label) {
+// drafts: articles that are live by now but that this race has to publish. They start as drafts,
+// with the pages rebuilt to match, otherwise there is nothing left to publish and no race happens.
+function raceRepo(t, label, { drafts = [] } = {}) {
   const scratch = mkdtempSync(join(tmpdir(), `autolander-blog-race-${label}-`));
   t.after(() => rmSync(scratch, { recursive: true, force: true }));
   const remote = resolve(scratch, 'remote.git');
@@ -76,6 +78,13 @@ function raceRepo(t, label) {
   // the "post needs an unused figure" rule never depends on how many real pairs are committed.
   const seeder = clone('seeder');
   write(resolve(seeder, 'public', 'studio', 'library.json'), '[]\n');
+  if (drafts.length) {
+    const statePath = resolve(seeder, 'scripts', 'seo', 'articles', 'publish-state.json');
+    const state = readJson(statePath);
+    for (const slug of drafts) state[slug] = { status: 'draft', publishedAt: null };
+    writeJson(statePath, state);
+    node(seeder, ['scripts/build-seo-pages.mjs']);
+  }
   if (commitAll(seeder, 'test: empty studio library')) git(seeder, ['push', '-q', 'origin', 'HEAD:main']);
   return { scratch, remote, clone };
 }
@@ -275,7 +284,7 @@ test('commitDraft lands a half-deleted discard and removes an orphan card', asyn
 });
 
 test('commitPublish retries a competing publish and preserves both state changes', async (t) => {
-  const repo = raceRepo(t, 'publish-publish');
+  const repo = raceRepo(t, 'publish-publish', { drafts: [PUBLISH_TARGET, RACING_PUBLISH] });
   const racer = repo.clone('racer');
   const publisher = repo.clone('publisher');
   let raced = false;
