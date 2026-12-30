@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { CONTACT, FORM_OPEN, FORM_ROUTE, META, TEAM_FREE_VARIANT } from '../../shared/team-free-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
@@ -200,9 +200,7 @@ export default function TeamFreeApp({ prerendered = false, restHtml = '' } = {})
       </div>
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Book your free demo" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <RequestForm onClose={closeDemoApplication} {...FORM.props} />
-          </Suspense>
+          <RequestForm waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} {...FORM.props} />
         </div>
       )}
     </div>

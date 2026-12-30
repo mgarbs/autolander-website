@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HEADLINE_SEGMENTS, MANAGER_VIEW_VARIANTS, SUBS, TEAM_META } from '../../shared/team-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
@@ -206,9 +206,7 @@ export default function TeamApp({ prerendered = false, restHtml = '', variant: p
       </div>
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Book your free demo" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <DemoApplication onClose={closeDemoApplication} formContext="team" pageVariant={variant} />
-          </Suspense>
+          <DemoApplication waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} formContext="team" pageVariant={variant} />
         </div>
       )}
     </div>

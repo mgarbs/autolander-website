@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { META } from '../../shared/car-salespeople-content.js';
 import StaticIsland from '../components/StaticIsland.jsx';
@@ -174,9 +174,7 @@ export default function RepsApp({ prerendered = false, restHtml = '' } = {}) {
       </div>
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Get your free demo" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <DemoApplication onClose={closeDemoApplication} />
-          </Suspense>
+          <DemoApplication waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} />
         </div>
       )}
     </div>

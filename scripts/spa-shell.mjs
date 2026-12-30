@@ -133,7 +133,7 @@ const BOOT_SCRIPT = `(function(){var s=document.currentScript,d=document,w=windo
   + `function again(){try{var f=d.querySelectorAll('form input,form textarea'),i=f.length;while(i--)if(!/^(hidden|checkbox|radio|button|submit)$/.test(f[i].type)&&f[i].value.trim())return later();`
   + `Promise.all(p.concat(s.getAttribute('data-al-entry')).map(function(u){return w.fetch(u).then(function(r){return r.text().then(function(){if(r.status>499)throw r})})})).then(current,later)}catch(x){}}`
   + `function later(){if(tries++<40)setTimeout(again,3000)}`
-  + `function current(){try{var k='${CURRENT_VERSION_KEY}',n=Date.now(),z=w.sessionStorage,a=w.location;if(n-(+z.getItem(k)||0)<${CURRENT_VERSION_PAUSE_MS})return;z.setItem(k,n);if(+z.getItem(k)!==n)return;`
+  + `function current(){try{var k='${CURRENT_VERSION_KEY}',n=Date.now(),z=w.sessionStorage,a=w.location;if(n-(+z.getItem(k)||0)<${CURRENT_VERSION_PAUSE_MS})return later();z.setItem(k,n);if(+z.getItem(k)!==n)return;`
   + `if(w.__alPendingDemo)a.replace(a.pathname+a.search+(a.search?'&':'?')+'demo=1'+a.hash);else a.reload()}catch(x){}}`
   + `function soon(){setTimeout(go,0)}`
   + `w.addEventListener('click',function(v){var t=v.target;if(!w.__alHydrated&&t&&t.closest&&t.closest('[data-demo-application-trigger]'))w.__alPendingDemo=true},true);`

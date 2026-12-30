@@ -75,7 +75,7 @@ test('the first question is the form\'s own: same numbers, and a tap hands the n
 test('the form is the homepage\'s, untouched: no team context, no variant, not loaded with the page', () => {
   const app = read(APP);
   assert.match(app, /loadForm = once\(\(\) => import\('\.\.\/components\/DemoApplication\.jsx'\)\)/);
-  assert.match(app, /<DemoApplication onClose=\{closeDemoApplication\} \/>/);
+  assert.match(app, /<DemoApplication waiting=\{<DemoApplicationFallback onClose=\{closeDemoApplication\} \/>\} onClose=\{closeDemoApplication\} \/>/);
   for (const html of [page, ...(existsSync(SHELL) ? [read(SHELL)] : [])]) assert.doesNotMatch(html, /DemoApplication-/);
 });
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, Suspense } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { newEventId, track, trackCustom } from './lib/tags.js';
 import { skipDemoPress } from './lib/demo-form.js';
 import { CloseAgain, addressWithDemoForm, lazyPart, once, opensOnArrival } from './lib/load-part.js';
@@ -508,41 +508,31 @@ export default function App() {
       <HomeDetails openDemoBooking={openDemoBooking} onWarmDemo={warmDemoApplication} />
 
       {shouldMountDeferredSections && (
-        <Suspense fallback={null}>
-          <DeferredLandingSections
-            isAnnual={isAnnual}
-            setIsAnnual={setIsAnnual}
-            studioView={studioView}
-            setStudioView={setStudioView}
-            videoLoaded={videoLoaded}
-            setVideoLoaded={setVideoLoaded}
-            hasReferral={hasReferral}
-            isMonthlyBilling={isMonthlyBilling}
-            referralCode={referralCode}
-            showDownloadButtons={showDownloadButtons}
-            openDownload={openDownload}
-            openDemoBooking={openDemoBooking}
-            onWarmDemo={warmDemoApplication}
-          />
-        </Suspense>
+        <DeferredLandingSections
+          isAnnual={isAnnual}
+          setIsAnnual={setIsAnnual}
+          studioView={studioView}
+          setStudioView={setStudioView}
+          videoLoaded={videoLoaded}
+          setVideoLoaded={setVideoLoaded}
+          hasReferral={hasReferral}
+          isMonthlyBilling={isMonthlyBilling}
+          referralCode={referralCode}
+          showDownloadButtons={showDownloadButtons}
+          openDownload={openDownload}
+          openDemoBooking={openDemoBooking}
+          onWarmDemo={warmDemoApplication}
+        />
       )}
       </main>
 
-      {shouldMountDeferredSections && (
-        <Suspense fallback={null}>
-          <SiteFooter />
-        </Suspense>
-      )}
+      {shouldMountDeferredSections && <SiteFooter />}
       <MobileCtaBar onBookDemo={openDemoBooking} onWarmDemo={warmDemoApplication} />
       {shouldMountChat && (
-        <Suspense fallback={null}>
-          <ChatAssistant supportEmail="sales@autolander.ai" onOpen={trackChatOpen} onBookDemo={openDemoBooking} onWarmDemo={warmDemoApplication} />
-        </Suspense>
+        <ChatAssistant supportEmail="sales@autolander.ai" onOpen={trackChatOpen} onBookDemo={openDemoBooking} onWarmDemo={warmDemoApplication} />
       )}
       {isApplicationOpen && (
-        <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-          <DemoApplication onClose={closeDemoApplication} />
-        </Suspense>
+        <DemoApplication waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} />
       )}
     </div>
   );

@@ -112,6 +112,9 @@ test('the file is gone: the page is loaded once, at the address with the open fo
   assert.equal(win.seconds(), 10);
   assert.equal(await win.until(bring(gone, { seconds: 10 }, win)), null, 'the second time within a minute it gives up');
   assert.equal(win.went.length, 1);
+  win.kept.al_current_version_at = String(Date.now() - 11_000);
+  assert.equal(await win.until(bring(gone, { seconds: 10, pause: 10_000 }, win)), null);
+  assert.equal(win.went.length, 2, 'a tap may load it again after ten seconds');
 });
 
 test('without a connection the readable page stays, and a tapped form gives up after about ten seconds', async () => {
@@ -137,6 +140,14 @@ test('while the visitor is busy nothing is loaded; afterwards it is', async () =
   assert.ok(typing.asked.length < 25, 'and the server is not asked all the time');
 });
 
+test('whoever has closed the window is left alone when the connection comes back', async () => {
+  const win = withClock(page(), (n) => (n < 3 ? noConnection() : reached()));
+  let tries = 0;
+  assert.equal(await win.until(bring(() => { tries += 1; return gone(); }, { seconds: 10, over: () => tries > 0 }, win)), null);
+  assert.equal(await win.until(bring(gone, { seconds: 10, over: () => true }, win)), null);
+  assert.deepEqual(win.went, []);
+});
+
 test('a failed import is forgotten, a good one is kept', async () => {
   let calls = 0;
   const load = once(() => { calls += 1; return calls === 1 ? gone() : Promise.resolve(calls); });
@@ -159,7 +170,8 @@ test('no public page loads a part with a bare lazy() any more; the pay and admin
     const text = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /[^.\w]lazy\(/, file);
     assert.match(text, /lazyPart\(/, file);
-    assert.doesNotMatch(text, /Promise = import\(/, `${file} keeps a failed import`);
+    assert.doesNotMatch(text, /Promise = import\(|Suspense/, `${file}: once() and lazyPart() do that`);
+    assert.match(text, /waiting=\{<DemoApplicationFallback onClose=\{closeDemoApplication\} \/>\} onClose=\{closeDemoApplication\}/, file);
   }
 });
 
@@ -202,7 +214,11 @@ test('the entry file is gone: the page loads the current version once, together 
   assert.deepEqual(page1.went, ['reload']);
   const page2 = boot({ kept: page1.kept });
   await page2.fail();
-  assert.deepEqual(page2.went, []);
+  await page2.next();
+  assert.deepEqual(page2.went, [], 'not twice within a minute');
+  page2.kept.al_current_version_at = String(Date.now() - 61_000);
+  await page2.next();
+  assert.deepEqual(page2.went, ['reload'], 'but a page without its start file does not stay dead either');
   assert.equal(loadCurrentVersion('', page({ storage: page1.kept })), false);
 });
 
