@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { CURRENT_VERSION_KEY, CURRENT_VERSION_PAUSE_MS } from '../src/lib/current-version.js';
 
 export const STATIC_HOME_BLOCK = /<!--AL_STATIC_HOME_START-->[\s\S]*?<!--AL_STATIC_HOME_END-->/;
 // The whole #root element of index.html (the static home block and the whitespace around it).
@@ -121,10 +122,14 @@ export function buildPageShell(appShell, {
 // (a background tab never paints). Taps on a demo button before the app is up are remembered and replayed by
 // the app on mount (App.jsx, TeamApp.jsx). Input (scroll, touch, key) since the page's last fragment navigation is
 // noted in __alInput, so the app does not scroll a visitor who has moved back to that fragment (lib/use-live.js).
+// When the entry file is gone (a release went live since this HTML was loaded) no button would work: the current version is
+// loaded then, at most once a minute (src/lib/current-version.js); on / with the form open if a demo button was tapped.
 const BOOT_SCRIPT = `(function(){var s=document.currentScript,d=document,w=window,done=0;`
   + `function go(){if(done)return;done=1;var h=d.head,p=(s.getAttribute('data-al-preload')||'').split(' ');`
   + `for(var i=0;i<p.length;i++)if(p[i]){var l=d.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=p[i];h.appendChild(l)}`
-  + `var e=d.createElement('script');e.type='module';e.crossOrigin='';e.src=s.getAttribute('data-al-entry');h.appendChild(e)}`
+  + `var e=d.createElement('script');e.type='module';e.crossOrigin='';e.src=s.getAttribute('data-al-entry');e.onerror=again;h.appendChild(e)}`
+  + `function again(){try{var k='${CURRENT_VERSION_KEY}',n=Date.now(),z=w.sessionStorage,a=w.location;if(w.navigator.onLine===false||n-(+z.getItem(k)||0)<${CURRENT_VERSION_PAUSE_MS})return;z.setItem(k,n);if(+z.getItem(k)!==n)return;`
+  + `if(w.__alPendingDemo&&a.pathname==='/')a.replace('/'+a.search+(a.search?'&':'?')+'demo=1'+a.hash);else a.reload()}catch(x){}}`
   + `function soon(){setTimeout(go,0)}`
   + `w.addEventListener('click',function(v){var t=v.target;if(!w.__alHydrated&&t&&t.closest&&t.closest('[data-demo-application-trigger]'))w.__alPendingDemo=true},true);`
   + `var ev=['wheel','touchstart','keydown','pointerdown'];for(var j=0;j<ev.length;j++)w.addEventListener(ev[j],function(){w.__alInput=1},{capture:true,passive:true});w.addEventListener('hashchange',function(){w.__alInput=0});`
