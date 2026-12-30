@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState, Suspense } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { newEventId, track, trackCustom } from './lib/tags.js';
 import { skipDemoPress } from './lib/demo-form.js';
-import { CloseAgain, addressWithDemoForm, lazyPart } from './lib/load-part.js';
+import { CloseAgain, addressWithDemoForm, lazyPart, once, opensOnArrival } from './lib/load-part.js';
 import { openSignupHandoff } from './lib/signup-handoff.js';
 import Hero from './sections/Hero.jsx';
 import TrustStrip from './sections/TrustStrip.jsx';
@@ -12,25 +12,12 @@ import MobileCtaBar from './sections/MobileCtaBar.jsx';
 import SiteNav from './components/SiteNav.jsx';
 import { Gift, Download, Copy } from 'lucide-react';
 const ChatAssistant = lazyPart(() => import('./components/ChatAssistant.jsx'));
-let demoApplicationPromise = null;
-const loadDemoApplication = () => {
-  if (!demoApplicationPromise) {
-    demoApplicationPromise = import('./components/DemoApplication.jsx');
-  }
-  return demoApplicationPromise;
-};
+const loadDemoApplication = once(() => import('./components/DemoApplication.jsx'));
 const preloadDemoApplication = () => {
   loadDemoApplication().catch(() => {});
 };
 const DemoApplication = lazyPart(loadDemoApplication, { url: addressWithDemoForm, without: CloseAgain });
-let deferredLandingSectionsPromise = null;
-const loadDeferredLandingSections = () => {
-  if (!deferredLandingSectionsPromise) {
-    deferredLandingSectionsPromise = import('./sections/DeferredLandingSections.jsx');
-  }
-  return deferredLandingSectionsPromise;
-};
-
+const loadDeferredLandingSections = once(() => import('./sections/DeferredLandingSections.jsx'));
 const DeferredLandingSections = lazyPart(loadDeferredLandingSections);
 const SiteFooter = lazyPart(() => import('./components/SiteFooter.jsx'));
 
@@ -333,17 +320,8 @@ export default function App() {
   // loader, scripts/spa-shell.mjs) opens the form now.
   useEffect(() => {
     window.__alHydrated = true;
-    // /?demo=1 opens the demo form on arrival (the AEO and GEO scan form sends salespeople here). The
-    // parameter is removed so a reload or a shared link does not reopen it.
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('demo') === '1') {
-        params.delete('demo');
-        const query = params.toString();
-        window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
-        window.__alPendingDemo = true;
-      }
-    } catch { /* no URL API: the Book Demo buttons still work */ }
+    // /?demo=1 opens the demo form on arrival (the AEO and GEO scan form sends salespeople here).
+    if (opensOnArrival()) window.__alPendingDemo = true;
     if (!window.__alPendingDemo) return undefined;
     // Cleared when it fires, not before: a cancelled run (StrictMode, a re-render) leaves it for the next one.
     const id = window.setTimeout(() => {
@@ -530,41 +508,31 @@ export default function App() {
       <HomeDetails openDemoBooking={openDemoBooking} onWarmDemo={warmDemoApplication} />
 
       {shouldMountDeferredSections && (
-        <Suspense fallback={null}>
-          <DeferredLandingSections
-            isAnnual={isAnnual}
-            setIsAnnual={setIsAnnual}
-            studioView={studioView}
-            setStudioView={setStudioView}
-            videoLoaded={videoLoaded}
-            setVideoLoaded={setVideoLoaded}
-            hasReferral={hasReferral}
-            isMonthlyBilling={isMonthlyBilling}
-            referralCode={referralCode}
-            showDownloadButtons={showDownloadButtons}
-            openDownload={openDownload}
-            openDemoBooking={openDemoBooking}
-            onWarmDemo={warmDemoApplication}
-          />
-        </Suspense>
+        <DeferredLandingSections
+          isAnnual={isAnnual}
+          setIsAnnual={setIsAnnual}
+          studioView={studioView}
+          setStudioView={setStudioView}
+          videoLoaded={videoLoaded}
+          setVideoLoaded={setVideoLoaded}
+          hasReferral={hasReferral}
+          isMonthlyBilling={isMonthlyBilling}
+          referralCode={referralCode}
+          showDownloadButtons={showDownloadButtons}
+          openDownload={openDownload}
+          openDemoBooking={openDemoBooking}
+          onWarmDemo={warmDemoApplication}
+        />
       )}
       </main>
 
-      {shouldMountDeferredSections && (
-        <Suspense fallback={null}>
-          <SiteFooter />
-        </Suspense>
-      )}
+      {shouldMountDeferredSections && <SiteFooter />}
       <MobileCtaBar onBookDemo={openDemoBooking} onWarmDemo={warmDemoApplication} />
       {shouldMountChat && (
-        <Suspense fallback={null}>
-          <ChatAssistant supportEmail="sales@autolander.ai" onOpen={trackChatOpen} onBookDemo={openDemoBooking} onWarmDemo={warmDemoApplication} />
-        </Suspense>
+        <ChatAssistant supportEmail="sales@autolander.ai" onOpen={trackChatOpen} onBookDemo={openDemoBooking} onWarmDemo={warmDemoApplication} />
       )}
       {isApplicationOpen && (
-        <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-          <DemoApplication onClose={closeDemoApplication} />
-        </Suspense>
+        <DemoApplication waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} />
       )}
     </div>
   );

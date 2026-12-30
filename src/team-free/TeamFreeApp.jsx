@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { CONTACT, FORM_OPEN, FORM_ROUTE, META, TEAM_FREE_VARIANT } from '../../shared/team-free-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
@@ -6,7 +6,7 @@ import SiteNav from '../components/SiteNav.jsx';
 import StaticIsland from '../components/StaticIsland.jsx';
 import { HYDRATE_OPTIONS, islandHtml } from '../lib/boot.js';
 import { skipDemoPress } from '../lib/demo-form.js';
-import { CloseAgain, lazyPart } from '../lib/load-part.js';
+import { CloseAgain, addressWithDemoForm, lazyPart, once } from '../lib/load-part.js';
 import { track, trackCustom } from '../lib/tags.js';
 import { useLive } from '../lib/use-live.js';
 import { TeamFreeHero, TeamFreeMobileCtaBar, TeamFreeRest } from './TeamFreeSections.jsx';
@@ -30,12 +30,8 @@ const FORMS = {
   worker: { load: () => import('../components/DemoApplication.jsx'), props: { formContext: 'team', pageVariant: TEAM_FREE_VARIANT } },
 };
 const FORM = FORMS[FORM_ROUTE];
-let formPromise = null;
-const loadForm = () => {
-  if (!formPromise) formPromise = FORM.load();
-  return formPromise;
-};
-const RequestForm = lazyPart(loadForm, { without: CloseAgain });
+const loadForm = once(FORM.load);
+const RequestForm = lazyPart(loadForm, { url: addressWithDemoForm, without: CloseAgain });
 
 // 'auto' follows index.css, which turns smooth scrolling off under prefers-reduced-motion.
 const scrollBehavior = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
@@ -204,9 +200,7 @@ export default function TeamFreeApp({ prerendered = false, restHtml = '' } = {})
       </div>
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Book your free demo" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <RequestForm onClose={closeDemoApplication} {...FORM.props} />
-          </Suspense>
+          <RequestForm waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} {...FORM.props} />
         </div>
       )}
     </div>

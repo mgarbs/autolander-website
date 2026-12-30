@@ -1,11 +1,11 @@
-import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HEADLINE_SEGMENTS, MANAGER_VIEW_VARIANTS, SUBS, TEAM_META } from '../../shared/team-content.js';
 import SiteFooter from '../components/SiteFooter.jsx';
 import SiteNav from '../components/SiteNav.jsx';
 import { track, trackCustom } from '../lib/tags.js';
 import { skipDemoPress } from '../lib/demo-form.js';
-import { CloseAgain, lazyPart } from '../lib/load-part.js';
+import { CloseAgain, addressWithDemoForm, lazyPart, once } from '../lib/load-part.js';
 import {
   Beam, DashboardSection, DemoSection, FaqSection, FeedStrip, FinalCta, FloorCheck, Grad, HowItWorks,
   PricingSection, ProblemSection, ProofSection, TeamHero, TeamMobileCtaBar,
@@ -32,12 +32,8 @@ import './team.css';
  */
 
 // Same lazy module as App.jsx, so the demo form is one shared chunk.
-let demoApplicationPromise = null;
-const loadDemoApplication = () => {
-  if (!demoApplicationPromise) demoApplicationPromise = import('../components/DemoApplication.jsx');
-  return demoApplicationPromise;
-};
-const DemoApplication = lazyPart(loadDemoApplication, { without: CloseAgain });
+const loadDemoApplication = once(() => import('../components/DemoApplication.jsx'));
+const DemoApplication = lazyPart(loadDemoApplication, { url: addressWithDemoForm, without: CloseAgain });
 
 const renderHeadline = (variant) => HEADLINE_SEGMENTS[variant].map((part, index) => (
   part.accent ? <Grad key={`${variant}-${index}`}>{part.text}</Grad> : <span key={`${variant}-${index}`}>{part.text}</span>
@@ -210,9 +206,7 @@ export default function TeamApp({ prerendered = false, restHtml = '', variant: p
       </div>
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Book your free demo" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <DemoApplication onClose={closeDemoApplication} formContext="team" pageVariant={variant} />
-          </Suspense>
+          <DemoApplication waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} formContext="team" pageVariant={variant} />
         </div>
       )}
     </div>

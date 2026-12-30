@@ -190,7 +190,7 @@ test('FORM_ROUTE names one of the two forms, and its code is not loaded with the
   const app = read(APP);
   assert.match(app, /webhook: \{ load: \(\) => import\('\.\/TeamFreeForm\.jsx'\), props: \{ contact: CONTACT \} \}/);
   assert.match(app, /worker: \{ load: \(\) => import\('\.\.\/components\/DemoApplication\.jsx'\), props: \{ formContext: 'team', pageVariant: TEAM_FREE_VARIANT \} \}/);
-  assert.match(app, /<RequestForm onClose=\{closeDemoApplication\} \{\.\.\.FORM\.props\} \/>/);
+  assert.match(app, /<RequestForm waiting=\{<DemoApplicationFallback onClose=\{closeDemoApplication\} \/>\} onClose=\{closeDemoApplication\} \{\.\.\.FORM\.props\} \/>/);
   assert.ok(['webhook', 'worker'].includes(FORM_ROUTE), FORM_ROUTE);
   // Top, price and end; the nav and the bar at the bottom of a phone have no such mark in the static page.
   assert.equal((main.match(/data-demo-application-trigger="true"/g) || []).length, FORM_OPEN ? 3 : 0);

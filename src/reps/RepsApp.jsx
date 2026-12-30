@@ -1,10 +1,10 @@
-import { StrictMode, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { META } from '../../shared/car-salespeople-content.js';
 import StaticIsland from '../components/StaticIsland.jsx';
 import { HYDRATE_OPTIONS, islandHtml } from '../lib/boot.js';
 import { keepDraft, readDraft, skipDemoPress } from '../lib/demo-form.js';
-import { CloseAgain, lazyPart } from '../lib/load-part.js';
+import { CloseAgain, addressWithDemoForm, lazyPart, once } from '../lib/load-part.js';
 import { track, trackCustom } from '../lib/tags.js';
 import { useLive } from '../lib/use-live.js';
 import { RepsFooter, RepsHeader, RepsHero, RepsMobileCtaBar, RepsRest } from './RepsSections.jsx';
@@ -21,12 +21,8 @@ import './reps.css';
  */
 
 // The same lazy module as in App.jsx and TeamApp.jsx, so it stays one chunk.
-let formPromise = null;
-const loadForm = () => {
-  if (!formPromise) formPromise = import('../components/DemoApplication.jsx');
-  return formPromise;
-};
-const DemoApplication = lazyPart(loadForm, { without: CloseAgain });
+const loadForm = once(() => import('../components/DemoApplication.jsx'));
+const DemoApplication = lazyPart(loadForm, { url: addressWithDemoForm, without: CloseAgain });
 
 // The form's empty answers. It starts from the draft when there is one, so the number tapped on the page is chosen in it.
 const NO_ANSWERS = { fullName: '', email: '', phone: '', role: '', inventoryUrl: '', vehicleCount: '', smsConsent: true, company: '' };
@@ -178,9 +174,7 @@ export default function RepsApp({ prerendered = false, restHtml = '' } = {}) {
       </div>
       {isApplicationOpen && (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Get your free demo" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<DemoApplicationFallback onClose={closeDemoApplication} />}>
-            <DemoApplication onClose={closeDemoApplication} />
-          </Suspense>
+          <DemoApplication waiting={<DemoApplicationFallback onClose={closeDemoApplication} />} onClose={closeDemoApplication} />
         </div>
       )}
     </div>
