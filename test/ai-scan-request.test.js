@@ -1184,8 +1184,9 @@ test('both scan forms show the Marketplace off-ramp, offer the route, and leave 
   const roleBlock = mirror.slice(mirror.indexOf('id="scan-role"'), mirror.indexOf('id="scan-role-error"'));
   assert.match(roleBlock, new RegExp(`data-marketplace-role-hint=""[^]*?<a [^>]*href="${MARKETPLACE_DEMO_PATH.replace(/[?]/g, '\\$&')}"`));
   assert.doesNotMatch(mirror, /<input id="scan-sms-consent"[^>]*\bchecked\b/);
+  // ?demo=1 is read by opensOnArrival (src/lib/load-part.js, tested in load-part.test.js)
   const home = readFileSync('src/App.jsx', 'utf8');
-  assert.match(home, /params\.get\('demo'\) === '1'/);
+  assert.match(home, /if \(opensOnArrival\(\)\) window\.__alPendingDemo = true;/);
 });
 
 test('the SMS lead line is page copy outside the consent label: the disclosure stays exactly SMS_CONSENT.text', async () => {
