@@ -25,6 +25,7 @@ import { paidAdsHead } from './seo/data-paid-ads.mjs';
 import { dealerWebsitesHead } from './seo/data-dealer-websites.mjs';
 import { cleanSsr, loadPrerender } from './prerender.mjs';
 import { paidAdsVariantSwapData, paidAdsVariantSwapHtml } from './paid-ads-variant-swap.mjs';
+import { SHORT_ADDRESSES, shortAddressHtml } from './short-addresses.mjs';
 import { teamVariantSwapData, teamVariantSwapHtml } from './team-variant-swap.mjs';
 import {
   appendBeaconLoader,
@@ -262,6 +263,14 @@ for (const legacy of AI_VISIBILITY_LEGACY_PATHS) {
   }
   mkdirSync(join(distDir, legacyDir), { recursive: true });
   writeFileSync(join(distDir, legacyDir, 'index.html'), aiVisibilityLegacyStubHtml(), 'utf8');
+}
+
+// Short addresses people type by hand (scripts/short-addresses.mjs): /pricing leads to the page with the prices.
+for (const entry of SHORT_ADDRESSES) {
+  if (!existsSync(join(distDir, entry.target, 'index.html'))) throw new Error(`spa-fallback: /${entry.short}/ would lead to ${entry.target}, which is not built`);
+  if (existsSync(join(distDir, entry.short, 'index.html'))) throw new Error(`spa-fallback: /${entry.short}/ would overwrite a live page`);
+  mkdirSync(join(distDir, entry.short), { recursive: true });
+  writeFileSync(join(distDir, entry.short, 'index.html'), shortAddressHtml(entry), 'utf8');
 }
 
 // The homepage's first screen is its static home block (index.html), so its app also loads after the first paint.
