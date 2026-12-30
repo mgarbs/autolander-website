@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Loader2, ShieldCheck, UserRound, X, createLucideIcon } from 'lucide-react';
 import { clearDraft, hasTyped, keepDraft, readDraft } from '../lib/demo-form.js';
+import { useFormLeft } from '../lib/form-left.js';
 import {
   formatPhoneInput,
   hasFirstAndLastName,
@@ -101,6 +102,7 @@ export default function TeamFreeForm({ onClose, contact }) {
 
   useEffect(() => { noteFormOpened(); }, []);
   useEffect(() => { keepDraft(form); }, [form]);
+  const markSent = useFormLeft(form, formError);
   // The panel is back at its top after a failed sending, the message stands at its end.
   useEffect(() => { if (notSent) errorRef.current?.scrollIntoView({ block: 'center' }); }, [notSent]);
 
@@ -130,6 +132,7 @@ export default function TeamFreeForm({ onClose, contact }) {
     let message = 'Something went wrong submitting your application. Try again.';
     try {
       if (await sendRequest(form)) {
+        markSent();
         clearDraft();
         setPhase('success');
         return;
