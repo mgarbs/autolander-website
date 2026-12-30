@@ -21,6 +21,9 @@
   // Not on a page a browser kept from before this line existed.
   var macSteps = document.getElementById('mac-steps');
   if (macSteps) macSteps.hidden = platform !== downloads.mac;
+  // Installed for everybody on the computer, an update needs a click on Windows' own question, and at night nobody is there.
+  var windowsSteps = document.getElementById('windows-steps');
+  if (windowsSteps) windowsSteps.hidden = platform !== downloads.windows;
   var openApp = document.getElementById('open-app');
   var status = document.getElementById('status');
   var validToken = function (value) { return typeof value === 'string' && value.length <= 8192 && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value); };

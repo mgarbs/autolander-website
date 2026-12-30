@@ -1,9 +1,11 @@
 // The download page (public/download/setup/ + public/al-download-setup.js): which file a computer gets, the
 // one extra step on a Mac (AutoLander opened straight from the Mac download window can never update itself),
+// the one choice on Windows (installed for everybody, it stays closed after a night update until somebody clicks),
 // and what a phone sees: AutoLander runs on a computer, and many dealers pay on their phone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { setImmediate } from 'node:timers';
 import vm from 'node:vm';
 
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
@@ -17,7 +19,7 @@ async function openPage(search, navigator, missing = '') {
   const script = await readFile(new URL('../public/al-download-setup.js', import.meta.url), 'utf8');
   const elements = new Map(); const clicks = [];
   const element = (id) => {
-    if (!elements.has(id)) elements.set(id, { hidden: ['mac-steps', 'phone', 'phone-ref'].includes(id), textContent: '', on: {}, removeAttribute() {},
+    if (!elements.has(id)) elements.set(id, { hidden: ['mac-steps', 'windows-steps', 'phone', 'phone-ref'].includes(id), textContent: '', on: {}, removeAttribute() {},
       addEventListener(type, run) { this.on[type] = run; }, click() { clicks.push(this.href); } });
     return elements.get(id);
   };
@@ -28,7 +30,7 @@ async function openPage(search, navigator, missing = '') {
     fetch: async (address) => { asked.push(address); throw new Error('offline'); },
   });
   const tap = (id) => { let stopped = false; element(id).on.click({ preventDefault() { stopped = true; } }); return stopped; };
-  return { element, tap, asked, file: element('download').href.split('/').pop(), label: element('download').textContent, macStepsHidden: element('mac-steps').hidden, clicks };
+  return { element, tap, asked, file: element('download').href.split('/').pop(), label: element('download').textContent, macStepsHidden: element('mac-steps').hidden, windowsStepsHidden: element('windows-steps').hidden, clicks };
 }
 
 test('a Mac that opens autolander.ai/download is offered the Mac file', async () => {
@@ -60,10 +62,26 @@ test('only the Mac file comes with the Applications step', async () => {
   assert.match(step[1].replace(/<[^>]+>/g, ''), /drag AutoLander onto the Applications folder/);
 });
 
-test('a browser that still holds the page without the Mac line starts the download all the same', async () => {
-  const page = await openPage('?os=mac', { userAgent: MAC, maxTouchPoints: 0 }, 'mac-steps');
+test('only the Windows file comes with the words about the installer\'s question', async () => {
+  assert.equal((await openPage('?os=windows', { userAgent: WINDOWS, maxTouchPoints: 0 })).windowsStepsHidden, false);
+  assert.equal((await openPage('?open=1', { userAgent: WINDOWS, maxTouchPoints: 0 })).windowsStepsHidden, false);
+  assert.equal((await openPage('?os=mac', { userAgent: MAC, maxTouchPoints: 0 })).windowsStepsHidden, true);
+  assert.equal((await openPage('?os=linux', { userAgent: WINDOWS, maxTouchPoints: 0 })).windowsStepsHidden, true);
+  const html = await readFile(new URL('../public/download/setup/index.html', import.meta.url), 'utf8');
+  const step = html.match(/<p id="windows-steps" hidden>([\s\S]*?)<\/p>/);
+  assert.ok(step, 'the step is in the page and hidden until the Windows file is offered');
+  const words = step[1].replace(/<[^>]+>/g, '');
+  assert.match(words, /Only for me/, 'the words of the installer itself');
+  assert.match(words, /update itself/, 'and why');
+});
+
+test('a browser that still holds the page without the Mac or the Windows line starts the download all the same', async () => {
+  const page = await openPage('?os=mac', { userAgent: MAC, maxTouchPoints: 0 }, 'mac-steps windows-steps');
   assert.equal(page.clicks.length, 1);
   assert.match(page.clicks[0], /AutoLander-Mac\.dmg$/);
+  const windows = await openPage('?os=windows', { userAgent: WINDOWS, maxTouchPoints: 0 }, 'mac-steps windows-steps');
+  assert.equal(windows.clicks.length, 1);
+  assert.match(windows.clicks[0], /AutoLander-Setup\.exe$/);
 });
 
 test('a phone or tablet is told to go to a computer, whatever system the link names, and nothing downloads by itself', async () => {
