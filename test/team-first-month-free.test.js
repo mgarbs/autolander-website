@@ -14,6 +14,7 @@ import { NO_TRANSFORM_PATHS } from '../worker/src/agent/no-transform.js';
 import { handleBooking } from '../worker/src/booking/router.js';
 import { renderTeamFree } from './helpers/route-render.js';
 import { HTMLParser } from './helpers/html-text.js';
+import { SHORT_ADDRESSES } from '../scripts/short-addresses.mjs';
 
 // /team-first-month-free/: team plans with the first month free. The page is unlisted, says exactly what its content
 // module says, and opens a form that looks and asks like the one on /team/. FORM_OPEN (content module) decides whether its
@@ -151,16 +152,19 @@ test('it is in no sitemap, llms file, robots.txt, navigation or footer, and no p
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
   const own = join(SHELL);
+  // The short address that forwards here (scripts/short-addresses.mjs) names it, and is unlisted itself.
+  const forwards = SHORT_ADDRESSES.filter(({ target }) => target === TEAM_FREE_PATH).map(({ short }) => join('dist', short, 'index.html'));
   const files = [
     'index.html', 'src/App.jsx', 'src/components/SiteNav.jsx', 'src/components/SiteFooter.jsx', 'src/team/TeamApp.jsx',
     'src/team/TeamSections.jsx', 'src/team/static-mirror.js', 'shared/team-content.js', 'scripts/seo/registry.mjs',
     ...walk('public').filter((path) => name.test(path)),
-    ...(existsSync('dist/index.html') ? walk('dist').filter((path) => name.test(path) && path !== own) : []),
+    ...(existsSync('dist/index.html') ? walk('dist').filter((path) => name.test(path) && path !== own && !forwards.includes(path)) : []),
   ];
   for (const file of ['sitemap.xml', 'image-sitemap.xml', 'llms.txt', 'llms-full.txt', 'robots.txt', 'agents.md']) {
     assert.ok(files.includes(join('public', file)), `${file} is among the files read`);
   }
   assert.deepEqual(files.filter((file) => read(file).includes(TEAM_FREE_DIR)), []);
+  for (const file of forwards.filter((path) => existsSync(path))) assert.match(read(file), /<meta name="robots" content="noindex, nofollow" \/>/);
 });
 
 test('the address is spelled the same everywhere it is written out', () => {
