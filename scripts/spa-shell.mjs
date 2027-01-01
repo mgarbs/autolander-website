@@ -184,25 +184,30 @@ export function beaconLoaderHtml() {
 // no-JS meta refresh and a visible link. The target is relative, so the preview stays on its own host; the canonical
 // names the new URL. Deliberately no al-tags, Zaraz, beacon loader, email address or robots noindex: a redirect is
 // not a page view, and the canonical carries the signal.
-export function legacyRedirectHtml({ target, canonical, title, label }) {
+// A short address (scripts/short-addresses.mjs) may add two things: `query`, campaign values of its own that stand ahead
+// of what the visitor's address brings, and `head`, more lines for <head>. Without them the page is what it always was.
+export function legacyRedirectHtml({ target, canonical, title, label, query = '', head = '' }) {
   if (!/^\/[a-z0-9-]+\/$/.test(String(target))) throw new Error(`spa-shell: legacy redirect target must be a site path, got ${target}`);
-  const script = `(function(){var d='${target}'+(location.search||'')+(location.hash||'');try{location.replace(d)}catch(e){location.href=d}})();`;
+  if (query && !/^[a-z_]+=[a-z0-9_-]+(?:&[a-z_]+=[a-z0-9_-]+)*$/.test(query)) throw new Error(`spa-shell: a forwarding query must be plain name=value pairs, got ${query}`);
+  const to = query ? `${target}?${query}` : target;
+  const search = query ? "(location.search?'&'+location.search.slice(1):'')" : "(location.search||'')";
+  const script = `(function(){var d='${to}'+${search}+(location.hash||'');try{location.replace(d)}catch(e){location.href=d}})();`;
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
-  <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="canonical" href="${esc(canonical)}" />${head ? `\n${head}` : ''}
   <script>${script}</script>
-  <noscript><meta http-equiv="refresh" content="0; url=${esc(target)}" /></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=${esc(to)}" /></noscript>
   <style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#050505;color:#f8fafc;font:16px/1.6 system-ui,sans-serif}a{color:#93c5fd}</style>
 </head>
 <body>
   <main>
-    <p><a id="moved-link" href="${esc(target)}">This page moved: ${esc(label)}</a></p>
+    <p><a id="moved-link" href="${esc(to)}">This page moved: ${esc(label)}</a></p>
   </main>
-  <script>(function(){var a=document.getElementById('moved-link');if(a)a.href=a.getAttribute('href')+(location.search||'')+(location.hash||'');})();</script>
+  <script>(function(){var a=document.getElementById('moved-link');if(a)a.href=a.getAttribute('href')+${search}+(location.hash||'');})();</script>
 </body>
 </html>
 `;
