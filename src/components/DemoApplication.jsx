@@ -48,8 +48,10 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
   const [form, setForm] = useState(() => readDraft() || initialForm);
   const [formError, setFormError] = useState('');
   const [invalid, setInvalid] = useState({
+    fullName: false,
     email: false,
     phone: false,
+    role: false,
     vehicleCount: false,
     inventoryUrl: false,
   });
@@ -73,6 +75,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
 
     if (!hasFirstAndLastName(form.fullName)) {
       setFormError('Enter your first and last name.');
+      setInvalid((v) => ({ ...v, fullName: true }));
       return;
     }
     if (!isValidEmail(form.email)) {
@@ -87,6 +90,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
     }
     if (!form.role) {
       setFormError('Tell us your role at the dealership.');
+      setInvalid((v) => ({ ...v, role: true }));
       return;
     }
     if (!form.vehicleCount) {
@@ -124,6 +128,7 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
 
       if (res.reason === 'missing_full_name') {
         setFormError('Enter your first and last name.');
+        setInvalid((v) => ({ ...v, fullName: true }));
       } else if (res.reason === 'invalid_email') {
         setFormError('That email does not look right. Re-enter it and try again.');
         setInvalid((v) => ({ ...v, email: true }));
@@ -188,8 +193,12 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
               placeholder="First and last name"
               autoComplete="name"
               value={form.fullName}
-              onChange={(event) => update('fullName', event.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-500/60 focus:ring-2 focus:ring-blue-500/30"
+              onChange={(event) => {
+                update('fullName', event.target.value);
+                if (invalid.fullName) setInvalid((v) => ({ ...v, fullName: false }));
+              }}
+              aria-invalid={invalid.fullName}
+              className={`w-full rounded-xl border bg-white/5 p-3 text-white outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/30 ${invalid.fullName ? 'border-red-500/70 focus:border-red-500/70' : 'border-white/10 focus:border-blue-500/60'}`}
             />
 
             <input
@@ -228,17 +237,22 @@ export default function DemoApplication({ onClose, formContext = '', pageVariant
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Dealership profile</p>
 
               <div>
-                <span className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                  <UserRound className="h-3.5 w-3.5" /> Your role
+                <span
+                  className={`mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${invalid.role ? 'text-red-400' : 'text-slate-400'}`}
+                >
+                  <UserRound className="h-3.5 w-3.5" /> Your role <span aria-hidden="true">*</span>
                 </span>
-                <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] p-1">
+                <div className={`grid grid-cols-3 gap-1 rounded-xl border bg-white/[0.03] p-1 ${invalid.role ? 'border-red-500/70' : 'border-white/[0.06]'}`}>
                   {ROLES.map((role) => {
                     const active = form.role === role;
                     return (
                       <button
                         type="button"
                         key={role}
-                        onClick={() => update('role', role)}
+                        onClick={() => {
+                          update('role', role);
+                          if (invalid.role) setInvalid((v) => ({ ...v, role: false }));
+                        }}
                         className={`flex min-h-[2.75rem] items-center justify-center rounded-lg px-1 text-center text-[11px] font-black uppercase leading-tight tracking-tight transition-all ${
                           active ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' : 'text-slate-400 hover:text-white'
                         }`}

@@ -60,7 +60,7 @@ const FORM_SALESPERSON = {
 // The value sent and the wording shown for it.
 const ROLES = [['Owner', 'Owner / Dealer principal'], ['Manager', 'GM / Sales manager'], ['Sales Rep', 'Salesperson']];
 const VEHICLE_COUNTS = ['1-50', '51-150', '151+'];
-const NO_ERRORS = { email: false, phone: false, vehicleCount: false, inventoryUrl: false };
+const NO_ERRORS = { fullName: false, email: false, phone: false, role: false, vehicleCount: false, inventoryUrl: false };
 
 const initialForm = {
   fullName: '',
@@ -81,10 +81,10 @@ const REACH_US = 'flex min-h-[2.75rem] flex-1 items-center justify-center whites
 
 // What stops the form from being sent: the message and the field it belongs to.
 function problemWith(form) {
-  if (!hasFirstAndLastName(form.fullName)) return ['Enter your first and last name.'];
+  if (!hasFirstAndLastName(form.fullName)) return ['Enter your first and last name.', 'fullName'];
   if (!isValidEmail(form.email)) return ['Enter a valid email, like you@dealership.com.', 'email'];
   if (!phoneE164(form.phone)) return ['Enter a valid mobile number, e.g. (212) 555-0123.', 'phone'];
-  if (!form.role) return ['Tell us your role at the dealership.'];
+  if (!form.role) return ['Tell us your role at the dealership.', 'role'];
   if (!form.vehicleCount) return ['Select how many vehicles are in your inventory.', 'vehicleCount'];
   if (!storeSite(form.inventoryUrl)) return ['Type your store’s website, or just the store’s name.', 'inventoryUrl'];
   return null;
@@ -183,7 +183,8 @@ export default function TeamFreeForm({ onClose, contact }) {
               autoComplete="name"
               value={form.fullName}
               onChange={(event) => update('fullName', event.target.value)}
-              className={`${FIELD} ${fieldBorder(false)} p-3`}
+              aria-invalid={invalid.fullName}
+              className={`${FIELD} ${fieldBorder(invalid.fullName)} p-3`}
             />
 
             <input
@@ -218,10 +219,19 @@ export default function TeamFreeForm({ onClose, contact }) {
               <p className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">Dealership profile</p>
 
               <div>
-                <span id="team-free-role" className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                  <UserRound className="h-3.5 w-3.5" /> Your role
+                <span
+                  id="team-free-role"
+                  className={`mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${invalid.role ? 'text-red-400' : 'text-slate-400'}`}
+                >
+                  <UserRound className="h-3.5 w-3.5" /> Your role <span aria-hidden="true">*</span>
                 </span>
-                <div role="radiogroup" aria-labelledby="team-free-role" aria-required="true" className="grid grid-cols-3 gap-1 rounded-xl border border-white/[0.06] bg-white/[0.03] p-1">
+                <div
+                  role="radiogroup"
+                  aria-labelledby="team-free-role"
+                  aria-required="true"
+                  aria-invalid={invalid.role}
+                  className={`grid grid-cols-3 gap-1 rounded-xl border bg-white/[0.03] p-1 ${invalid.role ? 'border-red-500/70' : 'border-white/[0.06]'}`}
+                >
                   {ROLES.map(([role, label]) => (
                     <button
                       type="button"
